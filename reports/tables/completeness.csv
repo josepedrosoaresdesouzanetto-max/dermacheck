@@ -1,0 +1,9 @@
+﻿column,blank,unknown,missing,pct,distinct
+lesion_id,0,0,0,0.0,7470
+image_id,0,0,0,0.0,10015
+dx,0,0,0,0.0,7
+dx_type,0,0,0,0.0,4
+age,57,0,57,0.5691462805791313,18
+sex,0,57,57,0.5691462805791313,2
+localization,0,234,234,2.3364952571143287,14
+dataset,0,0,0,0.0,4

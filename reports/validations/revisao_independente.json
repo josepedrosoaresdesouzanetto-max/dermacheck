@@ -1,0 +1,11 @@
+{
+  "sql_rows": 10015,
+  "sql_lesions": 7470,
+  "sql_missing_age": 57,
+  "sql_missing_sex": 57,
+  "sql_missing_localization": 234,
+  "sql_follow_up_nv": 3704,
+  "matching_jpeg_hashes": 10015,
+  "identical_pairs": 2,
+  "labels_reconciled": 10015
+}

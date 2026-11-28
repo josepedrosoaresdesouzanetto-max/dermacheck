@@ -1,0 +1,18 @@
+﻿rule,column,affected,before,after,removed,reason,replacement
+strip,lesion_id,0,10015,10015,0,Padronizar espaços nas bordas,texto aparado
+strip,image_id,0,10015,10015,0,Padronizar espaços nas bordas,texto aparado
+strip,dx,0,10015,10015,0,Padronizar espaços nas bordas,texto aparado
+strip,dx_type,0,10015,10015,0,Padronizar espaços nas bordas,texto aparado
+strip,age,0,10015,10015,0,Padronizar espaços nas bordas,texto aparado
+strip,sex,0,10015,10015,0,Padronizar espaços nas bordas,texto aparado
+strip,localization,0,10015,10015,0,Padronizar espaços nas bordas,texto aparado
+strip,dataset,0,10015,10015,0,Padronizar espaços nas bordas,texto aparado
+lower,dx,0,10015,10015,0,Mapear grafia ao domínio da versão,minúsculas
+lower,dx_type,0,10015,10015,0,Mapear grafia ao domínio da versão,minúsculas
+lower,sex,0,10015,10015,0,Mapear grafia ao domínio da versão,minúsculas
+lower,localization,0,10015,10015,0,Mapear grafia ao domínio da versão,minúsculas
+lower,dataset,0,10015,10015,0,Mapear grafia ao domínio da versão,minúsculas
+missing,age,57,10015,10015,0,Origem registra '',nulo
+missing,sex,57,10015,10015,0,Origem registra 'unknown',nulo
+missing,localization,234,10015,10015,0,Origem registra 'unknown',nulo
+integer,age,9958,10015,10015,0,Anos inteiros na versão adquirida,Int64 anulável
