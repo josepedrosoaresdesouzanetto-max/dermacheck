@@ -1,0 +1,84 @@
+{
+  "batch_benchmark": [
+    {
+      "batch": 1,
+      "n": 96,
+      "seconds": 1.3431907999984105
+    },
+    {
+      "batch": 16,
+      "n": 96,
+      "seconds": 0.8068291999952635
+    },
+    {
+      "batch": 32,
+      "n": 96,
+      "seconds": 0.795561800005089
+    }
+  ],
+  "cache": [
+    {
+      "augmented": false,
+      "bytes": 147777130,
+      "hit": false,
+      "key": "510d7b7444649ef2343c82627c6811adb36f8133cdcd5e5bba2ef03faafb4095",
+      "n": 6997,
+      "partition": "train",
+      "seconds": 58.024802799998724
+    },
+    {
+      "augmented": false,
+      "bytes": 147777130,
+      "hit": true,
+      "key": "510d7b7444649ef2343c82627c6811adb36f8133cdcd5e5bba2ef03faafb4095",
+      "n": 6997,
+      "partition": "train",
+      "seconds": 0.20254109999950742
+    },
+    {
+      "augmented": false,
+      "bytes": 31427050,
+      "hit": false,
+      "key": "a97bdd99dd8483c55b851f7294ae2ac63c0405492430e184bf40cb5346652492",
+      "n": 1488,
+      "partition": "validation",
+      "seconds": 11.9775182999947
+    },
+    {
+      "augmented": false,
+      "bytes": 31427050,
+      "hit": true,
+      "key": "a97bdd99dd8483c55b851f7294ae2ac63c0405492430e184bf40cb5346652492",
+      "n": 1488,
+      "partition": "validation",
+      "seconds": 0.044785400001273956
+    },
+    {
+      "augmented": true,
+      "bytes": 147777130,
+      "hit": false,
+      "key": "5e060958f10bf01ee4161f4779e08d142a2b366ef10ca43172cab5e4b6e53621",
+      "n": 6997,
+      "partition": "train",
+      "seconds": 99.64967120000074
+    },
+    {
+      "augmented": true,
+      "bytes": 147777130,
+      "hit": true,
+      "key": "5e060958f10bf01ee4161f4779e08d142a2b366ef10ca43172cab5e4b6e53621",
+      "n": 6997,
+      "partition": "train",
+      "seconds": 0.18967949999932898
+    }
+  ],
+  "cuda": false,
+  "gpu_memory_bytes": null,
+  "load_seconds": 0.08922629999869969,
+  "rss_mib": 1054.9140625,
+  "threads": 4,
+  "torch": "2.8.0+cpu",
+  "torchvision": "0.23.0+cpu",
+  "weights_bytes": 10306551,
+  "weights_sha256": "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f"
+}

@@ -1,0 +1,12 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
+-c requirements-ml-lock.txt
+torch==2.8.0+cpu
+torchvision==0.23.0+cpu
+fsspec==2026.9.0
+Jinja2==3.1.6
+MarkupSafe==3.0.4
+mpmath==1.3.0
+networkx==3.7
+sympy==1.14.0
+typing_extensions==4.16.0
+

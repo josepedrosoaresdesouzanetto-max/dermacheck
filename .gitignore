@@ -3,6 +3,8 @@ reports/private/
 reports/ml/**/private/
 *.joblib
 *.onnx
+*.pt
+*.pth
 *.npy
 reports/logs/*.xml
 *.part

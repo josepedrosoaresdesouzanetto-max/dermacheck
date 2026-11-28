@@ -19,6 +19,7 @@ from PIL import Image, ImageEnhance, ImageOps
 from torchvision.models import MobileNet_V3_Small_Weights, mobilenet_v3_small
 
 from dermacheck.source import digest, json_out
+
 from .phase2_audit import development
 from .train import Memory
 
@@ -89,15 +90,15 @@ def vectors(root, rows, model, augmented=False, batch=BATCH):
 def cached(root, rows, model, augmented=False):
     if augmented and not rows.partition.eq("train").all():
         raise ValueError("Aumento permitido somente no treino")
-    spec = dict(
-        ids=hashlib.sha256("\n".join(rows.image_id).encode()).hexdigest(),
-        source=digest(root / "data/manifests/delivery.json"),
-        weight=WEIGHT,
-        code=digest(Path(__file__)),
-        torch=torch.__version__,
-        vision=torchvision.__version__,
-        augmented=augmented,
-    )
+    spec = {
+        "ids": hashlib.sha256("\n".join(rows.image_id).encode()).hexdigest(),
+        "source": digest(root / "data/manifests/delivery.json"),
+        "weight": WEIGHT,
+        "code": digest(Path(__file__)),
+        "torch": torch.__version__,
+        "vision": torchvision.__version__,
+        "augmented": augmented,
+    }
     key = hashlib.sha256(json.dumps(spec, sort_keys=True).encode()).hexdigest()
     folder = root / "data/ml_cache/phase2"
     path, receipt = folder / (key + ".npz"), folder / (key + ".json")
@@ -120,14 +121,14 @@ def cached(root, rows, model, augmented=False):
             json_out(receipt, {"sha256": digest(path), "config": spec})
         with np.load(path, allow_pickle=False) as obj:
             result = obj["z"], obj["x"]
-    return *result, dict(
-        key=key,
-        hit=hit,
-        seconds=perf_counter() - t,
-        n=len(rows),
-        bytes=path.stat().st_size,
-        augmented=augmented,
-    )
+    return *result, {
+        "key": key,
+        "hit": hit,
+        "seconds": perf_counter() - t,
+        "n": len(rows),
+        "bytes": path.stat().st_size,
+        "augmented": augmented,
+    }
 
 
 def main():
@@ -152,7 +153,7 @@ def main():
         if reference is None:
             reference = v
         np.testing.assert_allclose(reference, v, rtol=3e-4, atol=3e-5)
-        bench.append(dict(batch=batch, n=len(sample), seconds=perf_counter() - t))
+        bench.append({"batch": batch, "n": len(sample), "seconds": perf_counter() - t})
     timings = []
     with Memory() as mem:
         for frame, aug in [(train, False), (valid, False), (train, True)]:
@@ -163,19 +164,19 @@ def main():
                 print(timings[-1], flush=True)
     json_out(
         args.out / "extraction.json",
-        dict(
-            batch_benchmark=bench,
-            cache=timings,
-            rss_mib=mem.peak / 2**20,
-            load_seconds=load,
-            torch=torch.__version__,
-            torchvision=torchvision.__version__,
-            cuda=torch.cuda.is_available(),
-            gpu_memory_bytes=None,
-            threads=torch.get_num_threads(),
-            weights_bytes=(root / "data/ml_cache/phase2/mobile.pth").stat().st_size,
-            weights_sha256=WEIGHT,
-        ),
+        {
+            "batch_benchmark": bench,
+            "cache": timings,
+            "rss_mib": mem.peak / 2**20,
+            "load_seconds": load,
+            "torch": torch.__version__,
+            "torchvision": torchvision.__version__,
+            "cuda": torch.cuda.is_available(),
+            "gpu_memory_bytes": None,
+            "threads": torch.get_num_threads(),
+            "weights_bytes": (root / "data/ml_cache/phase2/mobile.pth").stat().st_size,
+            "weights_sha256": WEIGHT,
+        },
     )
 
 

@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 from sklearn.calibration import calibration_curve
 
+from dermacheck.metadata import FEATURES
 from dermacheck.source import digest, json_out
 
 from .data import LABELS, load_data
@@ -16,7 +17,6 @@ from .inference import load_local
 from .models import features
 from .train import save
 from .vision import extract
-from dermacheck.metadata import FEATURES
 
 
 def development(root, reference):
@@ -63,20 +63,20 @@ def errors(folder, name, d, p):
             ix = group.index
             tp = int((actual[ix] & called[ix]).sum())
             rows.append(
-                dict(
-                    variable=key,
-                    level=level,
-                    n=len(ix),
-                    mel=int(actual[ix].sum()),
-                    tp=tp,
-                    fn=int(actual[ix].sum()) - tp,
-                    fp=int(called[ix].sum()) - tp,
-                )
+                {
+                    "variable": key,
+                    "level": level,
+                    "n": len(ix),
+                    "mel": int(actual[ix].sum()),
+                    "tp": tp,
+                    "fn": int(actual[ix].sum()) - tp,
+                    "fp": int(called[ix].sum()) - tp,
+                }
             )
     save(folder, f"{name}_mel_strata", pd.DataFrame(rows))
     score = p[:, LABELS.index("mel")]
     frac, mean = calibration_curve(actual, score, n_bins=10, strategy="quantile")
-    save(folder, f"{name}_mel_calibration", pd.DataFrame(dict(mean_score=mean, observed=frac)))
+    save(folder, f"{name}_mel_calibration", pd.DataFrame({"mean_score": mean, "observed": frac}))
     return measures
 
 
@@ -107,7 +107,9 @@ def main():
         measures = errors(args.out, family, valid, model.predict_proba(x))
         np.testing.assert_allclose(measures["macro_f1"], ledger.loc[name, "macro_f1"])
         results[family] = measures
-    json_out(args.out / "baseline.json", dict(input=audit, training=len(train), validation=results))
+    json_out(
+        args.out / "baseline.json", {"input": audit, "training": len(train), "validation": results}
+    )
 
 
 if __name__ == "__main__":

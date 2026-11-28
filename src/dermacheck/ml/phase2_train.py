@@ -15,6 +15,7 @@ import torch
 from threadpoolctl import threadpool_limits
 
 from dermacheck.source import digest, json_out
+
 from .data import LABELS
 from .evaluate import metrics
 from .phase2_audit import development, errors, validation_rows
@@ -63,15 +64,15 @@ def experiment(root, ref, out):
                 torch.save(model.state_dict(), path)
                 p = tail_prob(model, zv)
                 cv = []
-                params = dict(
-                    head_lr=0.002,
-                    block_lr=0.00035,
-                    weight_decay=0.01,
-                    batch=48,
-                    epochs=epochs,
-                    max_epochs=6,
-                    patience=2,
-                )
+                params = {
+                    "head_lr": 0.002,
+                    "block_lr": 0.00035,
+                    "weight_decay": 0.01,
+                    "batch": 48,
+                    "epochs": epochs,
+                    "max_epochs": 6,
+                    "patience": 2,
+                }
             else:
                 xt, val = (sq, sqv) if arch == "squeezenet1.1" else (x, xv)
                 model, calib, cv = frozen(train, xt, xa if aug else None, exponent)
@@ -86,7 +87,7 @@ def experiment(root, ref, out):
                     np.testing.assert_allclose(
                         p, joblib.load(original).predict_proba(val), atol=1e-10
                     )
-                params = dict(C=0.01)
+                params = {"C": 0.01}
             scale = fit_temperature(cy, calib)
             raw = metrics(valid.dx, p)[0]
             scaled = metrics(valid.dx, temperature(p, scale))[0]
@@ -152,31 +153,31 @@ def experiment(root, ref, out):
             s, per, _ = metrics(valid.dx, scores / scores.sum(1, keepdims=True))
             m = per.set_index("dx").loc["mel"]
             sweep.append(
-                dict(
-                    id=name,
-                    multiplier=multiplier,
-                    macro_f1=s["macro_f1"],
-                    mel_precision=m.precision,
-                    mel_recall=m.recall,
-                    mel_fn=int(m.fn),
-                )
+                {
+                    "id": name,
+                    "multiplier": multiplier,
+                    "macro_f1": s["macro_f1"],
+                    "mel_precision": m.precision,
+                    "mel_recall": m.recall,
+                    "mel_fn": int(m.fn),
+                }
             )
     save(out, "decision_sensitivity", pd.DataFrame(sweep))
     json_out(
         out / "freeze.json",
-        dict(
-            id=chosen["id"],
-            artifact=chosen["artifact"],
-            sha256=chosen["sha256"],
-            temperature=chosen["temperature"],
-            labels=LABELS,
-            weight_sha256=chosen["weight_sha256"],
-            decision="argmax",
-            commit=commit,
-            partition_sha256=reference["partition_sha256"],
-            data_sha=audit["input_parquet_sha256"],
-            development_seconds=perf_counter() - start,
-        ),
+        {
+            "id": chosen["id"],
+            "artifact": chosen["artifact"],
+            "sha256": chosen["sha256"],
+            "temperature": chosen["temperature"],
+            "labels": LABELS,
+            "weight_sha256": chosen["weight_sha256"],
+            "decision": "argmax",
+            "commit": commit,
+            "partition_sha256": reference["partition_sha256"],
+            "data_sha": audit["input_parquet_sha256"],
+            "development_seconds": perf_counter() - start,
+        },
     )
 
 

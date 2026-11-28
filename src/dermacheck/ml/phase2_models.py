@@ -4,10 +4,10 @@ import copy
 from pathlib import Path
 
 import numpy as np
+import torch
 from scipy.optimize import minimize_scalar
 from scipy.special import softmax
 from sklearn.metrics import f1_score, log_loss
-import torch
 from torch import nn
 
 from .data import LABELS, folds
@@ -138,7 +138,7 @@ def train_tail(trunk, train, z, augmented, seed):
             if monitor:
                 p = tail_prob(model, z[check])
                 score = float(f1_score(y[check], p.argmax(1), average="macro"))
-                history.append(dict(epoch=epoch, macro_f1=score))
+                history.append({"epoch": epoch, "macro_f1": score})
                 if score > best:
                     best, best_epoch, best_prob = score, epoch, p.copy()
                 elif epoch - best_epoch >= 2:
