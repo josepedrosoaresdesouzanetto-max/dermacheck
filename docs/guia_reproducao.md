@@ -1,5 +1,7 @@
 # Reprodução no Windows
 
+No contrato 1.1, `download` e `all` obtêm também duas listas pequenas dos pesquisadores, fixadas por commit e SHA-256. Em uma instalação anterior que só tenha os três originais, execute `dermacheck download` antes de `prepare`, ou use `dermacheck all`. Os artefatos de detalhe ficam em `reports/private/`. [Auditoria complementar](auditoria_complementar_final.md)
+
 Pré-requisitos verificados nesta entrega: Git, curl com HTTPS, CPython 3.13 e leitura do repositório privado. Na máquina avaliada, Python foi instalado com o iniciador `py`. Se necessário, instale Python 3.13 x64 com o launcher antes de criar o ambiente. Reserve pelo menos 3 GB livres para uma cópia dos dados, além do espaço para o ambiente Python. [Instaladores oficiais](https://www.python.org/downloads/windows/)
 
 Execute no PowerShell a partir da pasta em que deseja guardar o projeto. A ativação do ambiente é opcional.

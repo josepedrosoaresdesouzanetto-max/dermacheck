@@ -1,5 +1,7 @@
 # Relatório técnico de engenharia de dados
 
+**Atualização do contrato 1.1.** Os resultados da entrega inicial nas seções seguintes formam a linha de base. A auditoria complementar registra as alterações em dois Parquets, a correção do verificador de partições, 50 testes e a reprodução em clone independente. A versão atual mantém os dados de origem e incorpora evidência publicada de duplicações no agrupamento. [Relatório complementar](auditoria_complementar_final.md)
+
 DermaCheck · Projeto Integrador FAP 2026 · Módulo 1 · 28 de novembro de 2026
 
 ## 1. Resumo executivo

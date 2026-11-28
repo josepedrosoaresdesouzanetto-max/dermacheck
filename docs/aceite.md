@@ -1,5 +1,7 @@
 # Aceite da entrega do Módulo 1
 
+**Aceite complementar do contrato 1.1.** Executadas as verificações dos três originais, das 22 saídas, das chaves e rótulos, das divergências anatômicas, da rastreabilidade das duas referências externas e dos 50 testes. A reprodução e a integridade foram confirmadas em dois ambientes. Há revisão humana pendente para os 479 candidatos visuais e incerteza sobre dois pares da literatura. O aceite técnico não atribui significado clínico aos sinais. [Matriz de achados e decisões](auditoria_complementar_final.md)
+
 A matriz registra verificações técnicas realizadas sobre a HAM10000 v4.0. A revisão crítica empregou uma segunda implementação de contagem e de hash pelo mesmo agente. A homologação acadêmica por uma pessoa é posterior.
 
 | Requisito | Estado | Evidência verificável |

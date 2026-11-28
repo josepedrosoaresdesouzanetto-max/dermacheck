@@ -1,5 +1,7 @@
 # Dicionário de dados • HAM10000 v4.0
 
+**Atualização de `split_group` no contrato 1.1.** Representa o menor ID de lesão de um componente ligado por lesão de origem, igualdade de pixels, similaridade local estrita ou par incluído nas duas listas verificadas da revisão externa. Os 7.450 grupos técnicos servem ao particionamento. A contagem por `lesion_id` publicado continua 7.470. Os sinais de auditoria ficam fora das três interfaces. Em `visual.csv`, `lap_var` mede detalhe, `mean_luma` mede luminância, `black_fraction` e `white_fraction` medem saturação nas caudas, `dark_corners` e `thin_dark` rastreiam possíveis bordas e estruturas escuras finas. `pixel_sha256` identifica dimensões e pixels RGB decodificados. Em `pair_evidence.csv`, `reference`, `published_similarity` e `group_link` documentam procedência, escore publicado e vínculo de partição. [Definições e limites](auditoria_complementar_final.md)
+
 O CSV original contém oito campos em cada registro. Seus nomes permanecem nas interfaces que os utilizam. Para cada campo, a ausência abaixo é calculada após a normalização, sobre 10.015 imagens. A coluna `missing` da tabela de completude soma vazios e sentinelas aplicáveis. Um valor cuja grafia é `unknown` é identificável na fonte mesmo depois da conversão para nulo em uma saída. [Completude por campo](../reports/tables/completeness.csv)
 
 | Original → saída | Tipo tratado / unidade | Definição, domínio e validação | Ausentes | Regra, uso e restrição |

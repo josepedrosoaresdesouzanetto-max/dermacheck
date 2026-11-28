@@ -1,5 +1,7 @@
 # Relatório individual de contribuição técnica
 
+**Contribuição complementar.** Pedro solicitou a reabertura da auditoria e definiu critérios de investigação e preservação. Codex executou a recontagem, a verificação visual dirigida, o cotejo com a revisão científica e as correções de software. A fase complementar ampliou a suíte de 34 para 50 testes e identificou 20 pares entre IDs de lesão distintos que merecem proteção no particionamento. A equipe deve validar as interpretações em sua apresentação. As seções abaixo documentam a entrega inicial. [Relatório complementar](auditoria_complementar_final.md)
+
 **Pedro Netto**  
 Responsável pelo Módulo 1: Engenharia e Qualidade de Dados  
 Projeto Integrador DermaCheck · Trilha de Análise de Dados · FAP 2026

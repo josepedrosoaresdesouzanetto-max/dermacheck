@@ -1,5 +1,7 @@
 # DermaCheck
 
+O contrato de dados 1.1 incorpora os grupos de particionamento revisados e a auditoria visual das imagens. [Auditoria complementar](docs/auditoria_complementar_final.md) · [Contrato entre módulos](docs/contrato_dados.md)
+
 Projeto Integrador FAP 2026 · Trilha de Análise de Dados
 
 O Módulo 1, sob responsabilidade de Pedro Netto, fornece metadados reconciliados com as imagens de treinamento da HAM10000. A equipe pode reconstruir as bases localmente com os originais obtidos da Harvard. O projeto tem finalidade educacional.

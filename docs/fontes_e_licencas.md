@@ -1,5 +1,7 @@
 # Fontes, versões e direitos de uso
 
+A auditoria complementar usa duas listas externas de duplicações de Abhishek e colaboradores. O código fixa o commit `ac655ac5a5b93264c57d69d6d520778d915bfc89` e os dois SHA-256. As listas ficam localmente em `data/references/duplicate_review/`. Os termos do depósito HAM10000 continuam aplicáveis aos JPEGs e aos metadados de origem. [Estudo](https://doi.org/10.1038/s41597-025-04382-5) · [Repositório dos autores](https://github.com/kakumarabhishek/Corrected-Skin-Image-Datasets)
+
 **Base adotada.** Philipp Tschandl depositou a HAM10000 no Harvard Dataverse. Fixamos a versão 4.0, com metadados em CSV original e as duas partes de imagens de treinamento. A API representa a tabela ingerida pelo nome `HAM10000_metadata.tab`. O parâmetro `format=original` entrega o CSV de oito colunas. O arquivo de metadados usado é o de ID 4338392. A versão inclui outros arquivos de teste e segmentação com finalidades diferentes. O recorte do módulo abrange os três originais de treinamento. [Depósito e citação](https://doi.org/10.7910/DVN/DBW86T) · [Catálogo da versão 4.0](https://dataverse.harvard.edu/api/datasets/:persistentId/versions/4.0?persistentId=doi:10.7910/DVN/DBW86T)
 
 | Publicação consultada em 28/11/2026 | Disponibilidade e decisão |

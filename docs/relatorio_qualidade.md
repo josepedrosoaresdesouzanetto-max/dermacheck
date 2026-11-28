@@ -1,5 +1,7 @@
 # Auditoria de qualidade da HAM10000
 
+A auditoria complementar incorporou a revisão publicada de duplicações, mediu nitidez, exposição e sinais de artefatos nos 10.015 JPEGs e investigou as divergências por registro. Há 479 imagens na fila de triagem. Os 20 pares externos entre IDs de lesão diferentes agora permanecem na mesma partição. As contagens de dHash abaixo identificam a busca local original. [Auditoria complementar e evidências](auditoria_complementar_final.md)
+
 **População auditada.** O CSV e os dois ZIPs da versão 4.0 contêm 10.015 observações por imagem e 7.470 chaves distintas de lesão. A análise cobre a totalidade desses arquivos. O rótulo válido significa conformidade com a taxonomia publicada. A revisão de mérito clínico de cada rótulo está fora desta auditoria.
 
 | Classe | Imagens | % das imagens | Lesões distintas |

@@ -1,0 +1,6 @@
+﻿flag,metric,quantile,cutoff,images
+low_detail,lap_var,0.01,26.725825974575763,101
+dark,mean_luma,0.01,112.50798014814814,101
+bright,mean_luma,0.99,202.00924066666678,101
+border,dark_corners,0.99,0.8143164062500006,101
+linear,thin_dark,0.99,0.08733928571428588,101

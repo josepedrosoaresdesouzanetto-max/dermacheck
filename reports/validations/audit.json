@@ -23,11 +23,16 @@
   "missing_labels": 0,
   "multi_missing": 47,
   "orphan_images": 0,
+  "partition_cross_lesion_pairs": 20,
+  "partition_link_pairs": 35,
+  "partition_method_disagreements": 3,
+  "published_match_pairs": 18,
+  "published_uncertain_pairs": 2,
   "repeated_lesions": 1956,
   "rows": 10015,
   "rows_after": 10015,
   "similar_pairs": 2051,
-  "split_groups": 7470,
+  "split_groups": 7450,
   "within_lesion": {
     "dataset": 9,
     "localization": 2

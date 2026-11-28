@@ -1,0 +1,568 @@
+{
+  "baseline": {
+    "timestamp": "2026-11-28T19:53:49.352289-03:00",
+    "time": "6.571",
+    "tests": "34",
+    "failures": "0",
+    "skipped": "0",
+    "errors": "0",
+    "cases": [
+      {
+        "case": "tests.integration.test_build.test_full_build_repeated",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_build.test_reconciliation_blocks_publication[missing]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_build.test_reconciliation_blocks_publication[orphan]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_build.test_reconciliation_blocks_publication[duplicate]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_build.test_reconciliation_blocks_publication[unreadable]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_build.test_exact_hash_and_collision",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_build.test_corrupt_jpeg",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_real.test_real_products_and_digests",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_real.test_real_source_keys_and_labels",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_real.test_real_archive_members",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_real.test_real_candidate_groups",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_real.test_real_aggregate_reconciliation",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_clean_preserves_source_and_grain",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_normalization_records",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[image_id-ISIC_0000002]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[lesion_id-HAM_x]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[dx-inventado]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[dx_type-suspeita]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[age-NaN?]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[age--5]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[age-20.25]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[dataset-nova]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[localization-incerta]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[sex-sem documenta\\xe7\\xe3o]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_malformed_csv_rejected[wrong\\n]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_malformed_csv_rejected[lesion_id,image_id,dx,dx_type,age,sex,localization,dataset\\na,b\\n]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_malformed_csv_rejected[lesion_id,image_id,dx,dx_type,age,sex,localization,dataset\\n\\n]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_predictor_allowlist",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_partition_guards[lesion]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_partition_guards[group]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_partition_guards[missing]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_partition_guards[duplicate]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_partition_guards[bad_partition]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_partition_guards[single_partition]",
+        "status": "passed"
+      }
+    ]
+  },
+  "local": {
+    "timestamp": "2026-11-28T20:04:11.008421-03:00",
+    "time": "6.116",
+    "tests": "50",
+    "failures": "0",
+    "skipped": "0",
+    "errors": "0",
+    "cases": [
+      {
+        "case": "tests.integration.test_build.test_full_build_repeated",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_build.test_reconciliation_blocks_publication[missing]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_build.test_reconciliation_blocks_publication[orphan]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_build.test_reconciliation_blocks_publication[duplicate]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_build.test_reconciliation_blocks_publication[unreadable]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_build.test_exact_hash_and_collision",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_build.test_corrupt_jpeg",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_complement_real.test_published_and_exact_case_sets",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_complement_real.test_visual_completeness_and_flag_totals",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_complement_real.test_strata_have_correct_denominators",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_complement_real.test_original_classification_and_provenance",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_real.test_real_products_and_digests",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_real.test_real_source_keys_and_labels",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_real.test_real_archive_members",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_real.test_real_candidate_groups",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_real.test_real_aggregate_reconciliation",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_complement.test_old_partition_column_cannot_hide_overlap",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_complement.test_missing_group_keys_block_partition[lesion_id]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_complement.test_missing_group_keys_block_partition[split_group]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_complement.test_missing_group_keys_block_partition[image_id]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_complement.test_blur_metrics_respond_to_known_blur",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_complement.test_luma_extremes[0-black_fraction]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_complement.test_luma_extremes[255-white_fraction]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_complement.test_dark_line_signal",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_complement.test_corners_and_overlapping_flags",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_complement.test_published_edges_apply_transitively",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_complement.test_unknown_reference_rejected",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_complement.test_decoded_match_independent_of_file_hash",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_clean_preserves_source_and_grain",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_normalization_records",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[image_id-ISIC_0000002]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[lesion_id-HAM_x]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[dx-inventado]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[dx_type-suspeita]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[age-NaN?]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[age--5]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[age-20.25]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[dataset-nova]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[localization-incerta]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[sex-sem documenta\\xe7\\xe3o]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_malformed_csv_rejected[wrong\\n]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_malformed_csv_rejected[lesion_id,image_id,dx,dx_type,age,sex,localization,dataset\\na,b\\n]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_malformed_csv_rejected[lesion_id,image_id,dx,dx_type,age,sex,localization,dataset\\n\\n]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_predictor_allowlist",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_partition_guards[lesion]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_partition_guards[group]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_partition_guards[missing]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_partition_guards[duplicate]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_partition_guards[bad_partition]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_partition_guards[single_partition]",
+        "status": "passed"
+      }
+    ]
+  },
+  "clone": {
+    "timestamp": "2026-11-28T20:04:48.493986-03:00",
+    "time": "5.905",
+    "tests": "50",
+    "failures": "0",
+    "skipped": "0",
+    "errors": "0",
+    "cases": [
+      {
+        "case": "tests.integration.test_build.test_full_build_repeated",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_build.test_reconciliation_blocks_publication[missing]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_build.test_reconciliation_blocks_publication[orphan]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_build.test_reconciliation_blocks_publication[duplicate]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_build.test_reconciliation_blocks_publication[unreadable]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_build.test_exact_hash_and_collision",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_build.test_corrupt_jpeg",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_complement_real.test_published_and_exact_case_sets",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_complement_real.test_visual_completeness_and_flag_totals",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_complement_real.test_strata_have_correct_denominators",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_complement_real.test_original_classification_and_provenance",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_real.test_real_products_and_digests",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_real.test_real_source_keys_and_labels",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_real.test_real_archive_members",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_real.test_real_candidate_groups",
+        "status": "passed"
+      },
+      {
+        "case": "tests.integration.test_real.test_real_aggregate_reconciliation",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_complement.test_old_partition_column_cannot_hide_overlap",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_complement.test_missing_group_keys_block_partition[lesion_id]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_complement.test_missing_group_keys_block_partition[split_group]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_complement.test_missing_group_keys_block_partition[image_id]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_complement.test_blur_metrics_respond_to_known_blur",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_complement.test_luma_extremes[0-black_fraction]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_complement.test_luma_extremes[255-white_fraction]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_complement.test_dark_line_signal",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_complement.test_corners_and_overlapping_flags",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_complement.test_published_edges_apply_transitively",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_complement.test_unknown_reference_rejected",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_complement.test_decoded_match_independent_of_file_hash",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_clean_preserves_source_and_grain",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_normalization_records",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[image_id-ISIC_0000002]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[lesion_id-HAM_x]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[dx-inventado]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[dx_type-suspeita]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[age-NaN?]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[age--5]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[age-20.25]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[dataset-nova]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[localization-incerta]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_invalid_inputs_are_rejected[sex-sem documenta\\xe7\\xe3o]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_malformed_csv_rejected[wrong\\n]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_malformed_csv_rejected[lesion_id,image_id,dx,dx_type,age,sex,localization,dataset\\na,b\\n]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_malformed_csv_rejected[lesion_id,image_id,dx,dx_type,age,sex,localization,dataset\\n\\n]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_predictor_allowlist",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_partition_guards[lesion]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_partition_guards[group]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_partition_guards[missing]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_partition_guards[duplicate]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_partition_guards[bad_partition]",
+        "status": "passed"
+      },
+      {
+        "case": "tests.unit.test_contract.test_partition_guards[single_partition]",
+        "status": "passed"
+      }
+    ]
+  }
+}

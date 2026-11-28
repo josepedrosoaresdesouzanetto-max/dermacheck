@@ -1,0 +1,67 @@
+{
+  "baseline_inputs": {
+    "HAM10000_images_part_1.zip": "6202a599129c2efe81c25aea8586d422eeda8a4fae5df49dd7b7bbf956d419db",
+    "HAM10000_images_part_2.zip": "9677f30118c21ecc667a147de369d89acb25efab046fd32f6b13ad677ce2d6d0",
+    "HAM10000_metadata.csv": "de17ec44cb25ea9c3f6378ba18d69224c740afd62e86ec2edc6a894d6aa663d3"
+  },
+  "changed": [
+    {
+      "after": "c670d23a7ff1045aef6248e27022887dacc32e1c768dc7520024c492c9f82333",
+      "before": "03a90747338eafe3a3bf2556bd33082ed13a9e7bac53b6e942275af6749b8db8",
+      "path": "data/processed/lesoes_eda.parquet"
+    },
+    {
+      "after": "28ab041ead9286a3022d0056be4c91ece7997f905a7c46f269569ba7cf8bd2af",
+      "before": "06516353a5138dc759af8e808157f609316061834425511603d9a6d50f14c468",
+      "path": "data/processed/lesoes_ml_metadata.parquet"
+    },
+    {
+      "after": "0658afb97bf9bf69bfe5a8ad76c7a9ddb589c3f68d04d58d2449fabe816977ae",
+      "before": "f96c43cc0c7feddfc08915c3f088f54e6e10d0ed3576133cbee94555151e930c",
+      "path": "reports/validations/audit.json"
+    }
+  ],
+  "changed_group_rows": {
+    "data/processed/lesoes_eda.parquet": 27,
+    "data/processed/lesoes_ml_metadata.parquet": 27
+  },
+  "current_outputs": 22,
+  "identical_to_clean": {
+    "data/processed/lesoes_bi.csv": "d41bc5b98958276ea273d5eb5223479e2b8c1b4552c6484e681216be7804111a",
+    "data/processed/lesoes_eda.parquet": "c670d23a7ff1045aef6248e27022887dacc32e1c768dc7520024c492c9f82333",
+    "data/processed/lesoes_ml_metadata.parquet": "28ab041ead9286a3022d0056be4c91ece7997f905a7c46f269569ba7cf8bd2af",
+    "reports/private/image_inventory.parquet": "7fa9a782da8d81bc264d5895f80ec0053c57d7a1cace3072675a9e75d460c369",
+    "reports/private/lesion_cases.csv": "c5febfd545a3e1c349956bea406e2d941dfc50c3f635b94983397e88aa731b58",
+    "reports/private/pair_evidence.csv": "f6cb6d9c17fea6a228a8e9fcca22697475510132103372ba504a010ddd2894cd",
+    "reports/private/similar_pairs.csv": "6762ba2c543ee4ee7fb3f2d4661826e7edee11a172714ac9027475e5e06086a4",
+    "reports/private/visual.csv": "0a021a0cb49933448f6858962ff36456b9e4482e5c5b15f386265b0f787034de",
+    "reports/private/within_lesion.csv": "4f876fd9b123fe0e459ffc83b482e22f0f4c9e9649e4546f30ef01a172130148",
+    "reports/tables/classes.csv": "9714f7b8aa7dba7992eac8f03eece617e9d47c1dbfb5983c93337d9e64e1fd7c",
+    "reports/tables/collection_classes.csv": "4ae1160d6c8bb3cd1526c64b3bf051bc7db584a53a20df33d09e76df09b20352",
+    "reports/tables/completeness.csv": "8b792a298eeba9e7d11095f33f08b14ffed4f03c8d97dcac6a99fd7146778af2",
+    "reports/tables/confirmation.csv": "891bb54cb34905a561323780c12a94f4a8ba55c08f2c67ca22d662d65c7defbe",
+    "reports/tables/distributions.csv": "36f0bcab3f59694905dac4711328ca9c6401eb47d66d6a57fdd0336476a6750f",
+    "reports/tables/image_formats.csv": "07f771d1504e072c87a713b969495f1b27bcb473020385cfaacaa2c7e0d64dac",
+    "reports/tables/missing_by_class.csv": "a76d6a8a45746b9206fc863dc3ebc2246abad0327b67520bb64151db724b1ac7",
+    "reports/tables/missing_fields_per_row.csv": "7e4da9ec92437a223145c47af5284af32075d9de36c0dec97b63f8706c976eda",
+    "reports/tables/missing_patterns.csv": "5415dc2f3c0d43c231e69683d78e7ef10c143cc9c75814a739379214c4e3f569",
+    "reports/tables/strata.csv": "066c1bc1861bdba6caec2c85284af54dd6823a40cb177250fa67635740341c6d",
+    "reports/tables/transformations.csv": "dfd31345297c63b1c9c00f520f8ca1f06d8d8b0eec9c08d874c5d6b914915ccb",
+    "reports/tables/visual_flags.csv": "2dcba54b2fdf4f9073ef271c225ace650132189c8b39b6397b0db3d6065914db",
+    "reports/validations/audit.json": "0658afb97bf9bf69bfe5a8ad76c7a9ddb589c3f68d04d58d2449fabe816977ae"
+  },
+  "new": [
+    "reports/private/lesion_cases.csv",
+    "reports/private/pair_evidence.csv",
+    "reports/private/visual.csv",
+    "reports/tables/confirmation.csv",
+    "reports/tables/missing_patterns.csv",
+    "reports/tables/strata.csv",
+    "reports/tables/visual_flags.csv"
+  ],
+  "original_outputs": 15,
+  "review_inputs": {
+    "near_duplicates_different_times.csv": "6c4aff9e4b138c25765045783de8a47273051448da13670bad9087f87530492a",
+    "newly_discovered_duplicates.csv": "fafe916c6a97c4d6c6de3c7c93eae1f7eb601680692c25ea82c8ef595fca73c7"
+  }
+}

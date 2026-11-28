@@ -1,0 +1,14 @@
+﻿dx,dx_type,images,lesions
+akiec,histo,327,228
+bcc,histo,514,327
+bkl,confocal,69,34
+bkl,consensus,264,206
+bkl,histo,766,487
+df,consensus,60,44
+df,histo,55,29
+mel,histo,1113,614
+nv,consensus,503,332
+nv,follow_up,3704,3704
+nv,histo,2498,1367
+vasc,consensus,75,65
+vasc,histo,67,33
