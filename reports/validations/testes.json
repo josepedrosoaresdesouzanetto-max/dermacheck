@@ -1,8 +1,8 @@
 {
   "desenvolvimento": {
     "command": "python -m pytest -q",
-    "timestamp": "2026-11-28T17:43:39.992872-03:00",
-    "seconds": 8.38,
+    "timestamp": "2026-11-28T17:54:13.912091-03:00",
+    "seconds": 6.951,
     "tests": 34,
     "errors": 0,
     "failures": 0,
@@ -148,8 +148,8 @@
   },
   "clone_limpo": {
     "command": "python -m pytest -q",
-    "timestamp": "2026-11-28T17:49:25.816363-03:00",
-    "seconds": 7.446,
+    "timestamp": "2026-11-28T17:54:13.913743-03:00",
+    "seconds": 6.923,
     "tests": 34,
     "errors": 0,
     "failures": 0,
