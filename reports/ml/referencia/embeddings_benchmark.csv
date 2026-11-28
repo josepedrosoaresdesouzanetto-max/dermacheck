@@ -1,0 +1,6 @@
+cache_hit,seconds,rows,mask,partition
+False,85.90487080000457,6997,,train
+False,21.53545170000143,1488,,validation
+False,0.6733487000019522,56,center,validation
+False,0.6882568000000902,56,corner,validation
+False,19.941936900002474,1530,,test

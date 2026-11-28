@@ -1,0 +1,22 @@
+{
+  "bootstrap_reps": 500,
+  "commit": "d624abe8cb4011c7d0ebf5679aaafba54ef6289e",
+  "cpu_backend": true,
+  "cuda_devices": 0,
+  "cv_fits": 63,
+  "finish_utc": "2026-11-28T23:23:11.582727+00:00",
+  "hardware": {
+    "cpu": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "logical": 12,
+    "ram": 17063505920
+  },
+  "load_validate_split_seconds": 5.56340760000603,
+  "opencl_available": true,
+  "opencv": "4.13.0",
+  "python": "3.13.5",
+  "seed": 2026,
+  "sklearn": "1.7.2",
+  "start_utc": "2026-11-28T23:20:33.207082+00:00",
+  "total_seconds": 158.51977780000016,
+  "weight_sha": "1eeff551a67ae8d565ca33b572fc4b66e3ef357b0eb2863bb9ff47a918cc4088"
+}

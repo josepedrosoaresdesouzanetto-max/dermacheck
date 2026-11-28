@@ -10,7 +10,7 @@ O Módulo 1, sob responsabilidade de Pedro Netto, fornece metadados reconciliado
 |---|---|
 | 1 · Engenharia e qualidade | [Reprodução](docs/guia_reproducao.md) e [aceite](docs/aceite.md) |
 | 2 · Análise exploratória | `data/processed/lesoes_eda.parquet` |
-| 3 · Machine Learning | `data/processed/lesoes_ml_metadata.parquet` e regras de agrupamento |
+| 3 · Machine Learning | [Relatório experimental](docs/ml_relatorio_tecnico.md), [reprodução](docs/ml_guia_reproducao.md) e [entrega à equipe](docs/ml_handoff_equipe.md) |
 | 4 · Explicabilidade | [Dicionário](docs/dicionario_dados.md) e limites de interpretação |
 | 5 · Business Intelligence | `data/processed/lesoes_bi.csv` e contagem distinta de lesões |
 | 6 · Documentação | [Relatório técnico](docs/relatorio_tecnico_engenharia.md) e [roteiro](docs/roteiro_apresentacao.md) |
