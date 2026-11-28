@@ -6,6 +6,15 @@ from pathlib import Path
 
 import pandas as pd
 
+from .complement import (
+    METRICS,
+    PRIVATE,
+    PUBLIC,
+    REFERENCES,
+    pair_evidence,
+    reference_pairs,
+    write_findings,
+)
 from .images import scan_images, similar_pairs, split_groups
 from .metadata import COLUMNS, DOMAINS, EDA, ML, clean, read_csv
 from .source import CSV, digest, json_out, verify_inputs
@@ -20,7 +29,7 @@ def csv_table(path, frame):
     frame.to_csv(path, index=False, lineterminator="\n", encoding="utf-8-sig")
 
 
-def build(raw, images, out):
+def build(raw, images, out, references=None):
     tables = out / "reports/tables"
     private = out / "reports/private"
     for path in [tables, private, out / "data/processed", out / "reports/validations"]:
@@ -35,19 +44,23 @@ def build(raw, images, out):
             f"Falha na reconciliação: ausentes={missing[:5]} órfãos={orphan[:5]} "
             f"ilegíveis/formato={invalid.sum()} IDs repetidos={images.image_id.duplicated().sum()}"
         )
-    images.drop(columns="thumbnail").to_parquet(private / "image_inventory.parquet", index=False)
+    images.drop(columns=["thumbnail", "pixel_sha256", *METRICS]).to_parquet(
+        private / "image_inventory.parquet", index=False
+    )
     pairs = similar_pairs(images)
     lesion = clean_data.set_index("image_id").lesion_id
     labels = clean_data.set_index("image_id").dx
     pairs["same_lesion"] = pairs.left_id.map(lesion).eq(pairs.right_id.map(lesion))
     pairs["same_dx"] = pairs.left_id.map(labels).eq(pairs.right_id.map(labels))
     csv_table(private / "similar_pairs.csv", pairs)
+    evidence = pair_evidence(images, clean_data, pairs, references)
+    write_findings(raw, images, evidence, out)
     result = clean_data.merge(
         images[["image_id", "archive", "member"]].astype("string"),
         validate="one_to_one",
         on="image_id",
     )
-    result["split_group"] = split_groups(result, pairs)
+    result["split_group"] = split_groups(result, evidence)
     result["missing_fields"] = result[COLUMNS].isna().sum(axis=1).astype("int8")
     result = result[EDA].sort_values("image_id").reset_index(drop=True)
     result.to_parquet(out / EDA_FILE, index=False)
@@ -163,13 +176,18 @@ def prepare(root):
     manifest = verify_inputs(root)
     with tempfile.TemporaryDirectory(dir=root / "data") as temp:
         stage = Path(temp)
-        build(read_csv(root / "data/raw" / CSV), scan_images(root / "data/raw"), stage)
+        refs = reference_pairs(root)
+        build(read_csv(root / "data/raw" / CSV), scan_images(root / "data/raw"), stage, refs)
         files = {
             p.relative_to(stage).as_posix(): digest(p)
             for p in sorted(stage.rglob("*"))
             if p.is_file()
         }
-        receipt = {"inputs": {r["name"]: r["sha256"] for r in manifest["files"]}, "outputs": files}
+        receipt = {
+            "inputs": {r["name"]: r["sha256"] for r in manifest["files"]},
+            "review_inputs": REFERENCES,
+            "outputs": files,
+        }
         (root / RECEIPT).unlink(missing_ok=True)
         for name in files:
             target = root / name
@@ -200,11 +218,16 @@ def validate(root):
         "reports/private/within_lesion.csv",
         "reports/validations/audit.json",
         *(f"reports/tables/{t}.csv" for t in tables),
+        *(f"reports/tables/{name}" for name in PUBLIC),
+        *(f"reports/private/{name}" for name in PRIVATE),
     }
     if set(receipt["outputs"]) != required:
         raise ValueError("Arquivos do recibo incompatíveis com o contrato.")
     if receipt["inputs"] != {r["name"]: r["sha256"] for r in manifest["files"]}:
         raise ValueError("Linhagem de entrada divergente.")
+    refs = reference_pairs(root)
+    if receipt.get("review_inputs") != REFERENCES:
+        raise ValueError("Linhagem da revisão externa divergente.")
     for name, sha in receipt["outputs"].items():
         if digest(root / name) != sha:
             raise ValueError(f"Produto alterado: {name}")
@@ -235,4 +258,10 @@ def validate(root):
     pd.testing.assert_frame_equal(eda[list(locations)], locations)
     if eda.groupby("lesion_id").split_group.nunique().ne(1).any():
         raise ValueError("Agrupamento inconsistente.")
+    groups = eda.set_index("image_id").split_group
+    if (
+        groups.isna().any()
+        or not refs.left_id.map(groups).eq(refs.right_id.map(groups)).fillna(False).all()
+    ):
+        raise ValueError("Separação de par da revisão publicada.")
     return len(eda)

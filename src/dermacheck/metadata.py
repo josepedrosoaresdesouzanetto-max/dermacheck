@@ -93,7 +93,12 @@ def check_partition(ml, assignments):
     """Validate complete image -> partition mapping supplied by a downstream module."""
     if assignments.image_id.duplicated().any() or set(assignments.image_id) != set(ml.image_id):
         raise ValueError("Partição incompleta, duplicada ou com imagens desconhecidas.")
-    view = ml.merge(assignments[["image_id", "partition"]], validate="one_to_one")
+    keys = ["image_id", "lesion_id", "split_group"]
+    if ml[keys].isna().any().any() or ml[keys].eq("").any().any():
+        raise ValueError("Chaves ausentes impedem validar a partição.")
+    view = ml[keys].merge(
+        assignments[["image_id", "partition"]], on="image_id", validate="one_to_one"
+    )
     if (
         not view.partition.isin(["train", "validation", "test"]).all()
         or view.partition.nunique() < 2

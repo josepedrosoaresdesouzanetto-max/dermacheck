@@ -4,6 +4,7 @@ from pathlib import Path
 
 from filelock import FileLock
 
+from .complement import reference_pairs
 from .pipeline import prepare, validate
 from .source import acquire
 
@@ -18,6 +19,7 @@ def main():
     with FileLock(root / "data/pipeline.lock", timeout=1200):
         if args.action in ("download", "all"):
             acquire(root)
+            reference_pairs(root, download=True)
         if args.action in ("prepare", "all"):
             prepare(root)
         if args.action in ("validate", "all"):

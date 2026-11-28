@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
+from .complement import visual_metrics
 from .source import ZIP_NAMES
 
 
@@ -51,9 +52,16 @@ def scan_images(raw, archives=ZIP_NAMES):
                         im.load()
                         exif = im.getexif()
                         grey = im.convert("L")
+                        row.update(visual_metrics(grey))
+                        rgb = im.convert("RGB")
+                        h = hashlib.sha256(
+                            im.width.to_bytes(4, "big") + im.height.to_bytes(4, "big")
+                        )
+                        h.update(rgb.tobytes())
+                        row["pixel_sha256"] = h.hexdigest()
                         small = np.array(grey.resize((9, 8), Image.Resampling.LANCZOS))
                         bits = np.packbits(small[:, 1:] > small[:, :-1]).tobytes()
-                        thumbnail = im.convert("RGB").resize((32, 32), Image.Resampling.LANCZOS)
+                        thumbnail = rgb.resize((32, 32), Image.Resampling.LANCZOS)
                         row.update(
                             thumbnail=thumbnail.tobytes(),
                             format=im.format,
@@ -114,7 +122,8 @@ def split_groups(frame, pairs):
         return value
 
     lesions = frame.set_index("image_id").lesion_id.to_dict()
-    for pair in pairs.loc[pairs.same_bytes | pairs.rgb_mae.le(4)].itertuples():
+    links = pairs["group_link"] if "group_link" in pairs else pairs.same_bytes | pairs.rgb_mae.le(4)
+    for pair in pairs.loc[links].itertuples():
         a, b = sorted([find(lesions[pair.left_id]), find(lesions[pair.right_id])])
         parents[b] = a
     return frame.lesion_id.map(lambda v: find(v)).astype("string")
