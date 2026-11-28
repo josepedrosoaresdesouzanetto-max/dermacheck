@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools==84.2.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dermacheck"
+version = "1.0.0"
+requires-python = ">=3.13,<3.14"
+dependencies = ["pandas==2.3.3", "numpy==2.4.3", "pyarrow==23.0.1", "Pillow==12.1.1", "filelock==3.20.3"]
+
+[project.optional-dependencies]
+dev = ["pytest==9.1.1", "ruff==0.17.6"]
+
+[project.scripts]
+dermacheck = "dermacheck.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["real: exige originais e produtos locais"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
