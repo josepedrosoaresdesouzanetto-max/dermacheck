@@ -161,6 +161,15 @@ def build(raw, images, out, references=None):
         "grouped_cross_lesion_pairs": int((pairs.rgb_mae.le(4) & ~pairs.same_lesion).sum()),
         "grouped_cross_label_pairs": int((pairs.rgb_mae.le(4) & ~pairs.same_dx).sum()),
         "split_groups": result.split_group.nunique(),
+        "partition_link_pairs": int(evidence.group_link.sum()),
+        "partition_cross_lesion_pairs": int(
+            (evidence.group_link & evidence.lesion_left.ne(evidence.lesion_right)).sum()
+        ),
+        "published_match_pairs": int(evidence.reference.eq("published_match").sum()),
+        "published_uncertain_pairs": int(evidence.reference.eq("published_control").sum()),
+        "partition_method_disagreements": int(
+            (evidence.group_link & evidence.method_left.ne(evidence.method_right)).sum()
+        ),
         "exif_images": int(images.exif_tags.gt(0).sum()),
         "gps_images": int(images.gps.sum()),
         "xmp_images": int(images.xmp.sum()),
