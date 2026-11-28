@@ -1,5 +1,9 @@
 data/
 reports/private/
+reports/ml/**/private/
+*.joblib
+*.onnx
+*.npy
 reports/logs/*.xml
 *.part
 *.zip

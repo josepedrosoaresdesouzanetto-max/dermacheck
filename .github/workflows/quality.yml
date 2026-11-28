@@ -11,6 +11,6 @@ jobs:
         with:
           python-version: '3.13'
           cache: pip
-      - run: python -m pip install -c requirements-lock.txt -e ".[dev]"
+      - run: python -m pip install -c requirements-ml-lock.txt -e ".[dev,ml]"
       - run: python -m ruff check .
       - run: python -m pytest -m "not real" -q
