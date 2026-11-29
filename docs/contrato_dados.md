@@ -1,5 +1,7 @@
 # Contrato de dados • versão 1.1
 
+A versão 1.1 abaixo rege os produtos HAM10000 consumidos pelo ML histórico. A distribuição acadêmica com seis fontes tem grãos, alvos, partições e diretórios próprios. [Contrato multibase 1.0](contrato_multibase.md)
+
 **Migração do agrupamento.** O formato e as colunas permanecem compatíveis com a versão 1. Para trabalho novo de modelagem, regenere os produtos e use o novo `split_group` do Parquet. Ele reúne as lesões de origem, os pares locais estritos e os 20 pares entre IDs distintos documentados por revisão externa. Desses, dois têm identidade inconclusiva e ficam juntos por precaução. A mudança de valor em 27 linhas pode invalidar divisões anteriores. Passe o mapeamento antigo a `check_partition(ml_atual, atribuicoes_antigas)` e, se houver sobreposição, refaça a divisão por grupo. Toda contagem de lesões continua baseada em `lesion_id`. [Evidência e reprodução](auditoria_complementar_final.md)
 
 **Uma linha corresponde a um `image_id`.** A chave de lesão pode repetir. Todos os produtos ficam em `data/processed/`, ordenados por `image_id`. IDs são texto. Chaves e alvo são obrigatórios. O dicionário enumera os domínios, os tipos e os nulos. Uma alteração incompatível exige nova versão do contrato e revisão pelos módulos consumidores.

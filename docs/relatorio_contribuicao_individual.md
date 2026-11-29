@@ -1,5 +1,15 @@
 # Relatório individual de contribuição técnica
 
+## Pedro Netto · Engenharia e Qualidade de Dados
+
+| Etapa | Contribuição no projeto | Evidência |
+|---|---|---|
+| 1 · HAM10000 | Aquisição verificável, reconciliação de 10.015 imagens e seus metadados, preparação CSV/Parquet e controle de qualidade | [Engenharia original](relatorio_tecnico_engenharia.md) |
+| 2 · Auditoria complementar | Investigação de duplicação, divergências de atributos, qualidade visual e proteção de grupos relacionados. A suíte da engenharia passou a 50 testes. | [Auditoria HAM](auditoria_complementar_final.md) |
+| 3 · Integração multibase | Inventário do pacote, comparação por fonte, separação de grãos, conflitos, contratos novos, produtos analíticos e recontagem por SQL. Os seis novos testes elevam o total desta branch para 56. | [Relatório multibase](relatorio_engenharia_multibase.md) |
+
+Pedro localizou e disponibilizou o pacote do professor, definiu o escopo do Módulo 1 e solicitou preservação da HAM e do ML. A sessão registra a execução técnica automatizada pelo Codex, incluindo implementação, regras conservadoras de consolidação, testes e abertura da proposta de revisão. A equipe poderá usar as tabelas de fatores e de biópsia para suas análises. Permanecem com Pedro e os responsáveis pelos cartões a revisão das convenções, a interpretação de associação, os gráficos e a defesa acadêmica. O PR registra uma proposta técnica, sujeita ao aceite humano.
+
 **Contribuição complementar.** Pedro solicitou a reabertura da auditoria e definiu critérios de investigação e preservação. Codex executou a recontagem, a verificação visual dirigida, o cotejo com a revisão científica e as correções de software. A fase complementar ampliou a suíte de 34 para 50 testes e identificou 20 pares entre IDs de lesão distintos que merecem proteção no particionamento. A equipe deve validar as interpretações em sua apresentação. As seções abaixo documentam a entrega inicial. [Relatório complementar](auditoria_complementar_final.md)
 
 **Pedro Netto**  
