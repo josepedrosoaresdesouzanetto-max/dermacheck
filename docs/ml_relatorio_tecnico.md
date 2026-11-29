@@ -1,5 +1,9 @@
 # DermaCheck • relatório técnico de Machine Learning
 
+## Resultado da segunda rodada
+
+A MobileNetV3 Small congelada com 576 atributos, cabeça logística C=0,01, ponderação intermediária e temperatura 0,98370 foi selecionada na Fase 2. O Macro F1 de validação passou de 0,487 para 0,534. O recall médio caiu de 57,2% para 53,4% e houve dois acertos a menos em mel. O teste da primeira rodada já era conhecido e foi usado somente depois do congelamento, em comparação exploratória. Em 135 lesões de Barcelona, a diferença de Macro F1 foi +0,027, com intervalo de 95% que inclui zero. Os resultados abaixo preservam o registro da primeira rodada. [Relatório completo da Fase 2](ml_otimizacao_fase2.md) · [Análise dos erros](ml_analise_erros_avancada.md) · [Painel externo](ml_validacao_externa.md)
+
 Módulo 3 · FAP 2026 · Experimento interno HAM10000 v4.0 · 28/11/2026
 
 ## 1. Resumo executivo

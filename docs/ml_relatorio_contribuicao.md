@@ -1,5 +1,11 @@
 # Contribuição individual • Pedro Netto
 
+## Segunda rodada de otimização
+
+Pedro solicitou usar a primeira entrega como referência, restringiu o desenvolvimento ao treino e à validação, definiu Macro F1 como métrica principal e exigiu investigação de fonte externa, custos, explicabilidade dos erros e preservação do PR em rascunho. A solicitação registra essas decisões humanas. A escolha de MobileNetV3 Small, as ponderações, as duas sementes e o desenho do painel de Barcelona foram decisões de implementação tomadas pelo Codex dentro desse escopo.
+
+O Codex executou sete configurações, repetiu o treinamento em outro ambiente, recontou as matrizes, verificou as partições, conferiu a procedência das imagens externas e redigiu os relatórios. O selecionado obteve +0,047 de Macro F1 na validação, acompanhado de queda de 3,8 pontos percentuais na acurácia balanceada. Pedro e a equipe podem verificar tanto o ganho quanto a perda nos mesmos registros. A revisão humana e a defesa acadêmica permanecem pendentes. [Decisões registradas antes do ajuste](ml_protocolo_fase2.md) · [Evidência do segundo treinamento](../reports/ml/fase2_revisao/auditoria.json)
+
 **Projeto DermaCheck, FAP 2026 — contribuição adicional no Módulo 3.**
 
 Pedro solicitou estender a engenharia de dados já entregue a um experimento de classificação das sete categorias da HAM10000. Definiu requisitos de proteção por grupo, comparação com baselines, explicabilidade, rastreabilidade e uso educacional. Também autorizou trabalho na branch feature/machine-learning e condicionou o experimento visual à viabilidade computacional.

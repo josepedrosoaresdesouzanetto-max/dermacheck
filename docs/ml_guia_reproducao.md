@@ -1,5 +1,35 @@
 # Reprodução do Módulo 3
 
+## Segunda rodada
+
+Use Python 3.13, o ambiente do Módulo 3 e uma nova pasta de saída em cada comando. Em clone novo, comece pelas instruções da primeira rodada abaixo, inclusive o preparo dos dados e o ajuste histórico em `reports/ml/minha_execucao`. Um clone Git inclui os resultados agregados; os arquivos privados que a segunda rodada consome são produzidos pela primeira. Em seguida execute, a partir da raiz do repositório, em PowerShell:
+
+```powershell
+$py = ".\.venv\Scripts\python.exe"
+$ref = "reports/ml/minha_execucao"
+$novo = "reports/ml/nova_fase2"
+$bcn = "reports/ml/nova_triagem_bcn"
+$avaliacao = "reports/ml/nova_avaliacao"
+& $py -m pip install -r requirements-phase2-cpu.txt
+& $py -m dermacheck.ml.phase2_audit --reference $ref --out reports/ml/nova_auditoria
+& $py -m dermacheck.ml.phase2_features --reference $ref --out reports/ml/novo_custo
+& $py -m dermacheck.ml.phase2_train --reference $ref --out $novo
+& $py -m dermacheck.ml.phase2_external --out $bcn
+& $py -m dermacheck.ml.phase2_evaluate --reference $ref --run $novo --external $bcn --out $avaliacao
+& $py -m dermacheck.ml.phase2_robustness --reference $ref --run $novo --out reports/ml/nova_robustez
+& $py -m dermacheck.ml.phase2_review --reference $ref --run $novo --external $bcn --evaluation $avaliacao --out reports/ml/nova_revisao.json
+$env:DERMACHECK_PHASE2_RUN = $novo
+$env:DERMACHECK_ML_RUN = $ref
+& $py -m pytest -q
+& $py -m ruff check .
+```
+
+Para conferir a repetição dos sete ajustes, execute o treinamento novamente em outro clone do mesmo commit, com ambiente próprio e cache de ativações vazio. Acrescente `--replica CAMINHO_DA_SEGUNDA_EXECUCAO` ao revisor e escolha um novo arquivo em `--out`. A comparação verifica as escolhas e probabilidades por imagem. O commit de treinamento dos modelos de referência nesta rodada foi `fe1e828`. Os recibos de dados, folds e modelos da primeira rodada fixam a entrada. A auditoria final lê e verifica o hash do artefato selecionado. Diferenças entre BLAS, CPUs, versões de bibliotecas ou backend podem mudar aritmética e tempo.
+
+Para inferência em uma dermatoscopia de pesquisa autorizada, use `python -m dermacheck.ml.phase2_inference --run reports/ml/nova_fase2 CAMINHO_DA_IMAGEM`. A saída contém as sete classes e suas pontuações. A pasta `data/external/bcn2019` e os subdiretórios `private` guardam arquivos individuais localmente. O experimento externo exige acesso às fichas e aos JPEGs oficiais. [Licença e origens externas](ml_validacao_externa.md) · [Protocolo e critérios de promoção](ml_protocolo_fase2.md)
+
+## Primeira rodada
+
 A execução de referência foi feita em Python 3.13.5 com as versões fixadas em requirements-ml-lock.txt. Use uma pasta nova para os resultados. O repositório contém métricas e figuras agregadas. Modelos joblib, predições por imagem, manifestos individuais, pesos ONNX e cache de embeddings ficam locais. O ramo de visão utiliza o modelo oficial SqueezeNet 1.1 do ONNX Model Zoo, verificado por SHA-256. [Proveniência dos pesos](https://github.com/onnx/models/tree/c5cae0f1942c8d7727372c7b1f6b485aa39e4421/validated/vision/classification/squeezenet) · [Licença e atribuição dos dados](fontes_e_licencas.md)
 
 ```powershell

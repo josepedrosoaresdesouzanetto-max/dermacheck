@@ -1,5 +1,21 @@
 # Aceite técnico do Módulo 3
 
+## Evidências da Fase 2
+
+| Verificação | Resultado observado |
+|---|---|
+| Referência e população | Os 67 testes anteriores passaram antes das modificações. Os oito artefatos históricos e o manifesto de 10.015 imagens estavam disponíveis. |
+| Isolamento | Os três folds continham apenas grupos de treino. Os 35 vínculos protegidos permaneceram íntegros. O recibo da seleção precedeu as novas inferências histórica e externa. |
+| Experimentos | Sete execuções com identificador, semente, fonte, commit, hiperparâmetros, tempo, memória, tamanho, métricas e hash. Duas arquiteturas, três intensidades de ponderação, vistas de treino e ajuste parcial em duas sementes. |
+| Repetição | Sete conjuntos de probabilidades de validação idênticos em outro clone e venv com cache inicial vazio. Mesma configuração e SHA-256 da cabeça selecionada. |
+| Inferência e recontagem | Sete modelos reabertos; reprodução a partir dos pixels em 14 imagens por modelo. Matrizes de validação, teste histórico e painel externo conferidas a partir dos escores individuais. |
+| Testes locais | 84 aprovados, zero falhas, zero pulos. Ruff aprovado. A CI executa a parcela portável. |
+| Generalização | 135 lesões, seis classes, origem Barcelona. A diferença de Macro F1 externo tem intervalo de 95% de −0,056 a +0,120. Independência entre pacientes e validade clínica permanecem em aberto. |
+
+[Auditoria independente por código](../reports/ml/fase2_revisao/auditoria.json) · [Recibo dos testes](../reports/ml/fase2_revisao/testes.json) · [Relatório final](ml_otimizacao_fase2.md)
+
+## Critérios da primeira rodada
+
 | Critério | Estado | Evidência verificada |
 |---|---|---|
 | Dados carregados | Concluído | Recibo do Módulo 1, 10.015 imagens e hashes em preflight.json. |
