@@ -188,6 +188,12 @@ def build(root, archive, out, ham_root):
     inventory_rows = inventory(root, archive)
     folder = root / "02_dados"
     d = image_table(folder)
+    receipt = json.loads((ham_root / "data/manifests/delivery.json").read_text(encoding="utf-8"))
+    for artifact in [ML_FILE, "reports/private/pair_evidence.csv"]:
+        require(
+            digest(ham_root / artifact) == receipt["outputs"][artifact],
+            "Entrada HAM alterada: " + artifact,
+        )
     links = pd.read_csv(ham_root / "reports/private/pair_evidence.csv").query("group_link").copy()
     assignments = d[d.base.eq("ham10000")].set_index("id_imagem").particao
     for side in ["left", "right"]:
@@ -220,6 +226,11 @@ def build(root, archive, out, ham_root):
         ham_root / ML_FILE, columns=["lesion_id", "split_group"]
     ).drop_duplicates()
     unique(previous, ["lesion_id"])
+    split = previous.set_index("lesion_id").split_group
+    require(
+        links.lesion_left.map(split).eq(links.lesion_right.map(split)).all(),
+        "Grupos técnicos incompatíveis com os vínculos protegidos",
+    )
     ham = ml.base.eq("ham10000")
     ml.loc[ham, "grupo_ml"] = ml.loc[ham, "unidade_id"].map(
         previous.set_index("lesion_id").split_group
