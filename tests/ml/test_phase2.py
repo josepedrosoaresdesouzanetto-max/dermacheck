@@ -1,5 +1,6 @@
 import io
 import json
+import os
 from pathlib import Path
 
 import numpy as np
@@ -140,12 +141,13 @@ def test_frozen_artifact_hash_checked_before_load(tmp_path):
 
 @pytest.mark.real
 def test_phase2_frozen_real():
-    root = Path.cwd()
-    run = root / "reports/ml/fase2"
+    root = Path(os.environ.get("DERMACHECK_ROOT", "."))
+    run = Path(os.environ.get("DERMACHECK_PHASE2_RUN", root / "reports/ml/fase2"))
+    reference = Path(os.environ.get("DERMACHECK_ML_RUN", root / "reports/ml/referencia"))
     if not (run / "private").exists():
         pytest.skip("Exige ajuste local da fase 2")
     lock = json.loads((run / "freeze.json").read_text())
-    baseline = pd.read_csv(root / "reports/ml/referencia/private/partitions.csv")
+    baseline = pd.read_csv(reference / "private/partitions.csv")
     assert baseline.groupby("split_group").partition.nunique().max() == 1
     pairs = pd.read_csv(root / "reports/private/pair_evidence.csv").query("group_link")
     part = baseline.set_index("image_id").partition
