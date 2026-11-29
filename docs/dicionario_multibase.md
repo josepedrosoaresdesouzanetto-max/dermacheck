@@ -21,3 +21,9 @@ A descrição original de cada campo está nas 180 linhas de `02_dados/00_dicion
 | particao, particao_oficial_derm7pt | Divisões acadêmica e oficial. Escolher uma convenção por experimento. |
 | grupo_ml, particao_ml | Identificador de proteção dentro da fonte e divisão após quarentena dos componentes HAM que cruzam partições acadêmicas. |
 | prod_*, v8_* | Predições históricas fornecidas para imagens de teste. Excluídas dos fatores preditores. |
+
+## Denominadores confirmados
+
+**Imagem** é uma linha do catálogo identificada por (base, id_imagem), totalizando 42.395 registros. **Unidade acadêmica** é (base, unidade_id), com 24.323 valores. **Lesão documentada** é a unidade considerada adequada à análise conservadora após retirar 2.365 grupos de quase duplicatas e 2.084 grupos ISIC baseados no ID da imagem. O total desse recorte é 19.874. Esses identificadores têm validade dentro da fonte.
+
+**Paciente** é a pessoa com identificador documentado. O PAD contém 1.373 IDs para 1.891 lesões. **Grupo técnico** é o componente usado para manter registros relacionados na mesma partição. A partição de uma foto, a identidade da lesão e a identidade do paciente podem ter grãos diferentes. O número zero na coluna pacientes_pad das demais fontes significa zero identificadores PAD disponíveis naquela fonte. [Perfil por fonte](../reports/multibase/perfil.csv)

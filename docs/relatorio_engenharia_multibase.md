@@ -92,3 +92,24 @@ As duas execuções em destinos diferentes produziram os mesmos hashes dos **19 
 | B17 | Tabelas de todas as fontes e subconjunto com biópsia | Concluído para engenharia · interpretação coletiva pendente |
 
 **Concluído** para os critérios de localização, inventário, integridade, análise documental, identificação das seis bases, recontagens, auditoria, registro de problemas, tratamento, padronização, produtos por imagem e por unidade, EDA, BI, compatibilidade com ML, avaliação dos nove cartões, testes locais, reprodução no mesmo ambiente, relatório técnico e contribuição individual. A entrega no GitHub é proposta para revisão em PR. **Parcial** para o aceite coletivo até revisão de grãos, convenção de malignidade e interpretações dos cartões. O conjunto conservador já pode alimentar a análise descritiva da equipe com os denominadores documentados. Ele não oferece independência verificável de pacientes entre as seis fontes.
+
+## Conferência final sobre os arquivos entregues
+
+O verificador releu os hashes dos 56 arquivos da pasta oficial e dos 19 produtos da entrega e da réplica. Os hashes dos produtos também coincidem com o inventário versionado. O catálogo e as evidências HAM foram consultados independentemente das colunas derivadas. Para as 7.470 lesões HAM o verificador reconstruiu, por conectividade entre IDs, quais lesões precisam permanecer juntas. A associação obtida coincide com os grupos do Parquet. As partições acadêmicas foram conferidas contra a origem; o subconjunto EDA foi conferido coluna a coluna e as contagens de todas as células do CSV de BI foram recalculadas no Parquet. [Resultado da auditoria](../reports/multibase/aceite_independente.json)
+
+Os seis vínculos cruzados abaixo foram revisados individualmente na ordem do recibo local. Cada linha une duas lesões em um componente distinto. Os seis têm correspondência publicada e bytes e pixels distintos na auditoria HAM. A similaridade é a registrada na fonte. O CSV individual preserva IDs, método e outras evidências para a revisão em ambiente autorizado.
+
+| Caso | Partições acadêmicas das pontas | Similaridade publicada | Imagens do componente |
+|---|---|---:|---:|
+| 1 | teste e treino | 0,966134 | 2 |
+| 2 | teste e treino | 0,965564 | 2 |
+| 3 | treino e validação | 0,964389 | 2 |
+| 4 | teste e treino | 0,972550 | 3 |
+| 5 | treino e validação | 0,954566 | 2 |
+| 6 | validação e teste | 0,951739 | 2 |
+
+O quarto componente explica por que 12 unidades em quarentena abrangem **13 imagens**. Verificamos no produto exportado a partição ML nula nas 12 unidades e a igualdade com a partição acadêmica nas demais. Restam 19.862 unidades com partição ML preenchida. O arquivo individual local é `reports/private/multibase_seis_vinculos.csv`; seu SHA-256 consta do resultado agregado.
+
+**Cartões.** B09 foi confrontado com o inventário físico e os esquemas. B10 teve os totais por fonte e as tabelas de classe e modalidade conferidos. B11 e B15 tiveram recontagem SQL das chaves e reconciliação do subconjunto EDA. B12 incluiu a inspeção dos componentes acima. B13 teve os denominadores por fator, fonte e grão verificados. Em B14 foram recontados os campos preenchidos e ausentes em cada grupo de respondentes PAD. B16 teve as equivalências entregues conferidas pelo manifesto, além da validação de idade e sexo na construção. B17 teve cada denominador e cada contagem positiva recalculados, inclusive nas fontes sem biópsia informada. A tabela de aceite anterior identifica as entregas coletivas pendentes. Os gráficos de B10 e B13, as conclusões de B14 e a interpretação de B17 seguem com os responsáveis.
+
+A execução final passou em 58 testes locais, inclusive os que exigem arquivos reais. O recibo da execução de 56 testes continua disponível como registro da etapa anterior. [Recibo final por caso](../reports/multibase/testes_aceite.json)

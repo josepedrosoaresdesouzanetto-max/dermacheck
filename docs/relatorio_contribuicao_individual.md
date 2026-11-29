@@ -83,3 +83,7 @@ Repositório privado [DermaCheck](https://github.com/josepedrosoaresdesouzanetto
 ## K. Responsabilidade humana e assistência de IA
 
 Pedro forneceu o escopo, a identificação do responsável, a divisão de módulos e os critérios de aceite. Ele solicitou explicitamente a priorização da HAM10000, a preservação dos originais, a separação por lesão e a distinção entre responsabilidade humana e execução automática. O Codex pesquisou as fontes, leu o material de apoio, escreveu e executou o código, efetuou transferências, produziu métricas, testes, commits e documentos. As validações registradas são automatizadas. A sessão não contém evidência de inspeção manual das imagens, de revisão individual do código por Pedro ou de aprovação docente. A leitura crítica, a defesa oral, a homologação e a adoção das decisões pela equipe permanecem com os responsáveis humanos.
+
+## Validação final para integração
+
+Pedro solicitou a revisão individual dos seis vínculos e a conferência dos 19 produtos, com preservação das divisões acadêmicas. O Codex executou a leitura dos arquivos, reconstruiu os componentes HAM, conferiu a quarentena de 12 unidades e seus 13 registros de imagem, recontou os dados dos cartões e executou 58 testes. A recontagem foi feita por código separado do construtor. A revisão humana do PR, dos gráficos e da interpretação coletiva permanece com Pedro e a equipe. [Evidências do aceite](../reports/multibase/aceite_independente.json)
