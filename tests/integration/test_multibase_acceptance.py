@@ -15,7 +15,7 @@ def test_transitive_protection_including_third_lesion():
 
 @pytest.mark.real
 def test_backlog_artifacts():
-    run = Path(os.getenv("DERMACHECK_MULTI_OUT", "data/multibase/entrega"))
+    run = Path(os.getenv("DERMACHECK_MULTI_OUT", "data/multibase/entrega-1.1"))
     reports = Path("reports/multibase")
     for name in [
         "perfil",

@@ -65,7 +65,7 @@ def test_conflict_and_null_consensus():
 
 @pytest.mark.real
 def test_multibase_release():
-    path = Path(os.getenv("DERMACHECK_MULTI_OUT", "data/multibase/entrega"))
+    path = Path(os.getenv("DERMACHECK_MULTI_OUT", "data/multibase/entrega-1.1"))
     manifest = json.loads((path / "multibase_manifest.json").read_text(encoding="utf-8"))
     for name, sha in manifest["produtos"].items():
         assert digest(path / name) == sha

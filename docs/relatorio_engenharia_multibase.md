@@ -1,4 +1,6 @@
-# Engenharia multibase do DermaCheck · revisão 1.0
+# Engenharia multibase do DermaCheck
+
+A revisão 1.1 recompôs 21.436 nomes diagnósticos por unidade e verificou a divergência do XLSX central. A matriz da homologação registra os itens específicos do checklist oficial que ainda exigem atuação da equipe, inclusive B16. As seções abaixo preservam as evidências históricas da revisão 1.0. [Parecer vigente](auditoria_independente_final_modulo1.md)
 
 ## Resultado e contexto
 
@@ -88,7 +90,7 @@ As duas execuções em destinos diferentes produziram os mesmos hashes dos **19 
 | B13 | Distribuições por fonte em dois grãos | Parcial · gráficos e interpretação da equipe |
 | B14 | Comparação PAD com/sem respostas e cobertura dos sintomas | Parcial · falta conclusão do responsável |
 | B15 | Unidades acadêmicas e EDA conservadora, com reconciliação | Concluído para engenharia |
-| B16 | Sexo, idade, região, valores brutos e tabelas de equivalência | Concluído para engenharia |
+| B16 | Sexo, idade, seis regiões do pacote e tabelas de equivalência | Parcial. Faltam proposta de maior detalhe e critério acordado para exposição solar. |
 | B17 | Tabelas de todas as fontes e subconjunto com biópsia | Concluído para engenharia · interpretação coletiva pendente |
 
 **Concluído** para os critérios de localização, inventário, integridade, análise documental, identificação das seis bases, recontagens, auditoria, registro de problemas, tratamento, padronização, produtos por imagem e por unidade, EDA, BI, compatibilidade com ML, avaliação dos nove cartões, testes locais, reprodução no mesmo ambiente, relatório técnico e contribuição individual. A entrega no GitHub é proposta para revisão em PR. **Parcial** para o aceite coletivo até revisão de grãos, convenção de malignidade e interpretações dos cartões. O conjunto conservador já pode alimentar a análise descritiva da equipe com os denominadores documentados. Ele não oferece independência verificável de pacientes entre as seis fontes.

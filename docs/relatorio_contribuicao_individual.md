@@ -87,3 +87,7 @@ Pedro forneceu o escopo, a identificação do responsável, a divisão de módul
 ## Validação final para integração
 
 Pedro solicitou a revisão individual dos seis vínculos e a conferência dos 19 produtos, com preservação das divisões acadêmicas. O Codex executou a leitura dos arquivos, reconstruiu os componentes HAM, conferiu a quarentena de 12 unidades e seus 13 registros de imagem, recontou os dados dos cartões e executou 58 testes. A recontagem foi feita por código separado do construtor. A revisão humana do PR, dos gráficos e da interpretação coletiva permanece com Pedro e a equipe. [Evidências do aceite](../reports/multibase/aceite_independente.json)
+
+## Homologação automatizada da revisão multibase 1.1
+
+Por solicitação de Pedro, o Codex recontou as seis fontes, confrontou as planilhas e o backlog com os arquivos, corrigiu a perda do nome diagnóstico, testou falhas de entrada e interrupção de exportação e produziu os anexos de B11, B12 e B17. O recibo discrimina os 78 casos executados, incluindo 16 que usam dados locais. Compete a Pedro revisar o PR e defender os grãos e a quarentena. A equipe ainda deve aprovar qualquer regra de exposição solar e apresentar as interpretações dos cartões. [Relatório de homologação](auditoria_independente_final_modulo1.md)

@@ -1,0 +1,1318 @@
+{
+  "conflitos_campo": 79,
+  "detalhes_fora_catalogo": 28,
+  "imagens": 42395,
+  "lesoes_documentadas": 19874,
+  "originais": {
+    "01_documentacao/01_documentacao_projeto.docx": {
+      "bytes": 17175,
+      "sha256": "28733ea33d822ced89515225934725875546b9c0c09fdfcc002fd85b33720165",
+      "text_chars": 7824,
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        25,
+        2
+      ]
+    },
+    "01_documentacao/02_dicionario_de_dados.docx": {
+      "bytes": 32178,
+      "sha256": "cda5beb0cbdddbc9f85a35d1d4458346941271129fa6a63078b8093378f20473",
+      "text_chars": 24691,
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        25,
+        4
+      ]
+    },
+    "01_documentacao/03_CRISP-DM_DermaCheck.docx": {
+      "bytes": 23055,
+      "sha256": "1519e2f0dbf24bf3b7980c86ff34b25f08cb96cf51e18fd4bf205d22bd00a2e9",
+      "text_chars": 15163,
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        25,
+        4
+      ]
+    },
+    "01_documentacao/04_pergunta_fatores_associados.docx": {
+      "bytes": 23026,
+      "sha256": "9219e57c10a0eeeff1c4dccd4eca15a17f32e83c2a729c37306272df42683c75",
+      "text_chars": 15069,
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        25,
+        6
+      ]
+    },
+    "02_dados/00_base_unica.csv": {
+      "bytes": 7798517,
+      "columns": [
+        "base",
+        "modalidade",
+        "id_imagem",
+        "id_grupo",
+        "diagnostico",
+        "diagnostico_nome",
+        "maligno",
+        "idade",
+        "sexo",
+        "local_anatomico",
+        "fototipo",
+        "confirmado_biopsia",
+        "particao",
+        "sexo_pad",
+        "idade_valida",
+        "faixa_etaria",
+        "regiao_corpo",
+        "grupo_fototipo",
+        "tipo_confirmacao",
+        "diagnostico_detalhado",
+        "fuma",
+        "bebe_alcool",
+        "usa_agrotoxico",
+        "historico_cancer_pele",
+        "historico_cancer",
+        "tem_agua_encanada",
+        "tem_rede_esgoto",
+        "lesao_coca",
+        "lesao_cresceu",
+        "lesao_doi",
+        "lesao_mudou",
+        "lesao_sangra",
+        "lesao_elevada",
+        "origem_pai",
+        "origem_mae",
+        "diametro_1_mm",
+        "diametro_2_mm",
+        "prod_classe_prevista",
+        "prod_score_malignidade",
+        "prod_encaminhar",
+        "v8_classe_prevista",
+        "v8_score_malignidade",
+        "v8_encaminhar"
+      ],
+      "rows": 42395,
+      "sha256": "29f59d97b77d070de67e8057f69873f85ca69bc335db1ab2af81ff2ec03b2c21",
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        9,
+        36
+      ]
+    },
+    "02_dados/00_base_unica.xlsx": {
+      "bytes": 3130597,
+      "sha256": "2f54a095e19aef8289bbbeb30c9be8aa4b97002dd166e203ce30d5b5d7ca8a11",
+      "sheets": {
+        "00_base_unica": [
+          42396,
+          43
+        ]
+      },
+      "zip_timestamp": [
+        2026,
+        11,
+        24,
+        15,
+        24,
+        8
+      ]
+    },
+    "02_dados/00_dicionario_de_dados.csv": {
+      "bytes": 24418,
+      "columns": [
+        "arquivo",
+        "coluna",
+        "tipo",
+        "descricao",
+        "valores_possiveis"
+      ],
+      "rows": 180,
+      "sha256": "25720ea98edd3f26b87b00f9d9518fb90df2eea5a2b149b0b494de1deab0fa0f",
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        19,
+        48
+      ]
+    },
+    "02_dados/01_catalogo_imagens.csv": {
+      "bytes": 4761509,
+      "columns": [
+        "base",
+        "modalidade",
+        "id_imagem",
+        "id_grupo",
+        "diagnostico",
+        "diagnostico_nome",
+        "maligno",
+        "idade",
+        "sexo",
+        "local_anatomico",
+        "fototipo",
+        "confirmado_biopsia",
+        "particao"
+      ],
+      "rows": 42395,
+      "sha256": "fdd24f6d7200d213a46b1cab3c39a653fa58da2d620916410aaf698c1fa5183b",
+      "zip_timestamp": [
+        2026,
+        10,
+        9,
+        9,
+        14,
+        36
+      ]
+    },
+    "02_dados/02_predicoes_teste.csv": {
+      "bytes": 2664631,
+      "columns": [
+        "modelo",
+        "base",
+        "modalidade",
+        "id_imagem",
+        "id_grupo",
+        "diagnostico",
+        "diagnostico_nome",
+        "maligno",
+        "idade",
+        "sexo",
+        "local_anatomico",
+        "fototipo",
+        "confirmado_biopsia",
+        "prob_akiec",
+        "prob_bcc",
+        "prob_bkl",
+        "prob_df",
+        "prob_mel",
+        "prob_nv",
+        "prob_scc",
+        "prob_vasc",
+        "classe_prevista",
+        "score_malignidade",
+        "limiar",
+        "encaminhar_dermatologista"
+      ],
+      "rows": 12419,
+      "sha256": "03b2f3e57f08fe82cb255d65a54337b03b40e18c077da783049fa38bdd4e03ff",
+      "zip_timestamp": [
+        2026,
+        10,
+        9,
+        9,
+        14,
+        36
+      ]
+    },
+    "02_dados/03_historico_treino.csv": {
+      "bytes": 32551,
+      "columns": [
+        "modelo",
+        "execucao",
+        "epoca",
+        "loss_treino",
+        "valid_balanced_accuracy",
+        "valid_melanoma_recall",
+        "valid_malignant_auc",
+        "valid_auc_ham10000",
+        "valid_auc_isic2019",
+        "valid_auc_pad_ufes20",
+        "segundos",
+        "valid_auc_milk10k",
+        "valid_melanoma_auc",
+        "valid_mean_auc",
+        "valid_auc_milk10k_clinica",
+        "valid_auc_pad_ufes20_clinica",
+        "valid_auc_derm7pt",
+        "valid_auc_derm7pt_clinica",
+        "valid_auc_fitzpatrick17k",
+        "valid_auc_fitzpatrick17k_clinica"
+      ],
+      "rows": 121,
+      "sha256": "f0f8d94a3a3600602abe87d7c923410eb0fc38a088b71413c5a98dcaa8d2194b",
+      "zip_timestamp": [
+        2026,
+        10,
+        9,
+        9,
+        14,
+        36
+      ]
+    },
+    "02_dados/04_metricas_por_versao.csv": {
+      "bytes": 4526,
+      "columns": [
+        "versao",
+        "data",
+        "descricao",
+        "limiar_unico",
+        "recorte",
+        "n",
+        "balanced_accuracy",
+        "acuracia",
+        "f1_macro",
+        "recall_melanoma",
+        "auc_maligno",
+        "ece",
+        "n_malignos",
+        "sensibilidade",
+        "especificidade",
+        "taxa_encaminhamento",
+        "auc_melanoma"
+      ],
+      "rows": 33,
+      "sha256": "216c586cafd22087a0754113a9945e121ecdae5589bf230eeb77b1d350d34521",
+      "zip_timestamp": [
+        2026,
+        10,
+        9,
+        9,
+        14,
+        36
+      ]
+    },
+    "02_dados/05_auditoria_fototipo.csv": {
+      "bytes": 917,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "grupo_fototipo",
+        "limiar_clinica",
+        "n",
+        "n_malignos",
+        "sensibilidade",
+        "especificidade",
+        "taxa_encaminhamento",
+        "auc_maligno",
+        "n_melanomas",
+        "melanomas_encaminhados"
+      ],
+      "rows": 8,
+      "sha256": "a90e6fa396fc5b72afee417837ba9b6b2f6aaee191b1b6ea7bfd7bc8f32e59a7",
+      "zip_timestamp": [
+        2026,
+        10,
+        9,
+        9,
+        14,
+        36
+      ]
+    },
+    "02_dados/06_base_caracteristicas_lesao.csv": {
+      "bytes": 583370,
+      "columns": [
+        "base",
+        "id_lesao",
+        "id_paciente",
+        "diagnostico",
+        "diagnostico_nome",
+        "diagnostico_original",
+        "maligno",
+        "particao",
+        "particao_oficial_derm7pt",
+        "n_imagens",
+        "idade",
+        "sexo",
+        "regiao_corpo",
+        "local_original",
+        "fototipo",
+        "confirmado_biopsia",
+        "elevacao",
+        "lesao_elevada",
+        "lesao_sangra",
+        "lesao_doi",
+        "lesao_coca",
+        "lesao_cresceu",
+        "lesao_mudou",
+        "diametro_1_mm",
+        "diametro_2_mm",
+        "diametro_maior_mm",
+        "rede_pigmentar",
+        "estrias",
+        "pigmentacao",
+        "estruturas_regressao",
+        "pontos_globulos",
+        "veu_azul_esbranquicado",
+        "estruturas_vasculares",
+        "escore_7_pontos",
+        "dificuldade_diagnostico",
+        "conduta_medica"
+      ],
+      "rows": 2902,
+      "sha256": "8da89330343a8c4bc87b5d7e3aab1c627769268013d9d4aec7ff78a049503d78",
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        9,
+        46
+      ]
+    },
+    "02_dados/originais/Derm7pt_meta.csv": {
+      "bytes": 156819,
+      "columns": [
+        "case_num",
+        "diagnosis",
+        "seven_point_score",
+        "pigment_network",
+        "streaks",
+        "pigmentation",
+        "regression_structures",
+        "dots_and_globules",
+        "blue_whitish_veil",
+        "vascular_structures",
+        "level_of_diagnostic_difficulty",
+        "elevation",
+        "location",
+        "sex",
+        "management",
+        "clinic",
+        "derm",
+        "case_id",
+        "notes"
+      ],
+      "rows": 1011,
+      "sha256": "471199fb86bcc97cd1521bcc4255bb3f9c563e2ed0ad3ff836392d81a3ed9d3b",
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        8,
+        34
+      ]
+    },
+    "02_dados/originais/Derm7pt_test_indexes.csv": {
+      "bytes": 1551,
+      "columns": [
+        "indexes"
+      ],
+      "rows": 395,
+      "sha256": "ee0b168a561b5b8c841d8f5ab6e1b42ea6136fd67bcf4251bb7cca6373dd8345",
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        8,
+        36
+      ]
+    },
+    "02_dados/originais/Derm7pt_train_indexes.csv": {
+      "bytes": 1611,
+      "columns": [
+        "indexes"
+      ],
+      "rows": 413,
+      "sha256": "09b90fbb1e1244b182701fc5903742d3f09a556b9e56e085d2b56f812828abb3",
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        8,
+        34
+      ]
+    },
+    "02_dados/originais/Derm7pt_valid_indexes.csv": {
+      "bytes": 807,
+      "columns": [
+        "indexes"
+      ],
+      "rows": 203,
+      "sha256": "faf999df0f6a5db24f0bbb02aa6716cab29030f934e32ece68c667e976b19608",
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        8,
+        36
+      ]
+    },
+    "02_dados/originais/HAM10000_metadata.csv": {
+      "bytes": 573293,
+      "columns": [
+        "lesion_id",
+        "image_id",
+        "dx",
+        "dx_type",
+        "age",
+        "sex",
+        "localization"
+      ],
+      "rows": 10015,
+      "sha256": "19917805e2fa94bb6bf7c189628d433188c86bfb99039e142fb3973b72e89878",
+      "zip_timestamp": [
+        2026,
+        10,
+        9,
+        9,
+        14,
+        36
+      ]
+    },
+    "02_dados/originais/MILK10k_metadata.csv": {
+      "bytes": 2906160,
+      "columns": [
+        "isic_id",
+        "url",
+        "license",
+        "attribution",
+        "pixels_x",
+        "pixels_y",
+        "image_manipulation",
+        "image_type",
+        "concomitant_biopsy",
+        "sex",
+        "anatom_site_1",
+        "diagnosis_1",
+        "diagnosis_2",
+        "diagnosis_3",
+        "diagnosis_4",
+        "diagnosis_confirm_type",
+        "melanocytic",
+        "age_approx",
+        "lesion_id",
+        "anatom_site_special",
+        "anatom_site_2"
+      ],
+      "rows": 10480,
+      "sha256": "bdc8d6a5428628a8d830cd936c11dabc82baefaa4579d9ac8171ae57c6f9f991",
+      "zip_timestamp": [
+        2026,
+        10,
+        9,
+        9,
+        14,
+        36
+      ]
+    },
+    "02_dados/originais/PAD-UFES-20_metadata.csv": {
+      "bytes": 316209,
+      "columns": [
+        "patient_id",
+        "lesion_id",
+        "smoke",
+        "drink",
+        "background_father",
+        "background_mother",
+        "age",
+        "pesticide",
+        "gender",
+        "skin_cancer_history",
+        "cancer_history",
+        "has_piped_water",
+        "has_sewage_system",
+        "fitspatrick",
+        "region",
+        "diameter_1",
+        "diameter_2",
+        "diagnostic",
+        "itch",
+        "grew",
+        "hurt",
+        "changed",
+        "bleed",
+        "elevation",
+        "img_id",
+        "biopsed"
+      ],
+      "rows": 2298,
+      "sha256": "14d145235cedb022548257acb0d84dcd949e2c916f65d2baa7c38ed5339e9527",
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        9,
+        32
+      ]
+    },
+    "03_planilhas_excel/00_base_unica.csv": {
+      "bytes": 7797273,
+      "columns": [
+        "base",
+        "modalidade",
+        "id_imagem",
+        "id_grupo",
+        "diagnostico",
+        "diagnostico_nome",
+        "maligno",
+        "idade",
+        "sexo",
+        "local_anatomico",
+        "fototipo",
+        "confirmado_biopsia",
+        "particao",
+        "sexo_pad",
+        "idade_valida",
+        "faixa_etaria",
+        "regiao_corpo",
+        "grupo_fototipo",
+        "tipo_confirmacao",
+        "diagnostico_detalhado",
+        "fuma",
+        "bebe_alcool",
+        "usa_agrotoxico",
+        "historico_cancer_pele",
+        "historico_cancer",
+        "tem_agua_encanada",
+        "tem_rede_esgoto",
+        "lesao_coca",
+        "lesao_cresceu",
+        "lesao_doi",
+        "lesao_mudou",
+        "lesao_sangra",
+        "lesao_elevada",
+        "origem_pai",
+        "origem_mae",
+        "diametro_1_mm",
+        "diametro_2_mm",
+        "prod_classe_prevista",
+        "prod_score_malignidade",
+        "prod_encaminhar",
+        "v8_classe_prevista",
+        "v8_score_malignidade",
+        "v8_encaminhar"
+      ],
+      "rows": 42395,
+      "sha256": "4728067314ee15fa15f7358459af23acc60930a746c391e003483a384e691fb0",
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        9,
+        40
+      ]
+    },
+    "03_planilhas_excel/00_dicionario_de_dados.csv": {
+      "bytes": 24196,
+      "columns": [
+        "arquivo",
+        "coluna",
+        "tipo",
+        "descricao",
+        "valores_possiveis"
+      ],
+      "rows": 180,
+      "sha256": "8ffc50535b48ffee637602d4e384afd723a2af468c9d78f60dd497a1b4fb37f8",
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        19,
+        48
+      ]
+    },
+    "03_planilhas_excel/01_catalogo_imagens.csv": {
+      "bytes": 4686521,
+      "columns": [
+        "base",
+        "modalidade",
+        "id_imagem",
+        "id_grupo",
+        "diagnostico",
+        "diagnostico_nome",
+        "maligno",
+        "idade",
+        "sexo",
+        "local_anatomico",
+        "fototipo",
+        "confirmado_biopsia",
+        "particao"
+      ],
+      "rows": 42395,
+      "sha256": "b3acb233a68d9210ae20a186c0b8bf5ff9de1f29a6f4bfa791aaa5385ebfecf8",
+      "zip_timestamp": [
+        2026,
+        10,
+        9,
+        10,
+        46,
+        46
+      ]
+    },
+    "03_planilhas_excel/02_predicoes_teste.csv": {
+      "bytes": 2664631,
+      "columns": [
+        "modelo",
+        "base",
+        "modalidade",
+        "id_imagem",
+        "id_grupo",
+        "diagnostico",
+        "diagnostico_nome",
+        "maligno",
+        "idade",
+        "sexo",
+        "local_anatomico",
+        "fototipo",
+        "confirmado_biopsia",
+        "prob_akiec",
+        "prob_bcc",
+        "prob_bkl",
+        "prob_df",
+        "prob_mel",
+        "prob_nv",
+        "prob_scc",
+        "prob_vasc",
+        "classe_prevista",
+        "score_malignidade",
+        "limiar",
+        "encaminhar_dermatologista"
+      ],
+      "rows": 12419,
+      "sha256": "e41f2adb5c39c7bb8e9c51f67a92a14375a9f46e8a2c4bffa77ac07426228275",
+      "zip_timestamp": [
+        2026,
+        10,
+        9,
+        9,
+        14,
+        36
+      ]
+    },
+    "03_planilhas_excel/03_historico_treino.csv": {
+      "bytes": 32551,
+      "columns": [
+        "modelo",
+        "execucao",
+        "epoca",
+        "loss_treino",
+        "valid_balanced_accuracy",
+        "valid_melanoma_recall",
+        "valid_malignant_auc",
+        "valid_auc_ham10000",
+        "valid_auc_isic2019",
+        "valid_auc_pad_ufes20",
+        "segundos",
+        "valid_auc_milk10k",
+        "valid_melanoma_auc",
+        "valid_mean_auc",
+        "valid_auc_milk10k_clinica",
+        "valid_auc_pad_ufes20_clinica",
+        "valid_auc_derm7pt",
+        "valid_auc_derm7pt_clinica",
+        "valid_auc_fitzpatrick17k",
+        "valid_auc_fitzpatrick17k_clinica"
+      ],
+      "rows": 121,
+      "sha256": "9327188e1e046894d0c01190b404a331e1d0c20f585aa1d109fbcbc6a9d8f084",
+      "zip_timestamp": [
+        2026,
+        10,
+        9,
+        9,
+        14,
+        36
+      ]
+    },
+    "03_planilhas_excel/04_metricas_por_versao.csv": {
+      "bytes": 4514,
+      "columns": [
+        "versao",
+        "data",
+        "descricao",
+        "limiar_unico",
+        "recorte",
+        "n",
+        "balanced_accuracy",
+        "acuracia",
+        "f1_macro",
+        "recall_melanoma",
+        "auc_maligno",
+        "ece",
+        "n_malignos",
+        "sensibilidade",
+        "especificidade",
+        "taxa_encaminhamento",
+        "auc_melanoma"
+      ],
+      "rows": 33,
+      "sha256": "4d648e81e285363b1540e940a072ae8c9ae76fa6acb9f287c57e525081f34581",
+      "zip_timestamp": [
+        2026,
+        10,
+        9,
+        9,
+        14,
+        36
+      ]
+    },
+    "03_planilhas_excel/05_auditoria_fototipo.csv": {
+      "bytes": 917,
+      "columns": [
+        "modelo",
+        "conjunto",
+        "grupo_fototipo",
+        "limiar_clinica",
+        "n",
+        "n_malignos",
+        "sensibilidade",
+        "especificidade",
+        "taxa_encaminhamento",
+        "auc_maligno",
+        "n_melanomas",
+        "melanomas_encaminhados"
+      ],
+      "rows": 8,
+      "sha256": "83961897c997f7db61e2f332a21dd7fd7628d79b9ab2243380cd6770b21297e8",
+      "zip_timestamp": [
+        2026,
+        10,
+        9,
+        9,
+        14,
+        36
+      ]
+    },
+    "03_planilhas_excel/06_base_caracteristicas_lesao.csv": {
+      "bytes": 583370,
+      "columns": [
+        "base",
+        "id_lesao",
+        "id_paciente",
+        "diagnostico",
+        "diagnostico_nome",
+        "diagnostico_original",
+        "maligno",
+        "particao",
+        "particao_oficial_derm7pt",
+        "n_imagens",
+        "idade",
+        "sexo",
+        "regiao_corpo",
+        "local_original",
+        "fototipo",
+        "confirmado_biopsia",
+        "elevacao",
+        "lesao_elevada",
+        "lesao_sangra",
+        "lesao_doi",
+        "lesao_coca",
+        "lesao_cresceu",
+        "lesao_mudou",
+        "diametro_1_mm",
+        "diametro_2_mm",
+        "diametro_maior_mm",
+        "rede_pigmentar",
+        "estrias",
+        "pigmentacao",
+        "estruturas_regressao",
+        "pontos_globulos",
+        "veu_azul_esbranquicado",
+        "estruturas_vasculares",
+        "escore_7_pontos",
+        "dificuldade_diagnostico",
+        "conduta_medica"
+      ],
+      "rows": 2902,
+      "sha256": "dc8f416d48dff7dd6bdf41212926c120705e2282ad9821bfa092d08a0e2621a1",
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        9,
+        46
+      ]
+    },
+    "04_notebooks/01_primeiros_passos.ipynb": {
+      "bytes": 15322,
+      "cells": 22,
+      "sha256": "bddcf7710821aa9d47b3bad173ed1c341508f76db76a5575cad433d4f75461dd",
+      "zip_timestamp": [
+        2026,
+        11,
+        24,
+        15,
+        6,
+        46
+      ]
+    },
+    "04_notebooks/02_fatores_associados.ipynb": {
+      "bytes": 12323,
+      "cells": 23,
+      "sha256": "fd83645bff5440030c9142791bf77de201224b4f5a56fa1350124fa08e985c3f",
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        22,
+        12
+      ]
+    },
+    "05_planilhas_formatadas/01_fatores_cancer_por_lesao.xlsx": {
+      "bytes": 1963766,
+      "sha256": "26960521abbed306bc68d18a0468f1933e3d167bc079ac5aa0bc49a22f589217",
+      "sheets": {
+        "Dicionário": [
+          21,
+          2
+        ],
+        "Leia-me": [
+          15,
+          2
+        ],
+        "PAD-UFES-20 (fatores)": [
+          1892,
+          29
+        ],
+        "Resumos": [
+          62,
+          5
+        ],
+        "Todas as lesões": [
+          24324,
+          16
+        ]
+      },
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        25,
+        28
+      ]
+    },
+    "05_planilhas_formatadas/02_desempenho_do_modelo.xlsx": {
+      "bytes": 1949477,
+      "sha256": "bf9721340f6b15b4e7275475df14228c0c4a5d8665da08accb4e8b2ffb61a200",
+      "sheets": {
+        "Cor da pele": [
+          9,
+          11
+        ],
+        "Dicionário": [
+          18,
+          2
+        ],
+        "Histórico de treino": [
+          122,
+          7
+        ],
+        "Leia-me": [
+          16,
+          2
+        ],
+        "Métricas por versão": [
+          34,
+          14
+        ],
+        "Predições": [
+          12420,
+          22
+        ],
+        "Resumo da triagem": [
+          17,
+          10
+        ]
+      },
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        25,
+        30
+      ]
+    },
+    "05_planilhas_formatadas/03_base_completa_por_imagem.xlsx": {
+      "bytes": 6729930,
+      "sha256": "4e42f5da20cc96d7c36e4af80b7143a9ed0133e1b9ee028db18fdb0169024e3d",
+      "sheets": {
+        "Dicionário": [
+          26,
+          2
+        ],
+        "Imagens": [
+          42396,
+          38
+        ],
+        "Leia-me": [
+          11,
+          2
+        ]
+      },
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        25,
+        38
+      ]
+    },
+    "05_planilhas_formatadas/04_caracteristicas_da_lesao.xlsx": {
+      "bytes": 395745,
+      "sha256": "b0780e16df776b2b7c716115750d179a9b51f422edcf5b9407dff7b4d6166a41",
+      "sheets": {
+        "Dicionário": [
+          20,
+          2
+        ],
+        "Leia-me": [
+          15,
+          2
+        ],
+        "Lesões": [
+          2903,
+          30
+        ],
+        "Resumos": [
+          94,
+          5
+        ]
+      },
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        25,
+        38
+      ]
+    },
+    "06_sprints/DermaCheck_sprints_backlog.xlsx": {
+      "bytes": 36689,
+      "sha256": "42b1af6ed62d8658bb0862569883f18712ab897ea5931bf8283dddaefa554224",
+      "sheets": {
+        "Acompanhamento": [
+          24,
+          9
+        ],
+        "Backlog": [
+          32,
+          14
+        ],
+        "Cartão de abertura": [
+          3,
+          1
+        ],
+        "Etiquetas": [
+          11,
+          3
+        ],
+        "Início": [
+          40,
+          2
+        ],
+        "Plano das sprints": [
+          93,
+          4
+        ],
+        "Ranking (entrega)": [
+          22,
+          12
+        ]
+      },
+      "zip_timestamp": [
+        2026,
+        11,
+        17,
+        6,
+        30,
+        0
+      ]
+    },
+    "06_sprints/colar_no_trello/cartao_Como_usar_este_quadro.txt": {
+      "bytes": 1218,
+      "sha256": "18da7d3e801570030cf52aa108fbdc779e63602690029e12a8da0e12354dafd3",
+      "zip_timestamp": [
+        2026,
+        11,
+        17,
+        6,
+        29,
+        48
+      ]
+    },
+    "06_sprints/colar_no_trello/descricoes_e_checklists.txt": {
+      "bytes": 25437,
+      "sha256": "1f9c370941663d5a83c7ab1510867cbd7e31fe984f1ddd87eaf2c66bd3296ea7",
+      "zip_timestamp": [
+        2026,
+        11,
+        17,
+        6,
+        29,
+        48
+      ]
+    },
+    "06_sprints/colar_no_trello/lista_Backlog.txt": {
+      "bytes": 955,
+      "sha256": "55b7323896a450c33d5f8c69766cfa8626d5850dd7f130c685cdbe02e56d5ec3",
+      "zip_timestamp": [
+        2026,
+        11,
+        17,
+        6,
+        29,
+        48
+      ]
+    },
+    "06_sprints/colar_no_trello/lista_Sprint1.txt": {
+      "bytes": 519,
+      "sha256": "bb0a8e29749a73628ae66cc775c2411fb9b5f109dc4842d4a26aacab4892f8c8",
+      "zip_timestamp": [
+        2026,
+        11,
+        17,
+        6,
+        29,
+        48
+      ]
+    },
+    "LEIA-ME.docx": {
+      "bytes": 13588,
+      "sha256": "5230313f3403a1aa31d0b3b9de0614f437e536af71a69e15f42c482d9de4098e",
+      "text_chars": 4073,
+      "zip_timestamp": [
+        2026,
+        11,
+        24,
+        14,
+        49,
+        26
+      ]
+    },
+    "_scripts_de_geracao/__pycache__/regioes.cpython-313.pyc": {
+      "bytes": 1206,
+      "sha256": "9d17f3efcbbf77ec2181e8d567d7cc04b19aa6af8d470506353ffbfa9cf1becd",
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        9,
+        30
+      ]
+    },
+    "_scripts_de_geracao/build_base_lesao.py": {
+      "bytes": 7286,
+      "sha256": "25e92bf961e74f3b44d0e20dd83046922733f553c8fbb418cfa8ff87cfce3cc7",
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        9,
+        14
+      ]
+    },
+    "_scripts_de_geracao/build_base_unica.py": {
+      "bytes": 4124,
+      "sha256": "e609c208f4e2d92b98687ff23e5bf5034c2d11ac97b2b617d48ae69ff10a51ca",
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        9,
+        14
+      ]
+    },
+    "_scripts_de_geracao/build_dict.py": {
+      "bytes": 29950,
+      "sha256": "91c7dcaf73abee02fd062d117d96e7bdf958359a67716d9599342fbb2efea3e9",
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        19,
+        44
+      ]
+    },
+    "_scripts_de_geracao/build_fap.py": {
+      "bytes": 8092,
+      "sha256": "ec6d8ca2a1b19a2ae55ceb8e616728c99458595e5846a5515ace342834c89f0e",
+      "zip_timestamp": [
+        2026,
+        10,
+        9,
+        9,
+        20,
+        58
+      ]
+    },
+    "_scripts_de_geracao/build_nb.py": {
+      "bytes": 7240,
+      "sha256": "b883c8f0fdbd8e1141a6342f11f27aff272eaee215f22749d7ad5c66145cf846",
+      "zip_timestamp": [
+        2026,
+        10,
+        9,
+        9,
+        20,
+        58
+      ]
+    },
+    "_scripts_de_geracao/build_nb_fatores.py": {
+      "bytes": 10165,
+      "sha256": "316f3af81d4bb809c09609bfd39fd8d95b868823bf76f1ea436803d63628cbcd",
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        22,
+        12
+      ]
+    },
+    "_scripts_de_geracao/build_sprints.py": {
+      "bytes": 48150,
+      "sha256": "db46ab24fdcdecbb6cd5aeea5926e7743d1fbc5e2d3c34904cb6114ef2ddafa3",
+      "zip_timestamp": [
+        2026,
+        11,
+        17,
+        11,
+        38,
+        28
+      ]
+    },
+    "_scripts_de_geracao/build_xlsx.py": {
+      "bytes": 39155,
+      "sha256": "52df70521ef2d825f0c3f61352ec01138eaceda6359cf29a6cc3f7a56227fc4a",
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        18,
+        24
+      ]
+    },
+    "_scripts_de_geracao/fontes_md/01_documentacao_projeto.md": {
+      "bytes": 8909,
+      "sha256": "2c7cf349a86a8e1dc9528e6d0a7b1bc660caacde9a9f10f00480d22e33b76c16",
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        21,
+        14
+      ]
+    },
+    "_scripts_de_geracao/fontes_md/02_dicionario_de_dados.md": {
+      "bytes": 29801,
+      "sha256": "eeafd8eb6f6420708bb07fcdb7dd798943e410b6ebd177cf80c11f4f70448ab7",
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        19,
+        50
+      ]
+    },
+    "_scripts_de_geracao/fontes_md/03_CRISP-DM_DermaCheck.md": {
+      "bytes": 17519,
+      "sha256": "215af82d705a167a05166305d7c876b34721970da8147cdcf21a7033a35a4730",
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        22,
+        30
+      ]
+    },
+    "_scripts_de_geracao/fontes_md/04_pergunta_fatores_associados.md": {
+      "bytes": 17464,
+      "sha256": "79bab59633e723f1340166a23f4c182c675af83b570e968ddc8ad8bad4edc2d1",
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        20,
+        54
+      ]
+    },
+    "_scripts_de_geracao/fontes_md/LEIA-ME.md": {
+      "bytes": 4591,
+      "sha256": "85e63ad164203639e962cbd1f0a77de88a4c965d294b533ae69a75964784a686",
+      "zip_timestamp": [
+        2026,
+        11,
+        17,
+        11,
+        38,
+        34
+      ]
+    },
+    "_scripts_de_geracao/md_para_docx.js": {
+      "bytes": 9431,
+      "sha256": "6fdcacdc48364e44eabf1f03ea95a85e37f38537703c9da09bf639f1d89a2078",
+      "zip_timestamp": [
+        2026,
+        10,
+        9,
+        10,
+        23,
+        14
+      ]
+    },
+    "_scripts_de_geracao/regioes.py": {
+      "bytes": 832,
+      "sha256": "9e84ddc65b9172e0e0f37de98fea1c59c97a8dcde2e7c5b0a104c35efeda1166",
+      "zip_timestamp": [
+        2026,
+        10,
+        10,
+        8,
+        9,
+        14
+      ]
+    }
+  },
+  "produtos": {
+    "ausencias.csv": "7df7aa57f366ad9f51dffeb3c89e12def02c258e81f8b39eeccff166dd7c903a",
+    "caracteristicas_fora_catalogo.csv": "7c41938c184e628c90c1afbbf048fa750597187f46b8807afa7c99ceb22b73c9",
+    "classes.csv": "7826d0edc6a9153d4795c0ffbc06b685ee77ffdabf1c92f336f57fcde93b9957",
+    "comparacao_origens.csv": "427a94d457f443b1afd09f48552d6a00378aaec15d4e9500d52f6e449c04b300",
+    "conflitos.csv": "709cad9d5bc20e539a03899ce4be7d4d36d6acf5a4763726f6ff8900b88fa325",
+    "fatores.csv": "220f93d13b197a324ac0095026500d052482aeeb3451f3f2238ecca3ad3ca033",
+    "idade.csv": "65a2feaa41feb9641432d844e7d7e67c28cbf34584672293e43226ca7529007c",
+    "localizacao.csv": "58e07b11478f0d684bf80ffb60ac9f05052fac1cf0d1cf13f8a04110ca2bad87",
+    "multibase_bi.csv": "c5f746f8dd923fa4b4fcc60402e269c8dad471be072effcbd79482050364993d",
+    "multibase_eda.parquet": "92dfecc2ef2e975872ca2bc8b57a4c400cb1b76384b497a14373e186f50d5436",
+    "multibase_imagens.parquet": "d0880b7141527a1e1dc2c5c16b80b07b70e480198e70183266184d1bbd14e184",
+    "multibase_lesoes.parquet": "f058ed842f6c61ee5a11a7c4c4f29fa55f30da6b8b7e9a87cfeb90dfa755da10",
+    "multibase_ml_metadata.parquet": "cd7219e04e66f5805da72040a2dfbfc7fbd08613b3ab33b2e36b244062688874",
+    "particao_auditada.json": "fd27a767bb557151d026895244094d49ae927112ef6ff19abec25efd7ff402b7",
+    "particoes_ham.csv": "179713ec309fe0668c4872cd93898fe77685d7383a52b552228343a23e9b4a36",
+    "perfil.csv": "dce8bde0c7b424e0f33497b2cd6996ea375509cf6f6220b5355866b114fc907e",
+    "questionario_pad.csv": "645c461862798714e1c8fcd78ef24ced0389887a075578e8e41435b1d716dde4",
+    "reconciliacao.json": "089cf771c7db60d1f8686095b429dd926c573e4d3f3f4b8c5d81f7e84865c05b",
+    "sexo.csv": "ae301fa25edca5cd0a35439e0c2c2901dcdf88840c86a24d95d057c30f8408fa"
+  },
+  "unidades": 24323,
+  "versao": "1.1",
+  "zip": "71b75be6d88ea8aac8044fa924940f7bd5a544e73ef1d18ae784f9595a74b3e4"
+}
