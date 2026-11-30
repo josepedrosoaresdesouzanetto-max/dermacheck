@@ -1,6 +1,7 @@
 """Estratos de seis fontes. O denominador e a unidade acompanham cada tabela."""
 
 import argparse
+import tempfile
 from pathlib import Path
 
 import pandas as pd
@@ -9,9 +10,19 @@ from dermacheck.multibase import FACTORS, HABITS, counts, write_csv
 
 
 def tables(run, out):
+    if out.exists():
+        raise FileExistsError(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out.parent) as temp:
+        stage = Path(temp) / "estratos"
+        stage.mkdir()
+        _write_tables(run, stage)
+        stage.rename(out)
+
+
+def _write_tables(run, out):
     d = pd.read_parquet(run / "multibase_imagens.parquet")
     u = pd.read_parquet(run / "multibase_lesoes.parquet")
-    out.mkdir(parents=True, exist_ok=False)
     rows = []
     for col in [*FACTORS, "diagnostico"]:
         for unit, frame in [("imagem", d), ("unidade_academica", u)]:

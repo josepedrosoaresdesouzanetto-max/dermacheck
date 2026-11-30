@@ -21,6 +21,52 @@ KEY = ["base", "id_imagem"]
 GROUP = ["base", "unidade_id"]
 FACTORS = ["idade_valida", "faixa_etaria", "sexo_pad", "regiao_corpo", "fototipo"]
 HABITS = ["fuma", "bebe_alcool", "usa_agrotoxico", "historico_cancer_pele", "historico_cancer"]
+CATALOG = [
+    "base",
+    "modalidade",
+    "id_imagem",
+    "id_grupo",
+    "diagnostico",
+    "diagnostico_nome",
+    "maligno",
+    "idade",
+    "sexo",
+    "local_anatomico",
+    "fototipo",
+    "confirmado_biopsia",
+    "particao",
+]
+IMAGE_FIELDS = [
+    *CATALOG,
+    "sexo_pad",
+    "idade_valida",
+    "faixa_etaria",
+    "regiao_corpo",
+    "grupo_fototipo",
+    "tipo_confirmacao",
+    "diagnostico_detalhado",
+    *HABITS,
+    "tem_agua_encanada",
+    "tem_rede_esgoto",
+    "lesao_coca",
+    "lesao_cresceu",
+    "lesao_doi",
+    "lesao_mudou",
+    "lesao_sangra",
+    "lesao_elevada",
+    "origem_pai",
+    "origem_mae",
+    "diametro_1_mm",
+    "diametro_2_mm",
+    "prod_classe_prevista",
+    "prod_score_malignidade",
+    "prod_encaminhar",
+    "v8_classe_prevista",
+    "v8_score_malignidade",
+    "v8_encaminhar",
+]
+SOURCES = {"derm7pt", "fitzpatrick17k", "ham10000", "isic2019", "milk10k", "pad_ufes20"}
+PARTITIONS = {"treino", "validacao", "teste"}
 TARGET = {
     "akiec": True,
     "bcc": True,
@@ -40,7 +86,9 @@ def require(ok, message):
 
 def unique(d, keys):
     require(
-        not d[keys].isna().any().any() and not d.duplicated(keys).any(), f"Chave inválida {keys}"
+        all(d[k].astype("string").str.strip().fillna("").ne("").all() for k in keys)
+        and not d.duplicated(keys).any(),
+        f"Chave inválida {keys}",
     )
 
 
@@ -84,6 +132,7 @@ def inventory(root, archive):
 def image_table(folder):
     d = pd.read_csv(folder / "00_base_unica.csv", low_memory=False)
     cat = pd.read_csv(folder / "01_catalogo_imagens.csv")
+    require(list(d) == IMAGE_FIELDS and list(cat) == CATALOG, "Colunas divergentes do contrato")
     unique(d, KEY)
     unique(cat, KEY)
     common = list(cat)
@@ -92,8 +141,14 @@ def image_table(folder):
         cat[common].sort_values(KEY).reset_index(drop=True),
         check_dtype=False,
     )
-    require(d.diagnostico.map(TARGET).equals(d.maligno), "Alvo inesperado")
-    require(not d.id_grupo.isna().any(), "Grupo ausente")
+    require(
+        d.diagnostico.isin(TARGET).all() and d.diagnostico.map(TARGET).equals(d.maligno),
+        "Alvo inesperado",
+    )
+    require(d.particao.isin(PARTITIONS).all(), "Partição inválida")
+    require(d.base.isin(SOURCES).all(), "Fonte desconhecida")
+    require(d.modalidade.isin(["clinica", "dermatoscopia"]).all(), "Modalidade desconhecida")
+    require(d.id_grupo.astype("string").str.strip().fillna("").ne("").all(), "Grupo ausente")
     require(d.groupby(["base", "id_grupo"]).particao.nunique().eq(1).all(), "Grupo dividido")
     pad = pd.read_csv(folder / "originais/PAD-UFES-20_metadata.csv")
     pad["id_imagem"] = pad.img_id.str.removesuffix(".png")
@@ -137,6 +192,7 @@ def image_table(folder):
     d["id_paciente"] = d.id_grupo.where(subset)
     preds = pd.read_csv(folder / "02_predicoes_teste.csv")
     unique(preds, KEY + ["modelo"])
+    require(preds.modelo.isin(["producao", "candidato_v8"]).all(), "Modelo desconhecido")
     check = preds.merge(d, on=KEY, validate="many_to_one", suffixes=("_pred", ""), how="left")
     require(
         check.particao.eq("teste").all() and check.diagnostico.eq(check.diagnostico_pred).all(),
@@ -180,6 +236,19 @@ def write_csv(frame, path):
     frame.to_csv(path, index=False, lineterminator="\n")
 
 
+def complete_names(images, units):
+    names = images[["diagnostico", "diagnostico_nome"]].drop_duplicates()
+    unique(names, ["diagnostico"])
+    require(names.diagnostico_nome.notna().all(), "Nome diagnóstico ausente no catálogo")
+    expected = units.diagnostico.map(names.set_index("diagnostico").diagnostico_nome)
+    known = units.diagnostico_nome.notna()
+    require(
+        units.loc[known, "diagnostico_nome"].eq(expected[known]).all(),
+        "Nome diagnóstico divergente nos detalhes",
+    )
+    units["diagnostico_nome"] = units.diagnostico_nome.fillna(expected)
+
+
 def counts(d, cols):
     return d.groupby(cols, dropna=False, observed=True).size().rename("n").reset_index()
 
@@ -215,6 +284,7 @@ def build(root, archive, out, ham_root):
     joined = details.merge(lesions[GROUP], on=GROUP, how="left", indicator=True)
     extra = [c for c in details if c not in lesions and c not in ["idade", "sexo"]]
     lesions = lesions.merge(details[GROUP + extra], on=GROUP, how="left", validate="one_to_one")
+    complete_names(d, lesions)
     write_csv(joined[joined._merge.eq("left_only")], out / "caracteristicas_fora_catalogo.csv")
     write_csv(conflicts, out / "conflitos.csv")
     # EDA conserva os controles. O conjunto de fatores usa uma lista explícita.
@@ -347,7 +417,7 @@ def build(root, archive, out, ham_root):
     json_out(
         out / "multibase_manifest.json",
         {
-            "versao": "1.0",
+            "versao": "1.1",
             "zip": digest(archive),
             "raiz": str(root.resolve()),
             "originais": inventory_rows,

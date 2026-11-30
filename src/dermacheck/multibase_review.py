@@ -10,6 +10,28 @@ import pandas as pd
 from dermacheck.multibase import FACTORS, GROUP, KEY, require, unique
 from dermacheck.source import digest, json_out
 
+PRODUCTS = {
+    "ausencias.csv",
+    "caracteristicas_fora_catalogo.csv",
+    "classes.csv",
+    "comparacao_origens.csv",
+    "conflitos.csv",
+    "fatores.csv",
+    "idade.csv",
+    "localizacao.csv",
+    "multibase_bi.csv",
+    "multibase_eda.parquet",
+    "multibase_imagens.parquet",
+    "multibase_lesoes.parquet",
+    "multibase_ml_metadata.parquet",
+    "particao_auditada.json",
+    "particoes_ham.csv",
+    "perfil.csv",
+    "questionario_pad.csv",
+    "reconciliacao.json",
+    "sexo.csv",
+}
+
 
 def review(run, replica):
     manifests = [
@@ -19,6 +41,11 @@ def review(run, replica):
     require(manifests[0]["produtos"] == manifests[1]["produtos"], "Produtos divergentes na réplica")
     require(manifests[0]["originais"] == manifests[1]["originais"], "Originais divergentes")
     for folder, manifest in zip((run, replica), manifests, strict=True):
+        require(
+            set(manifest["produtos"]) == PRODUCTS
+            and {p.name for p in folder.iterdir()} == PRODUCTS | {"multibase_manifest.json"},
+            "Inventário de saída incompleto ou inesperado",
+        )
         for name, sha in manifest["produtos"].items():
             require(digest(folder / name) == sha, "Produto alterado " + name)
     source = Path(manifests[0]["raiz"]) / "02_dados"
