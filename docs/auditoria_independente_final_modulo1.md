@@ -98,6 +98,8 @@ O pacote, as imagens, as tabelas individuais, o manifesto com raiz local e os ID
 
 ## 15. Matriz B09 a B17
 
+A atribuição de próximas ações abaixo registra a data da homologação. Para a divisão atual, consultar os repasses de [Bruno](repasse/bruno.md), [Vinicius](repasse/vinicius.md) e [Pedro](repasse/pedro.md).
+
 Critérios extraídos do backlog e dos checklists da Sprint 1 e da Sprint 2. A coluna final identifica a próxima ação. Os anexos da homologação são agregados adicionais, fora dos 19 produtos do contrato.
 
 | Cartão | Critério oficial resumido | Evidência e verificação | Engenharia e próxima ação |
