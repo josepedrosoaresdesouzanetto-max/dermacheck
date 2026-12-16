@@ -30,12 +30,13 @@ Na base 06, faltam sexo, fototipo e diâmetro em 37,7% das lesões do PAD-UFES-2
 | Local do corpo | 45 grafias diferentes (trunk/Trunk, face/FACE...) | sem uma tabela de-para, a % por região sai errada |
 | Idade 0 | 90 imagens (HAM10000, MILK10k e ISIC 2019) | a idade média cai; tratar como ausente |
 | Fototipo | só 9,2% das imagens, quase todas de câncer | não dá para analisar a cor da pele |
-| Várias fotos da mesma lesão | 49,9% de malignas por imagem x 44,9% por lesão | contar por lesão |
+| Várias fotos da mesma lesão | 49,9% de malignas por imagem x 44,0% por lesão documentada | contar por lesão |
+| Unidade que não é lesão | 2.084 fotos da ISIC 2019 sem id de lesão; no Fitzpatrick17k o id_grupo junta fotos parecidas | das 24.323 unidades, só 19.874 são lesões documentadas |
 | Bases sem idade, sexo ou local | Derm7pt e Fitzpatrick17k | filtrar antes de comparar |
 
 Também encontramos alguns problemas que não aparecem no dicionário:
 
-- No Fitzpatrick17k, 13 id_grupo misturam fotos com diagnósticos diferentes (um deles tem 51 fotos e 6 diagnósticos), então nessa base o id_grupo não corresponde a uma lesão.
+- No Fitzpatrick17k, 13 id_grupo misturam fotos com diagnósticos diferentes (um deles tem 51 fotos e 6 diagnósticos), então nessa base o id_grupo não corresponde a uma lesão. Em 9 desses grupos há foto maligna e benigna juntas, e eles ficam como indeterminados até o rótulo ser resolvido.
 - No PAD-UFES-20, sexo, fototipo, diâmetro e questionário faltam sempre nas mesmas 712 lesões (ver B14).
 - Há 4 lesões do PAD-UFES-20 com diâmetro de 0 mm.
 - Há 234 imagens do HAM10000 com local "unknown".
@@ -44,7 +45,7 @@ Também encontramos alguns problemas que não aparecem no dicionário:
 
 ## B13 — Distribuição dos fatores em cada base
 
-Fizemos a análise por lesão (24.323 lesões). Derm7pt e Fitzpatrick17k não têm idade, e o Fitzpatrick17k também não tem sexo nem região.
+Fizemos a análise por lesão no recorte conservador do contrato da Engenharia multibase 1.1, com 19.874 lesões documentadas. Ficaram de fora as 2.084 fotos da ISIC 2019 sem id de lesão e o Fitzpatrick17k, em que o id_grupo junta fotos parecidas. O Fitzpatrick17k aparece só no primeiro gráfico, contado por unidade: 1.823 malignas em 2.356 unidades com alvo conhecido, sem as 9 indeterminadas. Ele também não tem idade, sexo nem região, e o Derm7pt não tem idade.
 
 ![% de malignas por base](grafico_B13_1_pct_malignas_por_base.png)
 
@@ -58,7 +59,7 @@ Fizemos a análise por lesão (24.323 lesões). Derm7pt e Fitzpatrick17k não t�
 
 ![% de malignas por região](grafico_B13_6_pct_malignas_por_regiao.png)
 
-No HAM10000, ISIC 2019, MILK10k e PAD-UFES-20, as lesões malignas têm idade média entre 63 e 65 anos, e as benignas entre 47 e 51.
+No HAM10000, ISIC 2019, MILK10k e PAD-UFES-20, as lesões malignas têm idade média entre 63 e 65 anos, e as benignas entre 49 e 51.
 
 **Interpretação:** a % de malignas varia muito entre as bases, de 16% no HAM10000 a 78% no PAD-UFES-20. Essa diferença vem do jeito que cada base foi montada, e não de diferença entre os pacientes. Na faixa de 30 a 44 anos, por exemplo, o HAM10000 tem 5% de malignas e o PAD-UFES-20 tem 56%. Dentro de cada base, porém, o padrão se repete: as malignas aparecem em pacientes mais velhos, um pouco mais em homens (exceto no Derm7pt) e com mais frequência em cabeça e pescoço (no PAD-UFES-20, nos braços). Por isso as comparações precisam ser feitas dentro de cada base.
 
