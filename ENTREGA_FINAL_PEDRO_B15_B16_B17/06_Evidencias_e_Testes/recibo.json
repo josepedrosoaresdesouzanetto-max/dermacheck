@@ -1,0 +1,37 @@
+{
+  "versao": "P1",
+  "criterio_sha256": "6fde8cb3e28ff3f631a92fb81973fe9ce516be105fef820c744dab9f06847f25",
+  "imagens": 42395,
+  "unidades": 24323,
+  "lesoes": 19874,
+  "grafias_com_nulo": 45,
+  "regioes": 15,
+  "local": {
+    "unico": 19558,
+    "ausente": 312,
+    "divergente": 4
+  },
+  "linhas_sql": {
+    "documentadas": 422,
+    "academicas": 440,
+    "complementares": 1367
+  },
+  "referencias_conferidas": [
+    257,
+    14
+  ],
+  "produtos_1_1": 19,
+  "hashes": {
+    "02_B15_Base_Analitica/base_limpa.parquet": "75baf74945e8756fa6d87ca6764aabc0518fcc3859d402f3ca4505d24675bf2f",
+    "02_B15_Base_Analitica/regra_notebook.csv": "3366558f383505f5490d658463c873822cdbfef1b7d3c41c067b49f6be515f5b",
+    "03_B16_Padronizacao/correspondencia.csv": "0c05716759aa77bc3004704581fc664f22c7a3b46290c3b9dc544d4e9caf14d6",
+    "03_B16_Padronizacao/idade.csv": "65a2feaa41feb9641432d844e7d7e67c28cbf34584672293e43226ca7529007c",
+    "03_B16_Padronizacao/sexo.csv": "ae301fa25edca5cd0a35439e0c2c2901dcdf88840c86a24d95d057c30f8408fa",
+    "04_B17_Analises_Comparativas/academicas.csv": "693c06b9c222365633a889f3a825c9386878febb93376d8874f92a29fc701e4d",
+    "04_B17_Analises_Comparativas/complementares.csv": "e500233035fc23cb5128b1d8ea77cf7f46d619baabf5f1928a50dfba035e2eb9",
+    "04_B17_Analises_Comparativas/documentadas.csv": "8f03c724ebccc20a4a6d0a924b9890d7af927a897cfcae4468851fbeacea762c",
+    "04_B17_Analises_Comparativas/geral_academicas.csv": "e04955e31f598c8793746ecdd598ad2f8e386a53de77304ba3d974aa393a7e93",
+    "04_B17_Analises_Comparativas/geral_documentadas.csv": "c3a8d0756a3786611400e370d604ce71391a51b8181a978d63fbf9a359bd2a14",
+    "05_Dicionario_de_Dados/campos.csv": "9dae3bdde7833adeca8199552bb09a3ec715d9b68477aed9a9ba86822ce7e6be"
+  }
+}

@@ -1,0 +1,15 @@
+campo,conflitos,diferencas_primeira,diferencas_documentadas
+maligno,9,9,0
+diagnostico,13,13,0
+particao,0,0,0
+confirmado_biopsia,0,0,0
+idade_valida,15,15,15
+faixa_etaria,6,6,6
+sexo_pad,1,1,1
+regiao_corpo,2,2,2
+fototipo,33,34,0
+fuma,0,0,0
+bebe_alcool,0,0,0
+usa_agrotoxico,0,0,0
+historico_cancer_pele,0,0,0
+historico_cancer,0,0,0
