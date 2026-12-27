@@ -1,0 +1,8 @@
+﻿amostra;modelo;treino;teste;positivos;auc
+protegido;idade;12453;2630;1191;0,754258981
+protegido;somente_base;12453;2630;1191;0,795664029
+protegido;clinico;12453;2630;1191;0,788278314
+protegido;com_base;12453;2630;1191;0,870127415
+pareado;clinico;;2630;1191;0,788278314
+pareado;com_base;;2630;1191;0,870127415
+pareado;imagem;;2630;1191;0,967467962

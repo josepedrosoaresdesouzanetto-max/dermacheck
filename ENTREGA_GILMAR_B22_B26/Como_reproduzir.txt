@@ -1,0 +1,18 @@
+COMO REPRODUZIR NO WINDOWS
+Use uma pasta isolada e Python 3.13. A execução requer acesso autorizado ao pacote original DermaCheck_FAP com 02_dados e 05_planilhas_formatadas, à entrega-1.1 e ao arquivo base_limpa.parquet da entrega B15. O PDF e os agregados podem ser lidos sem instalar ferramentas.
+
+Abra PowerShell na pasta que contém os dois scripts. Ajuste os quatro caminhos de exemplo antes da execução. Use uma pasta nova para a saída.
+
+$dados = "C:/autorizado/DermaCheck_FAP/02_dados"
+$multi = "C:/autorizado/entrega-1.1"
+$b15 = "C:/autorizado/02_B15_Base_Analitica/base_limpa.parquet"
+$saida = "C:/autorizado/reproducao_pessoa6"
+py -3.13 -m venv .venv
+.venv/Scripts/python.exe -m pip install -r requirements.txt
+$env:OPENBLAS_NUM_THREADS="1"
+$env:MKL_NUM_THREADS="1"
+.venv/Scripts/python.exe analise.py $dados $multi $b15 $saida
+.venv/Scripts/python.exe conferir.py $dados $multi $b15 $saida
+
+A segunda execução deve informar 24 verificações concluídas. Consulte Grupo/Testes.txt e confira Grupo/fontes.json. O PDF e os textos de orientação são editoriais. Os scripts geram novamente os resultados tabulares, curvas e verificações. Valores de ponto flutuante e PNGs podem variar entre ambientes.
+As partições vêm da versão 1.1, com treino e teste exclusivos. O material é independente dos arquivos do repositório. As previsões de produção e v8 vieram do professor. Apenas as regressões de B22 foram ajustadas aqui.

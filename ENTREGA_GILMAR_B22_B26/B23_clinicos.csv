@@ -1,0 +1,162 @@
+﻿recorte;base;fator;nivel;n;positivos;pct_positivo;referencia;n_ref;dif_pp;alerta
+mel_nv;geral;faixa_etaria;30-44;2609;196;7,512456880;<30;786;3,822889450;sem alerta de contagem
+mel_nv;geral;faixa_etaria;45-59;3607;470;13,030219019;<30;786;9,340651589;sem alerta de contagem
+mel_nv;geral;faixa_etaria;60-74;1884;649;34,447983015;<30;786;30,758415585;sem alerta de contagem
+mel_nv;geral;faixa_etaria;75+;894;474;53,020134228;<30;786;49,330566798;sem alerta de contagem
+mel_nv;geral;faixa_etaria;<30;786;29;3,689567430;<30;786;0,000000000;sem alerta de contagem
+mel_nv;geral;faixa_etaria;ausente;926;256;27,645788337;<30;786;23,956220907;sem alerta de contagem
+mel_nv;geral;sexo_pad;ausente;212;4;1,886792453;feminino;5096;-15,440523089;sem alerta de contagem
+mel_nv;geral;sexo_pad;feminino;5096;883;17,327315542;feminino;5096;0,000000000;sem alerta de contagem
+mel_nv;geral;sexo_pad;masculino;5398;1187;21,989625787;feminino;5096;4,662310246;sem alerta de contagem
+mel_nv;geral;regiao_corpo;acral;128;31;24,218750000;tronco;5713;8,430197576;sem alerta de contagem
+mel_nv;geral;regiao_corpo;ausente;244;19;7,786885246;tronco;5713;-8,001667178;sem alerta de contagem
+mel_nv;geral;regiao_corpo;cabeca_pescoco;906;411;45,364238411;tronco;5713;29,575685986;sem alerta de contagem
+mel_nv;geral;regiao_corpo;genital_oral;59;5;8,474576271;tronco;5713;-7,313976153;sem alerta de contagem
+mel_nv;geral;regiao_corpo;membro_inferior;2459;389;15,819438796;tronco;5713;0,030886372;sem alerta de contagem
+mel_nv;geral;regiao_corpo;membro_superior;1197;317;26,482873851;tronco;5713;10,694321427;sem alerta de contagem
+mel_nv;geral;regiao_corpo;tronco;5713;902;15,788552424;tronco;5713;0,000000000;sem alerta de contagem
+mel_nv;derm7pt;faixa_etaria;ausente;824;249;30,218446602;<30;0;;sem comparação
+mel_nv;derm7pt;sexo_pad;feminino;424;136;32,075471698;feminino;424;0,000000000;sem alerta de contagem
+mel_nv;derm7pt;sexo_pad;masculino;400;113;28,250000000;feminino;424;-3,825471698;sem alerta de contagem
+mel_nv;derm7pt;regiao_corpo;acral;55;3;5,454545455;tronco;459;-20,253515548;sem alerta de contagem
+mel_nv;derm7pt;regiao_corpo;cabeca_pescoco;42;23;54,761904762;tronco;459;29,053843760;sem alerta de contagem
+mel_nv;derm7pt;regiao_corpo;membro_inferior;180;73;40,555555556;tronco;459;14,847494553;sem alerta de contagem
+mel_nv;derm7pt;regiao_corpo;membro_superior;88;32;36,363636364;tronco;459;10,655575361;sem alerta de contagem
+mel_nv;derm7pt;regiao_corpo;tronco;459;118;25,708061002;tronco;459;0,000000000;sem alerta de contagem
+mel_nv;ham10000;faixa_etaria;30-44;1567;62;3,956604978;<30;363;0,650819854;sem alerta de contagem
+mel_nv;ham10000;faixa_etaria;45-59;2533;160;6,316620608;<30;363;3,010835484;sem alerta de contagem
+mel_nv;ham10000;faixa_etaria;60-74;1064;229;21,522556391;<30;363;18,216771267;sem alerta de contagem
+mel_nv;ham10000;faixa_etaria;75+;431;150;34,802784223;<30;363;31,496999099;sem alerta de contagem
+mel_nv;ham10000;faixa_etaria;<30;363;12;3,305785124;<30;363;0,000000000;sem alerta de contagem
+mel_nv;ham10000;faixa_etaria;ausente;59;1;1,694915254;<30;363;-1,610869870;sem alerta de contagem
+mel_nv;ham10000;sexo_pad;ausente;41;0;0,000000000;feminino;2827;-8,595684471;sem alerta de contagem
+mel_nv;ham10000;sexo_pad;feminino;2827;243;8,595684471;feminino;2827;0,000000000;sem alerta de contagem
+mel_nv;ham10000;sexo_pad;masculino;3149;371;11,781517942;feminino;2827;3,185833471;sem alerta de contagem
+mel_nv;ham10000;regiao_corpo;acral;3;0;0,000000000;tronco;3317;-8,290624058;poucos benignos
+mel_nv;ham10000;regiao_corpo;ausente;181;6;3,314917127;tronco;3317;-4,975706931;sem alerta de contagem
+mel_nv;ham10000;regiao_corpo;cabeca_pescoco;266;102;38,345864662;tronco;3317;30,055240604;sem alerta de contagem
+mel_nv;ham10000;regiao_corpo;genital_oral;43;0;0,000000000;tronco;3317;-8,290624058;sem alerta de contagem
+mel_nv;ham10000;regiao_corpo;membro_inferior;1552;119;7,667525773;tronco;3317;-0,623098285;sem alerta de contagem
+mel_nv;ham10000;regiao_corpo;membro_superior;655;112;17,099236641;tronco;3317;8,808612583;sem alerta de contagem
+mel_nv;ham10000;regiao_corpo;tronco;3317;275;8,290624058;tronco;3317;0,000000000;sem alerta de contagem
+mel_nv;isic2019;faixa_etaria;30-44;658;85;12,917933131;<30;208;8,110240823;sem alerta de contagem
+mel_nv;isic2019;faixa_etaria;45-59;703;180;25,604551920;<30;208;20,796859613;sem alerta de contagem
+mel_nv;isic2019;faixa_etaria;60-74;508;236;46,456692913;<30;208;41,649000606;sem alerta de contagem
+mel_nv;isic2019;faixa_etaria;75+;314;208;66,242038217;<30;208;61,434345909;sem alerta de contagem
+mel_nv;isic2019;faixa_etaria;<30;208;10;4,807692308;<30;208;0,000000000;sem alerta de contagem
+mel_nv;isic2019;faixa_etaria;ausente;26;6;23,076923077;<30;208;18,269230769;sem alerta de contagem
+mel_nv;isic2019;sexo_pad;ausente;18;4;22,222222222;feminino;1243;-3,441494592;sem alerta de contagem
+mel_nv;isic2019;sexo_pad;feminino;1243;319;25,663716814;feminino;1243;0,000000000;sem alerta de contagem
+mel_nv;isic2019;sexo_pad;masculino;1156;402;34,775086505;feminino;1243;9,111369691;sem alerta de contagem
+mel_nv;isic2019;regiao_corpo;acral;70;28;40,000000000;tronco;1203;16,309226933;sem alerta de contagem
+mel_nv;isic2019;regiao_corpo;ausente;40;7;17,500000000;tronco;1203;-6,190773067;sem alerta de contagem
+mel_nv;isic2019;regiao_corpo;cabeca_pescoco;325;163;50,153846154;tronco;1203;26,463073087;sem alerta de contagem
+mel_nv;isic2019;regiao_corpo;genital_oral;13;5;38,461538462;tronco;1203;14,770765394;poucos benignos
+mel_nv;isic2019;regiao_corpo;membro_inferior;452;114;25,221238938;tronco;1203;1,530465871;sem alerta de contagem
+mel_nv;isic2019;regiao_corpo;membro_superior;314;123;39,171974522;tronco;1203;15,481201455;sem alerta de contagem
+mel_nv;isic2019;regiao_corpo;tronco;1203;285;23,690773067;tronco;1203;0,000000000;sem alerta de contagem
+mel_nv;milk10k;faixa_etaria;30-44;298;46;15,436241611;<30;142;11,210889498;sem alerta de contagem
+mel_nv;milk10k;faixa_etaria;45-59;307;114;37,133550489;<30;142;32,908198376;sem alerta de contagem
+mel_nv;milk10k;faixa_etaria;60-74;288;172;59,722222222;<30;142;55,496870110;sem alerta de contagem
+mel_nv;milk10k;faixa_etaria;75+;144;112;77,777777778;<30;142;73,552425665;sem alerta de contagem
+mel_nv;milk10k;faixa_etaria;<30;142;6;4,225352113;<30;142;0,000000000;sem alerta de contagem
+mel_nv;milk10k;faixa_etaria;ausente;17;0;0,000000000;<30;142;-4,225352113;sem alerta de contagem
+mel_nv;milk10k;sexo_pad;feminino;542;166;30,627306273;feminino;542;0,000000000;sem alerta de contagem
+mel_nv;milk10k;sexo_pad;masculino;654;284;43,425076453;feminino;542;12,797770180;sem alerta de contagem
+mel_nv;milk10k;regiao_corpo;ausente;23;6;26,086956522;tronco;605;-8,458498024;sem alerta de contagem
+mel_nv;milk10k;regiao_corpo;cabeca_pescoco;210;117;55,714285714;tronco;605;21,168831169;sem alerta de contagem
+mel_nv;milk10k;regiao_corpo;genital_oral;3;0;0,000000000;tronco;605;-34,545454545;poucos benignos
+mel_nv;milk10k;regiao_corpo;membro_inferior;251;78;31,075697211;tronco;605;-3,469757334;sem alerta de contagem
+mel_nv;milk10k;regiao_corpo;membro_superior;104;40;38,461538462;tronco;605;3,916083916;sem alerta de contagem
+mel_nv;milk10k;regiao_corpo;tronco;605;209;34,545454545;tronco;605;0,000000000;sem alerta de contagem
+mel_nv;pad_ufes20;faixa_etaria;30-44;86;3;3,488372093;<30;73;2,118509079;sem alerta de contagem
+mel_nv;pad_ufes20;faixa_etaria;45-59;64;16;25,000000000;<30;73;23,630136986;sem alerta de contagem
+mel_nv;pad_ufes20;faixa_etaria;60-74;24;12;50,000000000;<30;73;48,630136986;sem alerta de contagem
+mel_nv;pad_ufes20;faixa_etaria;75+;5;4;80,000000000;<30;73;78,630136986;poucos benignos
+mel_nv;pad_ufes20;faixa_etaria;<30;73;1;1,369863014;<30;73;0,000000000;sem alerta de contagem
+mel_nv;pad_ufes20;sexo_pad;ausente;153;0;0,000000000;feminino;60;-31,666666667;sem alerta de contagem
+mel_nv;pad_ufes20;sexo_pad;feminino;60;19;31,666666667;feminino;60;0,000000000;sem alerta de contagem
+mel_nv;pad_ufes20;sexo_pad;masculino;39;17;43,589743590;feminino;60;11,923076923;sem alerta de contagem
+mel_nv;pad_ufes20;regiao_corpo;cabeca_pescoco;63;6;9,523809524;tronco;129;-2,104097453;sem alerta de contagem
+mel_nv;pad_ufes20;regiao_corpo;membro_inferior;24;5;20,833333333;tronco;129;9,205426357;sem alerta de contagem
+mel_nv;pad_ufes20;regiao_corpo;membro_superior;36;10;27,777777778;tronco;129;16,149870801;sem alerta de contagem
+mel_nv;pad_ufes20;regiao_corpo;tronco;129;15;11,627906977;tronco;129;0,000000000;sem alerta de contagem
+car_bkl;geral;faixa_etaria;30-44;480;347;72,291666667;<30;31;11,001344086;sem alerta de contagem
+car_bkl;geral;faixa_etaria;45-59;1939;1475;76,070139247;<30;31;14,779816666;sem alerta de contagem
+car_bkl;geral;faixa_etaria;60-74;3549;2750;77,486615948;<30;31;16,196293368;sem alerta de contagem
+car_bkl;geral;faixa_etaria;75+;2634;2037;77,334851936;<30;31;16,044529356;sem alerta de contagem
+car_bkl;geral;faixa_etaria;<30;31;19;61,290322581;<30;31;0,000000000;sem alerta de contagem
+car_bkl;geral;faixa_etaria;ausente;133;49;36,842105263;<30;31;-24,448217317;sem alerta de contagem
+car_bkl;geral;sexo_pad;ausente;578;403;69,723183391;feminino;3365;-5,016786891;sem alerta de contagem
+car_bkl;geral;sexo_pad;feminino;3365;2515;74,739970282;feminino;3365;0,000000000;sem alerta de contagem
+car_bkl;geral;sexo_pad;masculino;4823;3759;77,939042090;feminino;3365;3,199071808;sem alerta de contagem
+car_bkl;geral;regiao_corpo;acral;8;5;62,500000000;tronco;2700;-10,537037037;poucos benignos
+car_bkl;geral;regiao_corpo;ausente;69;36;52,173913043;tronco;2700;-20,863123994;sem alerta de contagem
+car_bkl;geral;regiao_corpo;cabeca_pescoco;3183;2426;76,217404964;tronco;2700;3,180367927;sem alerta de contagem
+car_bkl;geral;regiao_corpo;genital_oral;8;2;25,000000000;tronco;2700;-48,037037037;poucos benignos
+car_bkl;geral;regiao_corpo;membro_inferior;1233;927;75,182481752;tronco;2700;2,145444715;sem alerta de contagem
+car_bkl;geral;regiao_corpo;membro_superior;1565;1309;83,642172524;tronco;2700;10,605135487;sem alerta de contagem
+car_bkl;geral;regiao_corpo;tronco;2700;1972;73,037037037;tronco;2700;0,000000000;sem alerta de contagem
+car_bkl;derm7pt;faixa_etaria;ausente;110;42;38,181818182;<30;0;;sem comparação
+car_bkl;derm7pt;sexo_pad;feminino;50;24;48,000000000;feminino;50;0,000000000;sem alerta de contagem
+car_bkl;derm7pt;sexo_pad;masculino;60;18;30,000000000;feminino;50;-18,000000000;sem alerta de contagem
+car_bkl;derm7pt;regiao_corpo;cabeca_pescoco;33;17;51,515151515;tronco;57;16,427432217;sem alerta de contagem
+car_bkl;derm7pt;regiao_corpo;membro_inferior;1;1;100,000000000;tronco;57;64,912280702;poucos benignos
+car_bkl;derm7pt;regiao_corpo;membro_superior;19;4;21,052631579;tronco;57;-14,035087719;sem alerta de contagem
+car_bkl;derm7pt;regiao_corpo;tronco;57;20;35,087719298;tronco;57;0,000000000;sem alerta de contagem
+car_bkl;ham10000;faixa_etaria;30-44;72;26;36,111111111;<30;3;-30,555555556;poucos benignos
+car_bkl;ham10000;faixa_etaria;45-59;251;91;36,254980080;<30;3;-30,411686587;poucos benignos
+car_bkl;ham10000;faixa_etaria;60-74;513;232;45,224171540;<30;3;-21,442495127;poucos benignos
+car_bkl;ham10000;faixa_etaria;75+;431;204;47,331786543;<30;3;-19,334880124;poucos benignos
+car_bkl;ham10000;faixa_etaria;<30;3;2;66,666666667;<30;3;0,000000000;poucos benignos
+car_bkl;ham10000;faixa_etaria;ausente;12;0;0,000000000;<30;3;-66,666666667;poucos benignos
+car_bkl;ham10000;sexo_pad;ausente;9;0;0,000000000;feminino;506;-39,920948617;poucos benignos
+car_bkl;ham10000;sexo_pad;feminino;506;202;39,920948617;feminino;506;0,000000000;sem alerta de contagem
+car_bkl;ham10000;sexo_pad;masculino;767;353;46,023468057;feminino;506;6,102519441;sem alerta de contagem
+car_bkl;ham10000;regiao_corpo;ausente;22;3;13,636363636;tronco;481;-28,983178983;sem alerta de contagem
+car_bkl;ham10000;regiao_corpo;cabeca_pescoco;427;185;43,325526932;tronco;481;0,705984313;sem alerta de contagem
+car_bkl;ham10000;regiao_corpo;genital_oral;1;0;0,000000000;tronco;481;-42,619542620;poucos benignos
+car_bkl;ham10000;regiao_corpo;membro_inferior;189;79;41,798941799;tronco;481;-0,820600821;sem alerta de contagem
+car_bkl;ham10000;regiao_corpo;membro_superior;162;83;51,234567901;tronco;481;8,615025282;sem alerta de contagem
+car_bkl;ham10000;regiao_corpo;tronco;481;205;42,619542620;tronco;481;0,000000000;sem alerta de contagem
+car_bkl;isic2019;faixa_etaria;30-44;146;94;64,383561644;<30;13;-4,847207587;poucos benignos
+car_bkl;isic2019;faixa_etaria;45-59;356;237;66,573033708;<30;13;-2,657735523;poucos benignos
+car_bkl;isic2019;faixa_etaria;60-74;657;475;72,298325723;<30;13;3,067556492;poucos benignos
+car_bkl;isic2019;faixa_etaria;75+;700;519;74,142857143;<30;13;4,912087912;poucos benignos
+car_bkl;isic2019;faixa_etaria;<30;13;9;69,230769231;<30;13;0,000000000;poucos benignos
+car_bkl;isic2019;faixa_etaria;ausente;11;7;63,636363636;<30;13;-5,594405594;poucos benignos
+car_bkl;isic2019;sexo_pad;ausente;10;7;70,000000000;feminino;806;2,382133995;poucos benignos
+car_bkl;isic2019;sexo_pad;feminino;806;545;67,617866005;feminino;806;0,000000000;sem alerta de contagem
+car_bkl;isic2019;sexo_pad;masculino;1067;789;73,945641987;feminino;806;6,327775982;sem alerta de contagem
+car_bkl;isic2019;regiao_corpo;acral;8;5;62,500000000;tronco;603;-9,639303483;poucos benignos
+car_bkl;isic2019;regiao_corpo;ausente;40;29;72,500000000;tronco;603;0,360696517;sem alerta de contagem
+car_bkl;isic2019;regiao_corpo;cabeca_pescoco;765;548;71,633986928;tronco;603;-0,505316554;sem alerta de contagem
+car_bkl;isic2019;regiao_corpo;genital_oral;3;0;0,000000000;tronco;603;-72,139303483;poucos benignos
+car_bkl;isic2019;regiao_corpo;membro_inferior;258;172;66,666666667;tronco;603;-5,472636816;sem alerta de contagem
+car_bkl;isic2019;regiao_corpo;membro_superior;206;152;73,786407767;tronco;603;1,647104284;sem alerta de contagem
+car_bkl;isic2019;regiao_corpo;tronco;603;435;72,139303483;tronco;603;0,000000000;sem alerta de contagem
+car_bkl;milk10k;faixa_etaria;30-44;136;111;81,617647059;<30;10;41,617647059;poucos benignos
+car_bkl;milk10k;faixa_etaria;45-59;833;698;83,793517407;<30;10;43,793517407;poucos benignos
+car_bkl;milk10k;faixa_etaria;60-74;1729;1479;85,540775014;<30;10;45,540775014;poucos benignos
+car_bkl;milk10k;faixa_etaria;75+;1144;1006;87,937062937;<30;10;47,937062937;poucos benignos
+car_bkl;milk10k;faixa_etaria;<30;10;4;40,000000000;<30;10;0,000000000;poucos benignos
+car_bkl;milk10k;sexo_pad;feminino;1464;1227;83,811475410;feminino;1464;0,000000000;sem alerta de contagem
+car_bkl;milk10k;sexo_pad;masculino;2388;2071;86,725293132;feminino;1464;2,913817722;sem alerta de contagem
+car_bkl;milk10k;regiao_corpo;ausente;7;4;57,142857143;tronco;1251;-27,349548932;poucos benignos
+car_bkl;milk10k;regiao_corpo;cabeca_pescoco;1240;1057;85,241935484;tronco;1251;0,749529409;sem alerta de contagem
+car_bkl;milk10k;regiao_corpo;genital_oral;4;2;50,000000000;tronco;1251;-34,492406075;poucos benignos
+car_bkl;milk10k;regiao_corpo;membro_inferior;734;634;86,376021798;tronco;1251;1,883615723;sem alerta de contagem
+car_bkl;milk10k;regiao_corpo;membro_superior;616;544;88,311688312;tronco;1251;3,819282237;sem alerta de contagem
+car_bkl;milk10k;regiao_corpo;tronco;1251;1057;84,492406075;tronco;1251;0,000000000;sem alerta de contagem
+car_bkl;pad_ufes20;faixa_etaria;30-44;126;116;92,063492063;<30;5;12,063492063;poucos benignos
+car_bkl;pad_ufes20;faixa_etaria;45-59;499;449;89,979959920;<30;5;9,979959920;poucos benignos
+car_bkl;pad_ufes20;faixa_etaria;60-74;650;564;86,769230769;<30;5;6,769230769;poucos benignos
+car_bkl;pad_ufes20;faixa_etaria;75+;359;308;85,793871866;<30;5;5,793871866;poucos benignos
+car_bkl;pad_ufes20;faixa_etaria;<30;5;4;80,000000000;<30;5;0,000000000;poucos benignos
+car_bkl;pad_ufes20;sexo_pad;ausente;559;396;70,840787120;feminino;539;-25,077580227;sem alerta de contagem
+car_bkl;pad_ufes20;sexo_pad;feminino;539;517;95,918367347;feminino;539;0,000000000;sem alerta de contagem
+car_bkl;pad_ufes20;sexo_pad;masculino;541;528;97,597042514;feminino;539;1,678675167;sem alerta de contagem
+car_bkl;pad_ufes20;regiao_corpo;cabeca_pescoco;718;619;86,211699164;tronco;308;3,419491372;sem alerta de contagem
+car_bkl;pad_ufes20;regiao_corpo;membro_inferior;51;41;80,392156863;tronco;308;-2,400050929;sem alerta de contagem
+car_bkl;pad_ufes20;regiao_corpo;membro_superior;562;526;93,594306050;tronco;308;10,802098258;sem alerta de contagem
+car_bkl;pad_ufes20;regiao_corpo;tronco;308;255;82,792207792;tronco;308;0,000000000;sem alerta de contagem
