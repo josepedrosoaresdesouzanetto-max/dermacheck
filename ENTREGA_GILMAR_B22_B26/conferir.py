@@ -1,14 +1,15 @@
 """Conferência dos resultados sem importar o gerador. Mesmo conjunto de argumentos."""
 import hashlib
 import json
-from pathlib import Path
 import sqlite3
 import sys
+from pathlib import Path
+
 import numpy as np
 import openpyxl
 import pandas as pd
 from scipy.special import expit
-from scipy.stats import rankdata, binomtest
+from scipy.stats import binomtest, rankdata
 
 dados, multi, b15, dest = map(Path, sys.argv[1:])
 public = dest/"Grupo"
@@ -160,7 +161,7 @@ wb=openpyxl.load_workbook(dados.parent/"05_planilhas_formatadas/02_desempenho_do
                           read_only=True,data_only=True)
 xlsx=list(wb["Predições"].iter_rows(min_row=2,values_only=True))
 assert len(xlsx)==len(pred)
-for r,record in zip(xlsx,pred.itertuples()):
+for r,record in zip(xlsx,pred.itertuples(), strict=False):
     assert r[3]==record.id_imagem and (r[0]=="Produção")==(record.modelo=="producao")
     assert (r[9]=="Sim")==record.encaminhar_dermatologista and (r[5]=="Sim")==record.maligno
 close([[r[7],r[8]] for r in xlsx],pred[["score_malignidade","limiar"]])
@@ -190,7 +191,7 @@ ok("B25 | contagens e taxas de alarmes por classe e fonte")
 hist=list(wb["Histórico de treino"].iter_rows(min_row=2,values_only=True))
 source=pd.read_csv(dados/"03_historico_treino.csv")
 assert len(hist)==len(source)==121
-for r,q in zip(hist,source.itertuples()):
+for r,q in zip(hist,source.itertuples(), strict=False):
     assert (r[0],r[1])==(q.modelo,q.epoca)
     close(r[2:4],[q.loss_treino,q.valid_malignant_auc])
 for r in read("B26_picos").itertuples():
@@ -211,9 +212,9 @@ for r in read("B26_pareado").itertuples():
         y=sub.maligno.astype(int)
         z=sub.encaminhar_dermatologista.astype(int)
         mel=sub.diagnostico.eq("mel")
-        met=dict(n=len(sub),VP=sum(y*z),FN=sum(y*(1-z)),VN=sum((1-y)*(1-z)),FP=sum((1-y)*z),
-                 sens=z[y==1].mean(),esp=1-z[y==0].mean(),encaminhamento=z.mean(),
-                 mel_total=mel.sum(),mel_enc=z[mel].sum(),auc=auc(y,sub.score_malignidade))
+        met={"n": len(sub),"VP": sum(y*z),"FN": sum(y*(1-z)),"VN": sum((1-y)*(1-z)),"FP": sum((1-y)*z),
+                 "sens": z[y==1].mean(),"esp": 1-z[y==0].mean(),"encaminhamento": z.mean(),
+                 "mel_total": mel.sum(),"mel_enc": z[mel].sum(),"auc": auc(y,sub.score_malignidade)}
         close(met[r.indicador],getattr(r,col))
     close(r.v8-r.producao,r.delta)
 ok("B26 | métricas nas 5.631 imagens comuns")

@@ -1,11 +1,12 @@
-"""DermaCheck • Pessoa 6. Executar com Python 3.13 e os insumos autorizados."""
-from pathlib import Path
+"""DermaCheck • Gilmar Júnior. Executar com Python 3.13 e os insumos autorizados."""
 import argparse
 import hashlib
 import json
 import warnings
+from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
@@ -101,7 +102,7 @@ def models(sample, tag):
         model = LogisticRegression(C=1e6, max_iter=5000, tol=1e-10)
         model.fit(design[cols], train.maligno.astype(int))
         test[name] = model.predict_proba(valid[cols])[:, 1]
-        for term, coef in zip(cols, model.coef_[0]):
+        for term, coef in zip(cols, model.coef_[0], strict=False):
             ratios.append([tag, name, term, float(coef), np.exp(coef)])
         scores.append([tag, name, len(train), len(test), int(test.maligno.sum()),
                        roc_auc_score(test.maligno, test[name])])
@@ -196,9 +197,9 @@ def metrics(g):
     tp, tn = int((y & z).sum()), int((~y & ~z).sum())
     fn, fp = int((y & ~z).sum()), int((~y & z).sum())
     mel = g.diagnostico.eq("mel")
-    return dict(n=len(g),VP=tp,FN=fn,VN=tn,FP=fp,sens=tp/(tp+fn),esp=tn/(tn+fp),
-                encaminhamento=z.mean(),mel_total=int(mel.sum()),mel_enc=int(z[mel].sum()),
-                auc=roc_auc_score(y,g.score_malignidade))
+    return {"n": len(g),"VP": tp,"FN": fn,"VN": tn,"FP": fp,"sens": tp/(tp+fn),"esp": tn/(tn+fp),
+                "encaminhamento": z.mean(),"mel_total": int(mel.sum()),"mel_enc": int(z[mel].sum()),
+                "auc": roc_auc_score(y,g.score_malignidade)}
 
 
 matrix = []
@@ -237,7 +238,7 @@ for name, den in [("sens",audit.n_malignos), ("esp",audit.n-audit.n_malignos)]:
     assert np.allclose(num/den,audit[field],atol=0.00005,rtol=0)
     audit[name+"_num"] = num
     audit[name+"_den"] = den
-    audit[[name+"_inf",name+"_sup"]] = [wilson(k,n) for k,n in zip(num,den)]
+    audit[[name+"_inf",name+"_sup"]] = [wilson(k,n) for k,n in zip(num,den, strict=False)]
 save("B25_fototipos",audit)
 false = []
 for src, subset in [("geral",prod), *prod.groupby("base")]:
