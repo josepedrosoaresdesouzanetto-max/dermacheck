@@ -110,7 +110,7 @@ for row in read("B23_classes").itertuples():
 ok("B23 | classes e fontes por SQL")
 for row in read("B23_clinicos").itertuples():
     assert row.fator in ("faixa_etaria","sexo_pad","regiao_corpo")
-    def cnt(level):
+    def cnt(level, row=row):
         return db.execute(f"""select count(*),sum(maligno) from lesoes where recorte=?
             and (?='geral' or base=?) and coalesce({row.fator},'ausente')=?""",
             (row.recorte,row.base,row.base,level)).fetchone()
