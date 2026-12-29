@@ -1,7 +1,11 @@
 """Painel DermaCheck (cartão B29). Uso: python painel_dermacheck.py Analises_B12_B14_tabelas_dinamicas.xlsx
 Gera painel_dermacheck.html (abre no navegador, sem internet). Idade, sexo e região vêm da planilha agregada
 (19.874 lesões documentadas); confirmação por biópsia (B17), triagem (B24) e fototipo (B25) vêm dos relatórios."""
-import sys, json, openpyxl
+import json
+import sys
+from pathlib import Path
+
+import openpyxl
 
 wb = openpyxl.load_workbook(sys.argv[1], data_only=True, read_only=True)
 rows = list(wb["Dados agregados"].iter_rows(values_only=True))
@@ -53,4 +57,4 @@ function desenha(){const b=f.value, por=o=>Object.entries(o[b]||{}).map(([r,[k,n
  +card('Especificidade por fototipo',b=='Todas'?[['I–II',191,339],['III–IV',83,179],['V–VI',15,43]]:[],'B25. Auditoria separada no Fitzpatrick17k; aparece só em "Todas".')}
 ['Todas','Derm7pt','HAM10000','ISIC 2019','MILK10k','PAD-UFES-20'].forEach(b=>f.add(new Option(b)));f.onchange=desenha;desenha();
 </script></html>"""
-open("painel_dermacheck.html", "w", encoding="utf-8").write(HTML.replace("__DADOS__", json.dumps(dados, ensure_ascii=False)))
+Path("painel_dermacheck.html").write_text(HTML.replace("__DADOS__", json.dumps(dados, ensure_ascii=False)), encoding="utf-8")
