@@ -1,0 +1,464 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DermaCheck • Engenharia de Dados | Pedro Netto</title><style>@page{size:A4;margin:0}*{box-sizing:border-box}body{font:11.6pt/1.45 'Segoe UI',Arial,sans-serif;background:#dae4ea;color:#1a344c;margin:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}section{background:white;margin:20px auto;max-width:210mm;min-height:297mm;position:relative;padding:15mm 17mm 22mm;break-after:page}section:last-child{break-after:auto}header,footer{letter-spacing:1.4px;text-transform:uppercase;font:bold 9pt Arial;color:#007769}header{border-top:4px solid #057b70;padding-top:10px;margin-bottom:23px}footer{position:absolute;bottom:11mm;left:17mm;right:17mm;display:flex;justify-content:space-between;border-top:1px solid #bdcdd9;padding-top:9px}h2{font:700 23pt/1.14 'Segoe UI',Arial;letter-spacing:-.6px;margin:12px 0 20px}h3{font-size:14pt;line-height:1.18;color:#006a61;margin:18px 0 8px}p{margin:9px 0}table{font-size:10.6pt;width:100%;border-spacing:0;line-height:1.3;margin:14px 0}td,th{padding:6px 8px;text-align:left;vertical-align:top}th{background:#13334f;color:white}tr:nth-child(odd){background:#eef5f6}tr:nth-child(even){background:#f8fafb}ul,ol{padding-left:20px}li{margin-bottom:6px}a{color:#056a71}section:first-child{background:#102f48;color:#f5fbff;padding-right:25mm}section:first-child h1{margin:82px 0 0;font:700 49pt Arial;letter-spacing:-2px}section:first-child h2,section:first-child a,section:first-child header,section:first-child h3,section:first-child footer{color:#79e1c9}section:first-child h3{margin-top:60px}section:first-child p{font-size:13.5pt;margin:20px 0}section:first-child header{border-top:6px solid #72e4c5}svg{width:94%;display:block;margin:16px auto}section:not(:first-child) p:last-of-type{font-size:10.5pt}section:nth-child(8) td:first-child{width:38%}@media print{section{margin:0;width:210mm;height:297mm}}@media screen and (max-width:650px){section{padding:20px 14px 65px;min-height:0}footer{left:14px;right:14px;font-size:8pt}section:first-child h1{font-size:34pt}table{font-size:9pt}td,th{padding:4px}}</style></head><body><section><header>DERMACHECK &nbsp; / &nbsp; FAP 2026 &nbsp; / &nbsp; ENGENHARIA DE DADOS</header><h1>DermaCheck</h1>
+<h2>Engenharia de Dados</h2>
+<p><strong>Pedro Netto</strong> • Projeto Integrador FAP 2026</p>
+<p>B15 · Base analítica por lesão<br />
+B16 · Padronização e localização anatômica<br />
+B17 · Comparações por origem e confirmação</p>
+<p><strong>21 de dezembro de 2026</strong><br />
+Entrega técnica para revisão • Prazo de 25/12/2026</p>
+<h3>Parecer executivo</h3>
+<p>A versão 1.1 foi preservada. A nova derivação reúne 19.874 lesões documentadas e mantém uma trilha separada para as 24.323 unidades acadêmicas. A equipe pode revisar os resultados e reproduzir os arquivos em ambiente autorizado.</p>
+<p>A classificação em 15 regiões e o indicador de potencial habitual de exposição solar aguardam validação metodológica. O acesso à base individual ainda precisa ser confirmado pela equipe.</p>
+<p><a href="https://github.com/josepedrosoaresdesouzanetto-max/dermacheck/pull/5">Revisão no GitHub · PR 5</a></p>
+<footer><span>Pedro Netto &nbsp; · &nbsp; B15 – B17</span><span>01 / 09</span></footer></section><section><header>DERMACHECK &nbsp; / &nbsp; FAP 2026 &nbsp; / &nbsp; ENGENHARIA DE DADOS</header><h2>B15 • Da imagem à unidade de análise</h2>
+<h3>Escopo e arquitetura</h3>
+<p>O guia de 04/12, o backlog e a revisão de 21/12 definem a preparação por lesão, a padronização e o controle da origem. A base única e o catálogo fornecem as referências de imagens. A engenharia confere as chaves nos originais, consolida os campos e une as características por fonte e unidade. A derivação agrega as modalidades antes da junção e gera o Parquet limpo, os mapas de correspondência e os agregados por fator.</p>
+<table>
+<thead>
+<tr>
+  <th>Fonte</th>
+  <th style="text-align:right">Fotos</th>
+  <th style="text-align:right">Unidades acadêmicas</th>
+  <th style="text-align:right">Lesões documentadas</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Derm7pt</td>
+  <td style="text-align:right">1.966</td>
+  <td style="text-align:right">983</td>
+  <td style="text-align:right">983</td>
+</tr>
+<tr>
+  <td>Fitzpatrick17k</td>
+  <td style="text-align:right">2.494</td>
+  <td style="text-align:right">2.365</td>
+  <td style="text-align:right">0</td>
+</tr>
+<tr>
+  <td>HAM10000</td>
+  <td style="text-align:right">10.015</td>
+  <td style="text-align:right">7.470</td>
+  <td style="text-align:right">7.470</td>
+</tr>
+<tr>
+  <td>ISIC 2019</td>
+  <td style="text-align:right">15.316</td>
+  <td style="text-align:right">6.461</td>
+  <td style="text-align:right">4.377</td>
+</tr>
+<tr>
+  <td>MILK10k</td>
+  <td style="text-align:right">10.306</td>
+  <td style="text-align:right">5.153</td>
+  <td style="text-align:right">5.153</td>
+</tr>
+<tr>
+  <td>PAD-UFES-20</td>
+  <td style="text-align:right">2.298</td>
+  <td style="text-align:right">1.891</td>
+  <td style="text-align:right">1.891</td>
+</tr>
+<tr>
+  <td><strong>Total</strong></td>
+  <td style="text-align:right"><strong>42.395</strong></td>
+  <td style="text-align:right"><strong>24.323</strong></td>
+  <td style="text-align:right"><strong>19.874</strong></td>
+</tr>
+</tbody>
+</table>
+<p>A unidade analítica é o par base e unidade_id. O PAD tem 1.373 pacientes. Nele, o sufixo de vista é retirado do identificador de imagem e a chave é verificada com paciente e lesão. Há 6.136 unidades com duas modalidades. Contar cada fotografia daria mais peso a casos com mais vistas.</p>
+<h3>Por que o denominador muda</h3>
+<p>Os 2.365 grupos técnicos de similaridade da Fitzpatrick17k e os 2.084 IDs substitutos da ISIC permanecem no quadro amplo. Não há evidência suficiente para chamá-los de lesões distintas. As 28 entradas Derm7pt presentes apenas nos detalhes ficam fora do catálogo. Não se garante independência de pacientes entre fontes.</p>
+<p>Fonte dos totais • Perfil e contrato multibase 1.1, recibo P1 e geral_documentadas.csv. Os números representam o pacote acadêmico, não a totalidade dos acervos originais.</p>
+<footer><span>Pedro Netto &nbsp; · &nbsp; B15 – B17</span><span>02 / 09</span></footer></section><section><header>DERMACHECK &nbsp; / &nbsp; FAP 2026 &nbsp; / &nbsp; ENGENHARIA DE DADOS</header><h2>B15 • Qualidade e rastreabilidade</h2>
+<h3>Primeira foto e consenso</h3>
+<p>O notebook acadêmico 02 conserva a primeira foto. A preparação 1.1 considera todos os valores conhecidos da mesma unidade. Quando há um só valor conhecido, ele prevalece. Em divergências, a coluna fica nula e o conflito é registrado. As duas regras recuperam as mesmas 24.323 chaves.</p>
+<table>
+<thead>
+<tr>
+  <th>Método</th>
+  <th style="text-align:right">Positivos</th>
+  <th style="text-align:right">Alvos conhecidos</th>
+  <th style="text-align:right">Percentual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Primeira ocorrência</td>
+  <td style="text-align:right">10.915</td>
+  <td style="text-align:right">24.323</td>
+  <td style="text-align:right">44,88%</td>
+</tr>
+<tr>
+  <td>Consenso 1.1</td>
+  <td style="text-align:right">10.911</td>
+  <td style="text-align:right">24.314</td>
+  <td style="text-align:right">44,88%</td>
+</tr>
+<tr>
+  <td>Lesões documentadas</td>
+  <td style="text-align:right">8.751</td>
+  <td style="text-align:right">19.874</td>
+  <td style="text-align:right">44,03%</td>
+</tr>
+</tbody>
+</table>
+<p>O arredondamento pode esconder a diferença de numeradores. Nove conflitos de alvo na Fitzpatrick17k explicam a mudança. No recorte documentado, nenhuma classificação de alvo diverge da primeira fotografia.</p>
+<h3>Conflitos e lacunas</h3>
+<p>Foram recontados 79 conflitos de campo por unidade. São 13 de diagnóstico, nove de alvo, 33 de fototipo, 15 de idade, seis de faixa etária, dois de região original e um de sexo. Uma unidade pode aparecer em mais de um campo. A recuperação de um fototipo antes ausente explica a 34ª diferença desse campo frente à primeira ocorrência.</p>
+<table>
+<thead>
+<tr>
+  <th>Campo na base limpa</th>
+  <th style="text-align:right">Ausências</th>
+  <th>Leitura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Idade válida</td>
+  <td style="text-align:right">1.121</td>
+  <td>Idades distintas podem cair na mesma faixa</td>
+</tr>
+<tr>
+  <td>Faixa etária</td>
+  <td style="text-align:right">1.112</td>
+  <td>Consenso calculado por campo</td>
+</tr>
+<tr>
+  <td>Sexo</td>
+  <td style="text-align:right">790</td>
+  <td>Nulo equivale a não informado</td>
+</tr>
+<tr>
+  <td>Biópsia</td>
+  <td style="text-align:right">5.360</td>
+  <td>Sem registro não equivale a falso</td>
+</tr>
+<tr>
+  <td>Fototipo</td>
+  <td style="text-align:right">18.695</td>
+  <td>Cobertura limitada no recorte documentado</td>
+</tr>
+</tbody>
+</table>
+<p>A verificação de unicidade usa fonte e identificador. Ela não identifica todas as possíveis repetições visuais ou de pessoas. A derivação não altera imagens, classificações clínicas ou divisões do material fornecido.</p>
+<p>Evidência • 02_B15_Base_Analitica/regra_notebook.csv e 05_Dicionario_de_Dados/campos.csv.</p>
+<footer><span>Pedro Netto &nbsp; · &nbsp; B15 – B17</span><span>03 / 09</span></footer></section><section><header>DERMACHECK &nbsp; / &nbsp; FAP 2026 &nbsp; / &nbsp; ENGENHARIA DE DADOS</header><h2>B16 • De seis para 15 categorias</h2>
+<p>A versão anterior agrupava os locais em seis regiões. O campo regiao_corpo foi mantido. A nova variável regiao_15 usa equivalência exata após normalizar caixa e espaços. Os 44 termos mais a entrada vazia estão no mapa da pasta 03. Os termos amplos continuam amplos, sem presumir sublocalização.</p>
+<table>
+<thead>
+<tr>
+  <th>Categoria proposta</th>
+  <th style="text-align:right">Lesões</th>
+  <th>Categoria proposta</th>
+  <th style="text-align:right">Lesões</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Face e orelha</td>
+  <td style="text-align:right">1.197</td>
+  <td>Membro superior amplo</td>
+  <td style="text-align:right">2.319</td>
+</tr>
+<tr>
+  <td>Couro cabeludo</td>
+  <td style="text-align:right">96</td>
+  <td>Antebraço</td>
+  <td style="text-align:right">338</td>
+</tr>
+<tr>
+  <td>Pescoço</td>
+  <td style="text-align:right">190</td>
+  <td>Mão</td>
+  <td style="text-align:right">171</td>
+</tr>
+<tr>
+  <td>Cabeça e pescoço amplo</td>
+  <td style="text-align:right">2.634</td>
+  <td>Membro inferior amplo</td>
+  <td style="text-align:right">3.612</td>
+</tr>
+<tr>
+  <td>Tronco anterior</td>
+  <td style="text-align:right">3.157</td>
+  <td>Pé</td>
+  <td style="text-align:right">241</td>
+</tr>
+<tr>
+  <td>Dorso</td>
+  <td style="text-align:right">2.186</td>
+  <td>Acral</td>
+  <td style="text-align:right">144</td>
+</tr>
+<tr>
+  <td>Tronco, outros</td>
+  <td style="text-align:right">3.183</td>
+  <td>Genital ou oral</td>
+  <td style="text-align:right">69</td>
+</tr>
+<tr>
+  <td>Glúteos</td>
+  <td style="text-align:right">21</td>
+  <td>Sem categoria definida</td>
+  <td style="text-align:right">316</td>
+</tr>
+</tbody>
+</table>
+<h3>Controle de ambiguidade</h3>
+<p>Das 19.874 lesões, 19.558 receberam uma região única, 312 não tinham local utilizável e quatro ficaram com categorias divergentes. Em duas havia termo genérico e específico de tronco. Nas demais, a discordância já existia entre as seis regiões. A regra conservadora deixa o novo campo vazio nos quatro casos. As grafias continuam em locais_fonte.</p>
+<p>As 392 fotos FOREARM ficam em antebraço. As 129 fotos EAR ou ear ficam em face e orelha. O teste usa a palavra completa. O mapa conta imagens, enquanto a tabela acima conta lesões.</p>
+<h3>Sexo e idade</h3>
+<p>Foram verificadas as 42.395 referências de imagem. Há 21.179 registros masculinos, 17.524 femininos e 3.692 sem informação. As 90 idades zero são preservadas na origem e anuladas na idade válida. Outras 4.901 fotos não tinham idade. As cinco faixas são abaixo de 30, 30–44, 45–59, 60–74 e 75 anos ou mais. Não houve imputação.</p>
+<p>Evidência • correspondencia.csv, idade.csv, sexo.csv e criterio.json. A aceitação da taxonomia é decisão acadêmica.</p>
+<footer><span>Pedro Netto &nbsp; · &nbsp; B15 – B17</span><span>04 / 09</span></footer></section><section><header>DERMACHECK &nbsp; / &nbsp; FAP 2026 &nbsp; / &nbsp; ENGENHARIA DE DADOS</header><h2>B16 • O que o indicador solar representa</h2>
+<h3>Definição operacional P1</h3>
+<p>O estudo MelBase diferencia regiões com exposição crônica, intermitente e protegida. Adaptamos essa distinção para a pergunta binária do cartão. A literatura orienta a hipótese anatômica. Não valida esta codificação para todas as classes e populações. A OMS destaca a influência de proteção e vestuário. Não há histórico individual de dose UV no pacote.</p>
+<table>
+<thead>
+<tr>
+  <th>Código</th>
+  <th>Critério proposto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>sim</td>
+  <td>Potencial de exposição habitual em cabeça e pescoço, inclusive orelha, nariz e couro cabeludo.</td>
+</tr>
+<tr>
+  <td>nao</td>
+  <td>Outras regiões classificáveis, incluindo tronco, braços, pernas e palmas ou plantas explícitas. Pode haver exposição intermitente.</td>
+</tr>
+<tr>
+  <td>Vazio</td>
+  <td>Local ausente, divergente ou insuficiente. Mão, pé e acral genéricos não distinguem superfícies. Lábio e regiões genitais ou orais permanecem indeterminados.</td>
+</tr>
+</tbody>
+</table>
+<p>O campo exposicao_solar_medida permanece nulo em todas as linhas. O indicador não mede comportamento, dose, profissão ou proteção. A cobertura do couro cabeludo também é desconhecida. O arquivo criterio.json permite rever os termos sem modificar a origem.</p>
+<h3>Sensibilidade à definição de antebraço</h3>
+<table>
+<thead>
+<tr>
+  <th>Regra e grupo</th>
+  <th style="text-align:right">Positivos</th>
+  <th style="text-align:right">Conhecidos</th>
+  <th style="text-align:right">Percentual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>P1 · sim</td>
+  <td style="text-align:right">2.820</td>
+  <td style="text-align:right">4.097</td>
+  <td style="text-align:right">68,83%</td>
+</tr>
+<tr>
+  <td>P1 · nao</td>
+  <td style="text-align:right">5.713</td>
+  <td style="text-align:right">14.895</td>
+  <td style="text-align:right">38,36%</td>
+</tr>
+<tr>
+  <td>Alternativa · sim</td>
+  <td style="text-align:right">3.129</td>
+  <td style="text-align:right">4.435</td>
+  <td style="text-align:right">70,55%</td>
+</tr>
+<tr>
+  <td>Alternativa · nao</td>
+  <td style="text-align:right">5.404</td>
+  <td style="text-align:right">14.557</td>
+  <td style="text-align:right">37,12%</td>
+</tr>
+<tr>
+  <td>Indeterminado nas duas</td>
+  <td style="text-align:right">218</td>
+  <td style="text-align:right">882</td>
+  <td style="text-align:right">24,72%</td>
+</tr>
+</tbody>
+</table>
+<p>A alternativa desloca 338 lesões do antebraço, com 309 alvos positivos, para o grupo sim. A diferença entre as proporções muda de 30,48 para 33,43 pontos percentuais. A escolha não deve depender do tamanho dessa diferença. O professor deve avaliar a definição antes de adotá-la como padrão.</p>
+<p>Fonte • documentadas.csv, recorte todas, base TOTAL. Referências científicas na última página.</p>
+<footer><span>Pedro Netto &nbsp; · &nbsp; B15 – B17</span><span>05 / 09</span></footer></section><section><header>DERMACHECK &nbsp; / &nbsp; FAP 2026 &nbsp; / &nbsp; ENGENHARIA DE DADOS</header><h2>B17 • Fonte e confirmação</h2>
+<h3>Percentual de alvos positivos por fonte</h3>
+<table>
+<thead>
+<tr>
+  <th>Lesões documentadas</th>
+  <th style="text-align:right">Todos os métodos</th>
+  <th style="text-align:right">Com biópsia confirmada</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Derm7pt</td>
+  <td style="text-align:right">291/983 · 29,60%</td>
+  <td style="text-align:right">Sem casos informados</td>
+</tr>
+<tr>
+  <td>HAM10000</td>
+  <td style="text-align:right">1.169/7.470 · 15,65%</td>
+  <td style="text-align:right">1.169/3.085 · 37,89%</td>
+</tr>
+<tr>
+  <td>ISIC 2019</td>
+  <td style="text-align:right">2.066/4.377 · 47,20%</td>
+  <td style="text-align:right">Sem casos informados</td>
+</tr>
+<tr>
+  <td>MILK10k</td>
+  <td style="text-align:right">3.748/5.153 · 72,73%</td>
+  <td style="text-align:right">3.719/4.942 · 75,25%</td>
+</tr>
+<tr>
+  <td>PAD-UFES-20</td>
+  <td style="text-align:right">1.477/1.891 · 78,11%</td>
+  <td style="text-align:right">985/1.047 · 94,08%</td>
+</tr>
+<tr>
+  <td><strong>Total</strong></td>
+  <td style="text-align:right"><strong>8.751/19.874 · 44,03%</strong></td>
+  <td style="text-align:right"><strong>5.873/9.074 · 64,72%</strong></td>
+</tr>
+</tbody>
+</table>
+<p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 177" style="font:12px Arial;fill:#163654"><path d="M113 29 v145" stroke="#d1dfe4"/><text x="113" y="24" text-anchor="middle">0%</text><path d="M235 29 v145" stroke="#d1dfe4"/><text x="235" y="24" text-anchor="middle">25%</text><path d="M357 29 v145" stroke="#d1dfe4"/><text x="357" y="24" text-anchor="middle">50%</text><path d="M479 29 v145" stroke="#d1dfe4"/><text x="479" y="24" text-anchor="middle">75%</text><path d="M601 29 v145" stroke="#d1dfe4"/><text x="601" y="24" text-anchor="middle">100%</text><text x="0" y="47">Derm7pt</text><rect x="113" y="34" width="144.448" height="8" fill="#007769"/><text x="0" y="75">HAM10000</text><rect x="113" y="62" width="76.372" height="8" fill="#007769"/><rect x="113" y="72" width="184.9032" height="8" fill="#355b9c"/><text x="0" y="103">ISIC 2019</text><rect x="113" y="90" width="230.336" height="8" fill="#007769"/><text x="0" y="131">MILK10k</text><rect x="113" y="118" width="354.92240000000004" height="8" fill="#007769"/><rect x="113" y="128" width="367.21999999999997" height="8" fill="#355b9c"/><text x="0" y="159">PAD-UFES-20</text><rect x="113" y="146" width="381.1768" height="8" fill="#007769"/><rect x="113" y="156" width="459.11039999999997" height="8" fill="#355b9c"/><rect x="195" y="0" width="13" height="8" fill="#007769"/><text x="214" y="9">Todas</text><rect x="370" y="0" width="13" height="8" fill="#355b9c"/><text x="389" y="9">Biópsia</text></svg></p>
+<h3>Interpretação para o cartão</h3>
+<p>A frequência do alvo varia de 15,65% na HAM10000 a 78,11% na PAD-UFES-20. Restringir a comparação às biópsias deixa apenas três fontes e muda quais casos de cada uma são observados. O total aumenta de 44,03% para 64,72%. A seleção de casos e a composição das fontes podem explicar diferenças. Por isso, cada comparação precisa indicar base, método de confirmação e denominador. A associação observada não estima efeito causal da biópsia, risco pessoal ou prevalência populacional.</p>
+<p>O filtro exige confirmado_biopsia verdadeiro. Exclui 5.440 falsos e 5.360 desconhecidos. O alvo maligno segue a definição acadêmica que inclui pré-malignidade. Fitzpatrick17k aparece apenas no quadro amplo, com 1.823 positivos em 2.356 alvos conhecidos.</p>
+<p>Fonte • geral_documentadas.csv e geral_academicas.csv. Ausência de casos elegíveis não é taxa zero.</p>
+<footer><span>Pedro Netto &nbsp; · &nbsp; B15 – B17</span><span>06 / 09</span></footer></section><section><header>DERMACHECK &nbsp; / &nbsp; FAP 2026 &nbsp; / &nbsp; ENGENHARIA DE DADOS</header><h2>B17 • Como interpretar os fatores</h2>
+<h3>Comparação da proposta solar dentro de cada fonte</h3>
+<table>
+<thead>
+<tr>
+  <th>Fonte</th>
+  <th style="text-align:right">Potencial habitual</th>
+  <th style="text-align:right">Outros padrões</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Derm7pt</td>
+  <td style="text-align:right">40/81 · 49,38%</td>
+  <td style="text-align:right">248/840 · 29,52%</td>
+</tr>
+<tr>
+  <td>HAM10000</td>
+  <td style="text-align:right">287/702 · 40,88%</td>
+  <td style="text-align:right">844/6.223 · 13,56%</td>
+</tr>
+<tr>
+  <td>ISIC 2019</td>
+  <td style="text-align:right">711/1.095 · 64,93%</td>
+  <td style="text-align:right">1.314/3.184 · 41,27%</td>
+</tr>
+<tr>
+  <td>MILK10k</td>
+  <td style="text-align:right">1.174/1.458 · 80,52%</td>
+  <td style="text-align:right">2.562/3.658 · 70,04%</td>
+</tr>
+<tr>
+  <td>PAD-UFES-20</td>
+  <td style="text-align:right">608/761 · 79,89%</td>
+  <td style="text-align:right">745/990 · 75,25%</td>
+</tr>
+</tbody>
+</table>
+<p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 177" style="font:12px Arial;fill:#163654"><path d="M113 29 v145" stroke="#d1dfe4"/><text x="113" y="24" text-anchor="middle">0%</text><path d="M235 29 v145" stroke="#d1dfe4"/><text x="235" y="24" text-anchor="middle">25%</text><path d="M357 29 v145" stroke="#d1dfe4"/><text x="357" y="24" text-anchor="middle">50%</text><path d="M479 29 v145" stroke="#d1dfe4"/><text x="479" y="24" text-anchor="middle">75%</text><path d="M601 29 v145" stroke="#d1dfe4"/><text x="601" y="24" text-anchor="middle">100%</text><text x="0" y="47">Derm7pt</text><rect x="113" y="34" width="240.9744" height="8" fill="#007769"/><rect x="113" y="44" width="144.0576" height="8" fill="#355b9c"/><text x="0" y="75">HAM10000</text><rect x="113" y="62" width="199.4944" height="8" fill="#007769"/><rect x="113" y="72" width="66.1728" height="8" fill="#355b9c"/><text x="0" y="103">ISIC 2019</text><rect x="113" y="90" width="316.8584" height="8" fill="#007769"/><rect x="113" y="100" width="201.3976" height="8" fill="#355b9c"/><text x="0" y="131">MILK10k</text><rect x="113" y="118" width="392.9376" height="8" fill="#007769"/><rect x="113" y="128" width="341.7952" height="8" fill="#355b9c"/><text x="0" y="159">PAD-UFES-20</text><rect x="113" y="146" width="389.8632" height="8" fill="#007769"/><rect x="113" y="156" width="367.21999999999997" height="8" fill="#355b9c"/><rect x="195" y="0" width="13" height="8" fill="#007769"/><text x="214" y="9">Potencial habitual</text><rect x="370" y="0" width="13" height="8" fill="#355b9c"/><text x="389" y="9">Outros padrões</text></svg></p>
+<p>A diferença entre os grupos varia por base. No recorte com biópsia, são 1.915/2.437 (78,58%) contra 3.844/6.362 (60,42%). Permanecem 275 casos indeterminados, dos quais 114 positivos. Comparar as duas categorias sem mostrar as ausências pode mascarar diferenças de cobertura.</p>
+<h3>Cobertura das comparações</h3>
+<p>Foram preservados os nove fatores originais, com três novos estratos de análise por fator anatômico ou solar. As tabelas documentadas e acadêmicas contêm 422 e 440 linhas. O suplemento restrito contém 1.367 linhas para 24 campos, incluindo idade, fototipo agrupado, sintomas, medidas, critérios especializados, condições de vida e origens parentais. Esses resumos de controle não substituem as interpretações clínicas ou modelos de outros cartões.</p>
+<p>Para cada categoria, o percentual é 100 vezes os positivos divididos pelos alvos conhecidos. Os valores ausentes formam estrato próprio. TOTAL já inclui as fontes. Não se somam recortes aninhados.</p>
+<p>Fonte • documentadas.csv, academicas.csv e complementares.csv. As comparações não foram ajustadas por idade, sexo ou outros confundidores.</p>
+<footer><span>Pedro Netto &nbsp; · &nbsp; B15 – B17</span><span>07 / 09</span></footer></section><section><header>DERMACHECK &nbsp; / &nbsp; FAP 2026 &nbsp; / &nbsp; ENGENHARIA DE DADOS</header><h2>Validação e matriz de atendimento</h2>
+<table>
+<thead>
+<tr>
+  <th>Antes</th>
+  <th>Agora</th>
+  <th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Campos por imagem em tabelas separadas</td>
+  <td>47 colunas, vistas agregadas e grupo preservado</td>
+  <td>B15 validado</td>
+</tr>
+<tr>
+  <td>Seis regiões e nenhuma aproximação solar</td>
+  <td>15 categorias, P1 e alternativa</td>
+  <td>B16 implementado, sujeito a aceite</td>
+</tr>
+<tr>
+  <td>257 linhas de fatores documentados</td>
+  <td>257 reproduzidas dentro de 422</td>
+  <td>B17 validado para P1</td>
+</tr>
+<tr>
+  <td>78 testes</td>
+  <td>95 testes, 17 com dados reais</td>
+  <td>Zero falhas</td>
+</tr>
+</tbody>
+</table>
+<h3>Evidências de reprodução</h3>
+<p>O pacote original teve 56 arquivos conferidos. A reconstrução da versão 1.1 reproduziu os 19 produtos. O recibo dos 11 derivados coincidiu em duas execuções, inclusive a base limpa. A verificação independente conferiu os filtros, 2.229 linhas de fatores e 28 totais. O notebook foi executado localmente. A integração contínua executa apenas os testes portáteis.</p>
+<table>
+<thead>
+<tr>
+  <th>Requisito</th>
+  <th>Parecer e evidência</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>B15 • Chaves, perdas, consolidação e base limpa</td>
+  <td>Concluído e validado. Pastas 02 e 06.</td>
+</tr>
+<tr>
+  <td>B16 • Sexo, idade, faixas e de-para</td>
+  <td>Concluído e validado tecnicamente. Pasta 03.</td>
+</tr>
+<tr>
+  <td>B16 • Taxonomia e exposição potencial</td>
+  <td>Implementado, aguardando aprovação metodológica. Pasta 07.</td>
+</tr>
+<tr>
+  <td>B17 • Comparações e interpretação</td>
+  <td>Concluído e validado para os critérios declarados. Pasta 04 e este relatório.</td>
+</tr>
+<tr>
+  <td>Repasse, Trello e Colab</td>
+  <td>Pendente de canal restrito, confirmação de acesso e eventual aceite do notebook local como equivalente.</td>
+</tr>
+</tbody>
+</table>
+<h3>Parecer técnico</h3>
+<p>A engenharia pode ser usada para revisão e análise descritiva no recorte declarado. Uma mudança na regra solar exige recalcular os estratos afetados. A homologação acadêmica e o recebimento da base continuam externos à validação computacional.</p>
+<footer><span>Pedro Netto &nbsp; · &nbsp; B15 – B17</span><span>08 / 09</span></footer></section><section><header>DERMACHECK &nbsp; / &nbsp; FAP 2026 &nbsp; / &nbsp; ENGENHARIA DE DADOS</header><h2>Referências e guia de consulta</h2>
+<h3>Fontes metodológicas</h3>
+<ol>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10627180/">Estudo multicêntrico MelBase, 2023</a>. O agrupamento por sítio orienta a distinção entre exposição habitual, intermitente e áreas protegidas. A aplicação binária P1 e as exceções são propostas deste trabalho.</li>
+<li><a href="https://www.who.int/news-room/questions-and-answers/item/radiation-protecting-against-skin-cancer">Organização Mundial da Saúde • Radiation: Protecting against skin cancer</a>. Contexto sobre medidas de proteção e limites da aproximação por região.</li>
+<li>Pacote DermaCheck FAP, fotografia de 09/10/2026. Backlog, cartões B15–B17, páginas 33, 46 e 59 da exportação. Dicionário de dados, CRISP-DM §3.2, pergunta de pesquisa §2.1, notebook 02 e catálogo de imagens.</li>
+</ol>
+<h3>Acervos</h3>
+<ul>
+<li><a href="https://doi.org/10.1038/sdata.2018.161">Tschandl, Rosendahl e Kittler • HAM10000</a>. Catálogo e identificação de lesões dermatoscópicas.</li>
+<li><a href="https://challenge.isic-archive.com/data/">ISIC Archive • Challenge 2019</a>. Dados, identificadores e créditos das coleções.</li>
+<li><a href="https://challenge.isic-archive.com/landing/milk10k/">MILK10k • ISIC</a>. Referência de imagens clínicas e dermatoscópicas.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7479321/">Pacheco et al. • PAD-UFES-20</a>. Fotografias clínicas e metadados por lesão e paciente.</li>
+<li><a href="https://github.com/jeremykawahara/derm7pt">Kawahara et al. • Derm7pt</a>. Critérios dermatoscópicos e diagnóstico.</li>
+<li><a href="https://github.com/mattgroh/fitzpatrick17k">Groh et al. • Fitzpatrick17k</a>. Repositório do conjunto e documentação das anotações.</li>
+</ul>
+<h3>Dicionário essencial e proveniência</h3>
+<p>base identifica a fonte. unidade_id distingue a unidade dentro da fonte. id_grupo conserva o agrupamento original. maligno é o alvo acadêmico. regiao_15 guarda a classificação proposta. regiao_exposta_ao_sol representa potencial habitual. Veja a pasta 05 para as demais definições.</p>
+<p>Responsável pela entrega • Pedro Netto. Implementação e conferências com assistência automatizada documentada. Código e recibos no <a href="https://github.com/josepedrosoaresdesouzanetto-max/dermacheck/pull/5">PR 5</a>, sobre a integração 6fce499 e o repasse 3489221. Dados individuais excluídos do pacote compartilhável.</p>
+<footer><span>Pedro Netto &nbsp; · &nbsp; B15 – B17</span><span>09 / 09</span></footer></section></body></html>
