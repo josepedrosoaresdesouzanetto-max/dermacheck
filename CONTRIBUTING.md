@@ -1,5 +1,23 @@
 # Trabalho em equipe
 
+## Responsáveis e branches propostas
+
+| Integrante | Cartões atuais | Branch sugerida |
+|---|---|---|
+| Raíla | B01–B07 | `equipe/raila-b01-b07` |
+| Bruno | B08–B11 | `equipe/bruno-b08-b11` |
+| Vinicius | B12–B14 | `equipe/vinicius-b12-b14` |
+| Pedro Netto | B15–B17 | `equipe/pedro-b15-b17` |
+| Fellipe | B18–B21 | `equipe/fellipe-b18-b21` |
+| Gilmar | B22–B26 | `equipe/gilmar-b22-b26` |
+| Julio | B27–B31 | `equipe/julio-b27-b31` |
+
+Enquanto o PR nº 2 estiver aberto, a entrega multibase está em `feature/integracao-seis-bases`. Para trabalho que dependa dela, parta de `origin/feature/integracao-seis-bases` após `git fetch origin` e indique essa branch como base do PR. Após sua integração, use a main atualizada. Cada responsável abre uma branch quando iniciar seu trabalho e identifica no PR cartão, fonte, unidade de análise, validações e decisões pendentes.
+
+Para o repasse, compartilhe os links dos guias de [Bruno](docs/repasse/bruno.md), [Vinicius](docs/repasse/vinicius.md) e [Pedro](docs/repasse/pedro.md) com os integrantes que têm acesso ao repositório privado. Os links relativos abrem os agregados no mesmo commit. Produtos individuais, imagens, pacote do professor e evidências com IDs ficam no ambiente autorizado. Para uso local da entrega 1.1, siga o [guia de reprodução](docs/guia_reproducao_multibase.md).
+
+## Fluxo de colaboração
+
 A equipe trabalha sobre `main`. Cada integrante cria uma branch por alteração. O Módulo 1 mantém os contratos, scripts e testes de dados. Os demais integrantes organizam seu código em diretórios próprios e descrevem no PR quais produtos consumiram. O guia de reprodução contém os comandos de instalação e testes.
 
 ```powershell

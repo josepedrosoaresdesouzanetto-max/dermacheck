@@ -1,0 +1,18 @@
+{
+  "espelhos_csv": {
+    "00_base_unica.csv": 42395,
+    "00_dicionario_de_dados.csv": 180,
+    "01_catalogo_imagens.csv": 42395,
+    "02_predicoes_teste.csv": 12419,
+    "03_historico_treino.csv": 121,
+    "04_metricas_por_versao.csv": 33,
+    "05_auditoria_fototipo.csv": 8,
+    "06_base_caracteristicas_lesao.csv": 2902
+  },
+  "ids_planilhas": {
+    "Imagens": 42395,
+    "Lesões": 2902,
+    "Predições": 12419,
+    "Todas as lesões": 24323
+  }
+}

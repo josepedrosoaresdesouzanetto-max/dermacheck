@@ -1,5 +1,15 @@
 # Relatório individual de contribuição técnica
 
+## Pedro Netto · Engenharia e Qualidade de Dados
+
+| Etapa | Contribuição no projeto | Evidência |
+|---|---|---|
+| 1 · HAM10000 | Aquisição verificável, reconciliação de 10.015 imagens e seus metadados, preparação CSV/Parquet e controle de qualidade | [Engenharia original](relatorio_tecnico_engenharia.md) |
+| 2 · Auditoria complementar | Investigação de duplicação, divergências de atributos, qualidade visual e proteção de grupos relacionados. A suíte da engenharia passou a 50 testes. | [Auditoria HAM](auditoria_complementar_final.md) |
+| 3 · Integração multibase | Inventário do pacote, comparação por fonte, separação de grãos, conflitos, contratos novos, produtos analíticos e recontagem por SQL. Os seis novos testes elevam o total desta branch para 56. | [Relatório multibase](relatorio_engenharia_multibase.md) |
+
+Pedro localizou e disponibilizou o pacote do professor, definiu o escopo do Módulo 1 e solicitou preservação da HAM e do ML. A sessão registra a execução técnica automatizada pelo Codex, incluindo implementação, regras conservadoras de consolidação, testes e abertura da proposta de revisão. A equipe poderá usar as tabelas de fatores e de biópsia para suas análises. Permanecem com Pedro e os responsáveis pelos cartões a revisão das convenções, a interpretação de associação, os gráficos e a defesa acadêmica. O PR registra uma proposta técnica, sujeita ao aceite humano.
+
 **Contribuição complementar.** Pedro solicitou a reabertura da auditoria e definiu critérios de investigação e preservação. Codex executou a recontagem, a verificação visual dirigida, o cotejo com a revisão científica e as correções de software. A fase complementar ampliou a suíte de 34 para 50 testes e identificou 20 pares entre IDs de lesão distintos que merecem proteção no particionamento. A equipe deve validar as interpretações em sua apresentação. As seções abaixo documentam a entrega inicial. [Relatório complementar](auditoria_complementar_final.md)
 
 **Pedro Netto**  
@@ -73,3 +83,11 @@ Repositório privado [DermaCheck](https://github.com/josepedrosoaresdesouzanetto
 ## K. Responsabilidade humana e assistência de IA
 
 Pedro forneceu o escopo, a identificação do responsável, a divisão de módulos e os critérios de aceite. Ele solicitou explicitamente a priorização da HAM10000, a preservação dos originais, a separação por lesão e a distinção entre responsabilidade humana e execução automática. O Codex pesquisou as fontes, leu o material de apoio, escreveu e executou o código, efetuou transferências, produziu métricas, testes, commits e documentos. As validações registradas são automatizadas. A sessão não contém evidência de inspeção manual das imagens, de revisão individual do código por Pedro ou de aprovação docente. A leitura crítica, a defesa oral, a homologação e a adoção das decisões pela equipe permanecem com os responsáveis humanos.
+
+## Validação final para integração
+
+Pedro solicitou a revisão individual dos seis vínculos e a conferência dos 19 produtos, com preservação das divisões acadêmicas. O Codex executou a leitura dos arquivos, reconstruiu os componentes HAM, conferiu a quarentena de 12 unidades e seus 13 registros de imagem, recontou os dados dos cartões e executou 58 testes. A recontagem foi feita por código separado do construtor. A revisão humana do PR, dos gráficos e da interpretação coletiva permanece com Pedro e a equipe. [Evidências do aceite](../reports/multibase/aceite_independente.json)
+
+## Homologação automatizada da revisão multibase 1.1
+
+Por solicitação de Pedro, o Codex recontou as seis fontes, confrontou as planilhas e o backlog com os arquivos, corrigiu a perda do nome diagnóstico, testou falhas de entrada e interrupção de exportação e produziu os anexos de B11, B12 e B17. O recibo discrimina os 78 casos executados, incluindo 16 que usam dados locais. Compete a Pedro revisar o PR e defender os grãos e a quarentena. A equipe ainda deve aprovar qualquer regra de exposição solar e apresentar as interpretações dos cartões. [Relatório de homologação](auditoria_independente_final_modulo1.md)

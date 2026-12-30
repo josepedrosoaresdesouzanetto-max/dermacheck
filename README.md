@@ -1,5 +1,15 @@
 # DermaCheck
 
+## Divisão atual do grupo
+
+Os guias de repasse identificam os arquivos de cada cartão e o trabalho acadêmico pendente. [Bruno · B09–B11](docs/repasse/bruno.md) · [Vinicius · B12–B14](docs/repasse/vinicius.md) · [Pedro Netto · B15–B17](docs/repasse/pedro.md) · [Responsabilidades dos sete integrantes e fluxo de PR](CONTRIBUTING.md)
+
+## Engenharia multibase acadêmica
+
+O contrato multibase 1.1 prepara os dados do professor para investigar fatores associados à malignidade. São 42.395 registros de imagens e 24.323 unidades pela definição da planilha. A tabela conservadora por lesão reúne 19.874 unidades. Para BI, some a coluna `n` de `multibase_bi.csv`. Para EDA de fatores, use `multibase_eda.parquet` e apresente denominadores por fonte. Os produtos individuais são gerados localmente a partir dos originais autorizados. A equipe encontrará as tabelas agregadas em `reports/multibase`.
+
+[Homologação do Módulo 1](docs/auditoria_independente_final_modulo1.md) · [Relatório de engenharia](docs/relatorio_engenharia_multibase.md) · [Contrato e grãos](docs/contrato_multibase.md) · [Reprodução](docs/guia_reproducao_multibase.md) · [Esquemas e campos](docs/dicionario_multibase.md)
+
 O contrato de dados 1.1 incorpora os grupos de particionamento revisados e a auditoria visual das imagens. [Auditoria complementar](docs/auditoria_complementar_final.md) · [Contrato entre módulos](docs/contrato_dados.md)
 
 Projeto Integrador FAP 2026 · Trilha de Análise de Dados

@@ -1,0 +1,46 @@
+local_anatomico,regiao_corpo,regiao_15,regiao_exposta_ao_sol,solar_alternativo,imagens
+ABDOMEN,tronco,tronco_anterior,nao,nao,36
+ARM,membro_superior,membro_superior_amplo,nao,nao,192
+Anogenital region,genital_oral,genital_oral,,,14
+BACK,tronco,dorso,nao,nao,248
+CHEST,tronco,tronco_anterior,nao,nao,280
+EAR,cabeca_pescoco,face_orelha,sim,sim,73
+FACE,cabeca_pescoco,face_orelha,sim,sim,570
+FOOT,membro_inferior,pe,,,16
+FOREARM,membro_superior,antebraco,nao,sim,392
+HAND,membro_superior,mao,,,126
+Head and neck,cabeca_pescoco,cabeca_pescoco_amplo,sim,sim,2916
+LIP,cabeca_pescoco,face_orelha,,,23
+Lower extremity,membro_inferior,membro_inferior_amplo,nao,nao,2062
+NECK,cabeca_pescoco,pescoco,sim,sim,93
+NOSE,cabeca_pescoco,face_orelha,sim,sim,158
+SCALP,cabeca_pescoco,couro_cabeludo,sim,sim,18
+THIGH,membro_inferior,membro_inferior_amplo,nao,nao,73
+Trunk,tronco,tronco_outros,nao,nao,3780
+Upper extremity,membro_superior,membro_superior_amplo,nao,nao,1474
+abdomen,tronco,tronco_anterior,nao,nao,1272
+acral,acral,acral,,,131
+anterior torso,tronco,tronco_anterior,nao,nao,5486
+back,tronco,dorso,nao,nao,2754
+buttocks,tronco,gluteos,nao,nao,42
+chest,tronco,tronco_anterior,nao,nao,599
+ear,cabeca_pescoco,face_orelha,sim,sim,56
+face,cabeca_pescoco,face_orelha,sim,sim,745
+foot,membro_inferior,pe,,,319
+genital,genital_oral,genital_oral,,,48
+hand,membro_superior,mao,,,90
+head neck,cabeca_pescoco,cabeca_pescoco_amplo,sim,sim,162
+head/neck,cabeca_pescoco,cabeca_pescoco_amplo,sim,sim,3490
+lateral torso,tronco,tronco_outros,nao,nao,54
+lower extremity,membro_inferior,membro_inferior_amplo,nao,nao,4671
+lower limbs,membro_inferior,membro_inferior_amplo,nao,nao,390
+neck,cabeca_pescoco,pescoco,sim,sim,168
+oral/genital,genital_oral,genital_oral,,,59
+palms/soles,acral,acral,nao,nao,391
+posterior torso,tronco,dorso,nao,nao,595
+scalp,cabeca_pescoco,couro_cabeludo,sim,sim,128
+trunk,tronco,tronco_outros,nao,nao,1404
+unknown,,,,,234
+upper extremity,membro_superior,membro_superior_amplo,nao,nao,2820
+upper limbs,membro_superior,membro_superior_amplo,nao,nao,244
+,,,,,3499

@@ -1,0 +1,61 @@
+{
+  "arquivos_originais": 56,
+  "bytes_originais": 50235777,
+  "cobertura": {
+    "derm7pt": {
+      "confirmado_biopsia": 0,
+      "faixa_etaria": 0,
+      "fototipo": 0,
+      "idade_valida": 0,
+      "regiao_corpo": 1966,
+      "sexo_pad": 1966
+    },
+    "fitzpatrick17k": {
+      "confirmado_biopsia": 0,
+      "faixa_etaria": 0,
+      "fototipo": 2393,
+      "idade_valida": 0,
+      "regiao_corpo": 0,
+      "sexo_pad": 0
+    },
+    "ham10000": {
+      "confirmado_biopsia": 10015,
+      "faixa_etaria": 9919,
+      "fototipo": 0,
+      "idade_valida": 9919,
+      "regiao_corpo": 9781,
+      "sexo_pad": 9958
+    },
+    "isic2019": {
+      "confirmado_biopsia": 0,
+      "faixa_etaria": 14919,
+      "fototipo": 0,
+      "idade_valida": 14919,
+      "regiao_corpo": 14371,
+      "sexo_pad": 14979
+    },
+    "milk10k": {
+      "confirmado_biopsia": 10306,
+      "faixa_etaria": 10268,
+      "fototipo": 0,
+      "idade_valida": 10268,
+      "regiao_corpo": 10246,
+      "sexo_pad": 10306
+    },
+    "pad_ufes20": {
+      "confirmado_biopsia": 2298,
+      "faixa_etaria": 2298,
+      "fototipo": 1494,
+      "idade_valida": 2298,
+      "regiao_corpo": 2298,
+      "sexo_pad": 1494
+    }
+  },
+  "colunas_originais_preservadas": 43,
+  "derm7pt_particao_diferente": 616,
+  "imagens_id_repetido_entre_fontes": 0,
+  "linhas_imagem": 42395,
+  "linhas_inteiramente_repetidas": 0,
+  "produtos_identicos": 19,
+  "unidades_recontadas_sql": 24323
+}

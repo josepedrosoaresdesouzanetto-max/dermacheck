@@ -1,0 +1,46 @@
+local_anatomico,regiao_corpo,n
+ABDOMEN,tronco,36
+ARM,membro_superior,192
+Anogenital region,genital_oral,14
+BACK,tronco,248
+CHEST,tronco,280
+EAR,cabeca_pescoco,73
+FACE,cabeca_pescoco,570
+FOOT,membro_inferior,16
+FOREARM,membro_superior,392
+HAND,membro_superior,126
+Head and neck,cabeca_pescoco,2916
+LIP,cabeca_pescoco,23
+Lower extremity,membro_inferior,2062
+NECK,cabeca_pescoco,93
+NOSE,cabeca_pescoco,158
+SCALP,cabeca_pescoco,18
+THIGH,membro_inferior,73
+Trunk,tronco,3780
+Upper extremity,membro_superior,1474
+abdomen,tronco,1272
+acral,acral,131
+anterior torso,tronco,5486
+back,tronco,2754
+buttocks,tronco,42
+chest,tronco,599
+ear,cabeca_pescoco,56
+face,cabeca_pescoco,745
+foot,membro_inferior,319
+genital,genital_oral,48
+hand,membro_superior,90
+head neck,cabeca_pescoco,162
+head/neck,cabeca_pescoco,3490
+lateral torso,tronco,54
+lower extremity,membro_inferior,4671
+lower limbs,membro_inferior,390
+neck,cabeca_pescoco,168
+oral/genital,genital_oral,59
+palms/soles,acral,391
+posterior torso,tronco,595
+scalp,cabeca_pescoco,128
+trunk,tronco,1404
+unknown,,234
+upper extremity,membro_superior,2820
+upper limbs,membro_superior,244
+,,3499
