@@ -1,0 +1,15 @@
+recorte,base,unidades,alvos_conhecidos,malignas
+todas,derm7pt,983,983,291
+todas,fitzpatrick17k,2365,2356,1823
+todas,ham10000,7470,7470,1169
+todas,isic2019,6461,6461,2403
+todas,milk10k,5153,5153,3748
+todas,pad_ufes20,1891,1891,1477
+todas,TOTAL,24323,24314,10911
+biopsia,derm7pt,0,0,0
+biopsia,fitzpatrick17k,0,0,0
+biopsia,ham10000,3085,3085,1169
+biopsia,isic2019,0,0,0
+biopsia,milk10k,4942,4942,3719
+biopsia,pad_ufes20,1047,1047,985
+biopsia,TOTAL,9074,9074,5873

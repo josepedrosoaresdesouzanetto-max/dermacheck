@@ -1,0 +1,140 @@
+{
+  "versao": "P1",
+  "mapa": {
+    "face": [
+      "face_orelha",
+      "sim"
+    ],
+    "nose": [
+      "face_orelha",
+      "sim"
+    ],
+    "ear": [
+      "face_orelha",
+      "sim"
+    ],
+    "lip": [
+      "face_orelha",
+      null
+    ],
+    "scalp": [
+      "couro_cabeludo",
+      "sim"
+    ],
+    "neck": [
+      "pescoco",
+      "sim"
+    ],
+    "head and neck": [
+      "cabeca_pescoco_amplo",
+      "sim"
+    ],
+    "head neck": [
+      "cabeca_pescoco_amplo",
+      "sim"
+    ],
+    "head/neck": [
+      "cabeca_pescoco_amplo",
+      "sim"
+    ],
+    "anterior torso": [
+      "tronco_anterior",
+      "nao"
+    ],
+    "abdomen": [
+      "tronco_anterior",
+      "nao"
+    ],
+    "chest": [
+      "tronco_anterior",
+      "nao"
+    ],
+    "back": [
+      "dorso",
+      "nao"
+    ],
+    "posterior torso": [
+      "dorso",
+      "nao"
+    ],
+    "lateral torso": [
+      "tronco_outros",
+      "nao"
+    ],
+    "trunk": [
+      "tronco_outros",
+      "nao"
+    ],
+    "buttocks": [
+      "gluteos",
+      "nao"
+    ],
+    "upper extremity": [
+      "membro_superior_amplo",
+      "nao"
+    ],
+    "upper limbs": [
+      "membro_superior_amplo",
+      "nao"
+    ],
+    "arm": [
+      "membro_superior_amplo",
+      "nao"
+    ],
+    "forearm": [
+      "antebraco",
+      "nao"
+    ],
+    "hand": [
+      "mao",
+      null
+    ],
+    "lower extremity": [
+      "membro_inferior_amplo",
+      "nao"
+    ],
+    "lower limbs": [
+      "membro_inferior_amplo",
+      "nao"
+    ],
+    "thigh": [
+      "membro_inferior_amplo",
+      "nao"
+    ],
+    "foot": [
+      "pe",
+      null
+    ],
+    "acral": [
+      "acral",
+      null
+    ],
+    "palms/soles": [
+      "acral",
+      "nao"
+    ],
+    "genital": [
+      "genital_oral",
+      null
+    ],
+    "anogenital region": [
+      "genital_oral",
+      null
+    ],
+    "oral/genital": [
+      "genital_oral",
+      null
+    ],
+    "unknown": [
+      null,
+      null
+    ],
+    "": [
+      null,
+      null
+    ]
+  },
+  "sensibilidade": {
+    "forearm": "sim"
+  }
+}
