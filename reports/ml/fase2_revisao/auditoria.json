@@ -1,0 +1,32 @@
+{
+  "external_bootstrap_replicates": 1000,
+  "external_lesions": 135,
+  "external_stratified_paired_macro_f1_ci": [
+    -0.055550111711869424,
+    0.1203363797886859
+  ],
+  "folds": 3,
+  "group_overlaps": 0,
+  "max_pixel_replay_delta": {
+    "mobile-balanced": 6.661338147750939e-16,
+    "mobile-natural": 7.771561172376096e-16,
+    "mobile-sqrt": 3.3306690738754696e-16,
+    "mobile-sqrt-aug": 4.440892098500626e-16,
+    "sq-balanced": 6.661338147750939e-16,
+    "tail-2026": 1.709769065216804e-07,
+    "tail-2027": 1.0363569324933763e-07
+  },
+  "models_checked": 7,
+  "pixel_replay_per_model": 14,
+  "protected_links": 35,
+  "replica_max_score_delta": {
+    "mobile-balanced": 0.0,
+    "mobile-natural": 0.0,
+    "mobile-sqrt": 0.0,
+    "mobile-sqrt-aug": 0.0,
+    "sq-balanced": 0.0,
+    "tail-2026": 0.0,
+    "tail-2027": 0.0
+  },
+  "validation_predictions_per_model": 1488
+}

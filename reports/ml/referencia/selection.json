@@ -1,0 +1,13 @@
+{
+  "commit": "d624abe8cb4011c7d0ebf5679aaafba54ef6289e",
+  "criterion": "validation macro_f1",
+  "cv_sha256": "a5bd93648c5f5f7ceaffb1f1cfb0baccc3557c84dd35efad75ca7e1173c029ba",
+  "partition_sha256": "307633028c15a41261e3014573f70d8fc47f68fd8b65572dda7fb3cf58c88b09",
+  "primary": "vision-1",
+  "sha256": {
+    "tree-4": "af3573a193ca759c71c1909d558375a0443450d10cf27b976dbe424aff204489",
+    "vision-1": "6fd2d4ae19529538be04d6497b65f776a7ce717382810c78d3e58823d1a8c0e3"
+  },
+  "tabular": "tree-4",
+  "vision": "vision-1"
+}

@@ -1,0 +1,27 @@
+{
+  "changed_group_rows": 27,
+  "classes": {
+    "akiec": 327,
+    "bcc": 514,
+    "bkl": 1099,
+    "df": 115,
+    "mel": 1113,
+    "nv": 6705,
+    "vasc": 142
+  },
+  "cross_lesion_links": 20,
+  "exact_pairs": 2,
+  "groups": 7450,
+  "images": 10015,
+  "input_parquet_sha256": "28ab041ead9286a3022d0056be4c91ece7997f905a7c46f269569ba7cf8bd2af",
+  "lesions": 7470,
+  "missing": {
+    "age": 57,
+    "localization": 234,
+    "sex": 57
+  },
+  "protected_links": 35,
+  "receipt_sha256": "bbebfd2548b4a3959519300e20d53c200357cb7452cb987015f3ae07be7d42fd",
+  "repeated_lesions": 1956,
+  "visual_flags": 479
+}

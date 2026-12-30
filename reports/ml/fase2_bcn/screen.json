@@ -1,0 +1,51 @@
+{
+  "by_class": {
+    "bcc": {
+      "size": 40,
+      "sum": 27
+    },
+    "bkl": {
+      "size": 40,
+      "sum": 20
+    },
+    "df": {
+      "size": 40,
+      "sum": 18
+    },
+    "mel": {
+      "size": 40,
+      "sum": 22
+    },
+    "nv": {
+      "size": 40,
+      "sum": 27
+    },
+    "vasc": {
+      "size": 37,
+      "sum": 21
+    }
+  },
+  "byte_overlap": 0,
+  "catalog_size_discrepancies": 237,
+  "conflicting_bcn_lesions": 0,
+  "csv_sha256": "941c3131310142e2dc2125ad90d5f39a2f705fa412dea0b40fff62a5162e477c",
+  "eligible": 135,
+  "external_patient_id_available": 0,
+  "ham_perceptual": 61,
+  "heights": [
+    1024,
+    1024
+  ],
+  "id_overlap": 0,
+  "pixel_overlap": 0,
+  "sample": 237,
+  "source_sha256": {
+    "GroundTruth": "aa88e9638fe4df9ef330dc4ba22fa4bd475c44af692fffb870c73091ab25cdcd",
+    "Metadata": "d93994a8ed201d474de9a7af7e17ec30929cbc4a5220659ecbde17cbe83e9316"
+  },
+  "widths": [
+    1024,
+    1024
+  ],
+  "within_perceptual": 62
+}

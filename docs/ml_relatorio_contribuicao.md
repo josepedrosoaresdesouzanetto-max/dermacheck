@@ -1,0 +1,19 @@
+# Contribuição individual • Pedro Netto
+
+## Segunda rodada de otimização
+
+Pedro solicitou usar a primeira entrega como referência, restringiu o desenvolvimento ao treino e à validação, definiu Macro F1 como métrica principal e exigiu investigação de fonte externa, custos, explicabilidade dos erros e preservação do PR em rascunho. A solicitação registra essas decisões humanas. A escolha de MobileNetV3 Small, as ponderações, as duas sementes e o desenho do painel de Barcelona foram decisões de implementação tomadas pelo Codex dentro desse escopo.
+
+O Codex executou sete configurações, repetiu o treinamento em outro ambiente, recontou as matrizes, verificou as partições, conferiu a procedência das imagens externas e redigiu os relatórios. O selecionado obteve +0,047 de Macro F1 na validação, acompanhado de queda de 3,8 pontos percentuais na acurácia balanceada. Pedro e a equipe podem verificar tanto o ganho quanto a perda nos mesmos registros. A revisão humana e a defesa acadêmica permanecem pendentes. [Decisões registradas antes do ajuste](ml_protocolo_fase2.md) · [Evidência do segundo treinamento](../reports/ml/fase2_revisao/auditoria.json)
+
+**Projeto DermaCheck, FAP 2026 — contribuição adicional no Módulo 3.**
+
+Pedro solicitou estender a engenharia de dados já entregue a um experimento de classificação das sete categorias da HAM10000. Definiu requisitos de proteção por grupo, comparação com baselines, explicabilidade, rastreabilidade e uso educacional. Também autorizou trabalho na branch feature/machine-learning e condicionou o experimento visual à viabilidade computacional.
+
+A entrega conecta decisões do Módulo 1 ao treinamento. Um erro de projeto teria sido considerar 10.015 imagens independentes. O particionamento utilizou os 7.450 grupos técnicos e protegeu os pares que a auditoria complementar identificou. Outra decisão importante foi manter dx_type e a origem fora dos atributos. Em particular, o método de confirmação por seguimento só aparece com nv nesta versão da base.
+
+**Implementação e execução automatizadas.** Codex inspecionou o repositório, instalou dependências isoladas, implementou e executou as divisões, comparações tabulares, busca de 21 configurações, transferência visual, avaliação, medidas de memória e tempo, testes e revisão por recontagem. A referência técnica é o commit de treinamento d624abe. As tabelas de experimentos vinculam parâmetros, resultados e hashes a essa versão. A evidência mostra o que a equipe pode reproduzir; a sessão não registra Pedro programando manualmente ou revisando individualmente previsões dermatológicas.
+
+**O que defender na banca.** A regressão e as árvores examinam se três metadados bastam para discriminar as classes. O dummy revela quão fácil é obter 67,54% de acurácia em validação favorecendo a classe majoritária. Por isso o critério de escolha deu igual importância ao F1 de cada classe. A floresta teve um ganho em CV que não se sustentou em validação. A cabeça visual balanceada melhorou o Macro F1 e perdeu acurácia simples frente à sua referência. O tronco congelado permitiu testar os pixels em CPU com pesos verificáveis e poucos parâmetros aprendidos na base.
+
+**Resultado e responsabilidade.** Em teste reservado, visão atingiu Macro F1 de 0,472, contra 0,211 da árvore. As matrizes e os escores por faixa preservam os erros, incluindo os 83 casos mel atribuídos a outra classe. A equipe recebe uma interface de inferência para reexperimentos locais, dados agregados para BI e um ensaio de oclusão para XAI. O trabalho demonstra como vincular validação, governança, mensuração computacional e comunicação. A interpretação final, a defesa das escolhas e a homologação acadêmica permanecem com Pedro e a equipe. [Relatório técnico](ml_relatorio_tecnico.md) · [Evidências no GitHub](https://github.com/josepedrosoaresdesouzanetto-max/dermacheck/tree/feature/machine-learning/reports/ml/referencia)

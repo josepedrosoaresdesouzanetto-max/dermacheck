@@ -1,0 +1,21 @@
+{
+  "artifact": "private/mobile-sqrt.joblib",
+  "commit": "fe1e828321aacb2f9d5a409dce12b880baeae610",
+  "data_sha": "28ab041ead9286a3022d0056be4c91ece7997f905a7c46f269569ba7cf8bd2af",
+  "decision": "argmax",
+  "development_seconds": 182.30922889999783,
+  "id": "mobile-sqrt",
+  "labels": [
+    "akiec",
+    "bcc",
+    "bkl",
+    "df",
+    "mel",
+    "nv",
+    "vasc"
+  ],
+  "partition_sha256": "307633028c15a41261e3014573f70d8fc47f68fd8b65572dda7fb3cf58c88b09",
+  "sha256": "e21885445547119f36225175cec0b13d08fcc09a94c6a331ec437ce43c4a096b",
+  "temperature": 0.9837016274360728,
+  "weight_sha256": "047dcff4addef86ea5bc2eff13c9614dc11f47ab1160d0a71a25e7db994f4e1f"
+}

@@ -1,0 +1,54 @@
+{
+  "input": {
+    "changed_group_rows": 27,
+    "classes": {
+      "akiec": 327,
+      "bcc": 514,
+      "bkl": 1099,
+      "df": 115,
+      "mel": 1113,
+      "nv": 6705,
+      "vasc": 142
+    },
+    "cross_lesion_links": 20,
+    "exact_pairs": 2,
+    "groups": 7450,
+    "images": 10015,
+    "input_parquet_sha256": "28ab041ead9286a3022d0056be4c91ece7997f905a7c46f269569ba7cf8bd2af",
+    "lesions": 7470,
+    "missing": {
+      "age": 57,
+      "localization": 234,
+      "sex": 57
+    },
+    "protected_links": 35,
+    "receipt_sha256": "bbebfd2548b4a3959519300e20d53c200357cb7452cb987015f3ae07be7d42fd",
+    "repeated_lesions": 1956,
+    "visual_flags": 479
+  },
+  "training": 6997,
+  "validation": {
+    "tabular": {
+      "accuracy": 0.7009408602150538,
+      "auc_ovr": 0.7677839774338049,
+      "balanced_accuracy": 0.2088860148786611,
+      "brier": 0.41439777741541334,
+      "logloss": 1.630068409618477,
+      "macro_ap": 0.2561592569229663,
+      "macro_f1": 0.20284389813681683,
+      "n": 1488,
+      "weighted_f1": 0.6358536539683443
+    },
+    "vision": {
+      "accuracy": 0.6720430107526881,
+      "auc_ovr": 0.8998967703773869,
+      "balanced_accuracy": 0.5717905654212914,
+      "brier": 0.44809951810305687,
+      "logloss": 0.9021710725027557,
+      "macro_ap": 0.49129269121254343,
+      "macro_f1": 0.48739112444954696,
+      "n": 1488,
+      "weighted_f1": 0.701305796940844
+    }
+  }
+}
