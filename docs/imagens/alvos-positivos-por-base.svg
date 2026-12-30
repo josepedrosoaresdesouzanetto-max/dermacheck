@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="456" viewBox="0 0 800 380" role="img" aria-labelledby="title description">
+  <title id="title">Proporção de alvos positivos por base</title>
+  <desc id="description">Comparação entre todas as lesões documentadas e o subconjunto com biópsia confirmada. Apenas HAM10000, MILK10k e PAD-UFES-20 têm casos nesse subconjunto.</desc>
+  <!-- Fonte: ENTREGA_FINAL_PEDRO_B15_B16_B17/04_B17_Analises_Comparativas/geral_documentadas.csv -->
+  <style>
+    text { font: 15px "Segoe UI", Arial, sans-serif; fill: #203247; font-variant-numeric: tabular-nums }
+    .panel { fill: #f8fafc; stroke: #d1d9e0 }
+    .grid { stroke: #d6dfe9; fill: none }
+    .muted { fill: #50637a; font-size: 14px }
+    .value, .label { font-weight: 600 }
+    .value { paint-order: stroke; stroke: #f8fafc; stroke-width: 5px; stroke-linejoin: round }
+    .all { fill: #00796b }
+    .biopsy { fill: #365fae }
+    @media (prefers-color-scheme: dark) {
+      text { fill: #e6edf3 }
+      .panel { fill: #151b23; stroke: #364151 }
+      .grid { stroke: #354150 }
+      .muted { fill: #b3c2d6 }
+      .value { stroke: #151b23 }
+      .all { fill: #40c9b2 }
+      .biopsy { fill: #83adff }
+    }
+  </style>
+  <rect class="panel" x=".5" y=".5" width="799" height="379" rx="10"/>
+  <rect class="all" x="154" y="24" width="18" height="12" rx="3"/>
+  <text x="181" y="35">Todas as lesões documentadas</text>
+  <rect class="biopsy" x="450" y="24" width="18" height="12" rx="3"/>
+  <text x="477" y="35">Com biópsia confirmada</text>
+  <g text-anchor="middle">
+    <path class="grid" d="M154 78V326"/>
+    <text class="muted" x="154" y="67">0%</text>
+    <path class="grid" d="M295 78V326"/>
+    <text class="muted" x="295" y="67">25%</text>
+    <path class="grid" d="M436 78V326"/>
+    <text class="muted" x="436" y="67">50%</text>
+    <path class="grid" d="M577 78V326"/>
+    <text class="muted" x="577" y="67">75%</text>
+    <path class="grid" d="M718 78V326"/>
+    <text class="muted" x="718" y="67">100%</text>
+  </g>
+  <g transform="translate(0 98)">
+    <text class="label" x="22" y="5">Derm7pt</text>
+    <rect class="all" x="154" y="-6" width="166.96" height="12" rx="3"/>
+    <text class="value" x="328.96" y="5">29,6%</text>
+  </g>
+  <g transform="translate(0 150)">
+    <text class="label" x="22" y="5">HAM10000</text>
+    <rect class="all" x="154" y="-16" width="88.26" height="12" rx="3"/>
+    <text class="value" x="250.26" y="-5">15,6%</text>
+    <rect class="biopsy" x="154" y="4" width="213.72" height="12" rx="3"/>
+    <text class="value" x="375.72" y="15">37,9%</text>
+  </g>
+  <g transform="translate(0 202)">
+    <text class="label" x="22" y="5">ISIC 2019</text>
+    <rect class="all" x="154" y="-6" width="266.22" height="12" rx="3"/>
+    <text class="value" x="428.22" y="5">47,2%</text>
+  </g>
+  <g transform="translate(0 254)">
+    <text class="label" x="22" y="5">MILK10k</text>
+    <rect class="all" x="154" y="-16" width="410.22" height="12" rx="3"/>
+    <text class="value" x="572.22" y="-5">72,7%</text>
+    <rect class="biopsy" x="154" y="4" width="424.43" height="12" rx="3"/>
+    <text class="value" x="586.43" y="15">75,3%</text>
+  </g>
+  <g transform="translate(0 306)">
+    <text class="label" x="22" y="5">PAD-UFES-20</text>
+    <rect class="all" x="154" y="-16" width="440.52" height="12" rx="3"/>
+    <text class="value" x="602.52" y="-5">78,1%</text>
+    <rect class="biopsy" x="154" y="4" width="530.60" height="12" rx="3"/>
+    <text class="value" x="692.60" y="15">94,1%</text>
+  </g>
+  <path class="grid" d="M22 336H778"/>
+  <text class="muted" x="22" y="362">Derm7pt e ISIC 2019 não têm casos com biópsia confirmada neste recorte.</text>
+</svg>
