@@ -102,6 +102,8 @@ Com `DERMACHECK_ROOT` e `DERMACHECK_MULTI_OUT` definidos conforme o guia multiba
 
 ## Uso dos dados e colaboração
 
+Consulte a [política de segurança e revisão de arquivos](SECURITY.md) antes de enviar alterações ou relatar uma exposição.
+
 O repositório reúne código, documentação e resultados agregados. Mantenha as imagens, a base individual, as previsões por imagem e as listas de erros identificáveis no ambiente autorizado. Respeite as condições de uso de cada fonte.
 
 Para contribuir, consulte o [fluxo de colaboração](CONTRIBUTING.md), crie uma branch a partir da `main` e identifique no pull request os cartões envolvidos, os dados utilizados e os testes realizados.
