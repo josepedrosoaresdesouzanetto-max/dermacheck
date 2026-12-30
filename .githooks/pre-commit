@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+if [ "$(git symbolic-ref --quiet --short HEAD || true)" = main ]; then
+    echo 'Crie uma branch para a entrega antes de fazer commit.' >&2
+    exit 1
+fi
+exec python -I -X utf8 scripts/verificar_publicacao.py --staged --paths

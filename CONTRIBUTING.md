@@ -1,5 +1,11 @@
 # Trabalho em equipe
 
+Antes de enviar uma branch, siga a [política de segurança](SECURITY.md). Na raiz do projeto, execute
+`python -I -X utf8 scripts/verificar_publicacao.py --paths` e, depois de selecionar os arquivos com Git,
+`python -I -X utf8 scripts/verificar_publicacao.py --staged --paths`.
+O primeiro comando examina a cópia de trabalho. O segundo verifica o conteúdo preparado para o commit.
+Se houver um bloqueio, resolva a causa antes de publicar. Uma pessoa diferente do autor deve revisar a entrega.
+
 ## Responsáveis e branches propostas
 
 | Integrante | Cartões atuais | Branch sugerida |
