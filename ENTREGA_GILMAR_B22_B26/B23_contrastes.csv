@@ -1,0 +1,24 @@
+﻿fator;nivel;referencia;mel_nv_pp;car_bkl_pp;direcao;mudanca_magnitude_pp;alerta_mel;alerta_car
+faixa_etaria;30-44;<30;3,822889450;11,001344086;mantém;7,178454636;sem alerta de contagem;sem alerta de contagem
+faixa_etaria;45-59;<30;9,340651589;14,779816666;mantém;5,439165078;sem alerta de contagem;sem alerta de contagem
+faixa_etaria;60-74;<30;30,758415585;16,196293368;mantém;-14,562122217;sem alerta de contagem;sem alerta de contagem
+faixa_etaria;75+;<30;49,330566798;16,044529356;mantém;-33,286037443;sem alerta de contagem;sem alerta de contagem
+sexo_pad;masculino;feminino;4,662310246;3,199071808;mantém;-1,463238438;sem alerta de contagem;sem alerta de contagem
+regiao_corpo;acral;tronco;8,430197576;-10,537037037;inverte;2,106839461;sem alerta de contagem;poucos benignos
+regiao_corpo;cabeca_pescoco;tronco;29,575685986;3,180367927;mantém;-26,395318059;sem alerta de contagem;sem alerta de contagem
+regiao_corpo;genital_oral;tronco;-7,313976153;-48,037037037;mantém;40,723060884;sem alerta de contagem;poucos benignos
+regiao_corpo;membro_inferior;tronco;0,030886372;2,145444715;mantém;2,114558343;sem alerta de contagem;sem alerta de contagem
+regiao_corpo;membro_superior;tronco;10,694321427;10,605135487;mantém;-0,089185940;sem alerta de contagem;sem alerta de contagem
+lesao_sangra;sim;não;-14,457831325;15,238330221;inverte;0,780498896;poucos benignos;poucos benignos
+lesao_doi;sim;não;-14,693877551;13,999517743;inverte;-0,694359808;poucos benignos;poucos benignos
+lesao_coca;sim;não;7,176945668;24,699568947;mantém;17,522623279;sem alerta de contagem;sem alerta de contagem
+lesao_cresceu;sim;não;13,166880068;-3,805177649;inverte;-9,361702419;sem alerta de contagem;sem alerta de contagem
+lesao_mudou;sim;não;50,337381916;9,950913578;mantém;-40,386468339;sem alerta de contagem;poucos benignos
+lesao_elevada;sim;não;-19,120269467;-7,771365115;mantém;-11,348904352;sem alerta de contagem;sem alerta de contagem
+fuma;sim;não;40,263157895;1,423741521;mantém;-38,839416374;poucos benignos;poucos benignos
+bebe_alcool;sim;não;9,054325956;1,332622601;mantém;-7,721703354;sem alerta de contagem;poucos benignos
+usa_agrotoxico;sim;não;28,973843058;3,126958801;mantém;-25,846884257;sem alerta de contagem;poucos benignos
+historico_cancer_pele;sim;não;-12,036238136;0,124007937;inverte;-11,912230200;sem alerta de contagem;sem alerta de contagem
+historico_cancer;sim;não;5,555555556;-0,363831073;inverte;-5,191724483;sem alerta de contagem;sem alerta de contagem
+tem_agua_encanada;sim;não;-17,860224331;0,358837659;inverte;-17,501386672;sem alerta de contagem;sem alerta de contagem
+tem_rede_esgoto;sim;não;-12,272727273;0,438787402;inverte;-11,833939870;sem alerta de contagem;sem alerta de contagem

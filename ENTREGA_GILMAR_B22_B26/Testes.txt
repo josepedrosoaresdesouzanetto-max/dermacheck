@@ -1,0 +1,24 @@
+OK | Hashes dos sete insumos de cálculo
+OK | Grão e chaves de B15 e 1.1
+OK | Quarentena e separação dos grupos liberados por fonte
+OK | Rótulos documentados contra 42.395 linhas do catálogo
+OK | B22 | treino estrito, validação fora do ajuste, teste exclusivo
+OK | B22 | Newton independente e AUC por postos • clinico
+OK | B22 | Newton independente e AUC por postos • com_base
+OK | B22 | Newton independente e AUC por postos • idade
+OK | B22 | Newton independente e AUC por postos • somente_base
+OK | B22 | 2.630 escores pareados por lesão e AUC por postos
+OK | B23 | classes e fontes por SQL
+OK | B23 | todas as taxas clínicas e diferenças por SQL
+OK | B23 | 13 fatores PAD em três recortes por SQL
+OK | B23 | crescimento nos seis diagnósticos PAD contra a fonte
+OK | B23 | mudanças de magnitude e direção
+OK | B24 | 15 matrizes, limiares, taxas, melanomas e AUC por SQL e postos
+OK | B24 | lista restrita de 170 referências de imagem
+OK | B24 | 12.419 linhas contra a aba Predições
+OK | B24 | 13 resumos em cache da planilha
+OK | B25 | oito agregados do XLSX e 16 intervalos de Wilson
+OK | B25 | contagens e taxas de alarmes por classe e fonte
+OK | B26 | 121 épocas e picos de 13 redes contra o XLSX
+OK | B26 | métricas das versões gerais contra o XLSX
+OK | B26 | métricas nas 5.631 imagens comuns

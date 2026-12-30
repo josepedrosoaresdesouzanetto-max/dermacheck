@@ -1,0 +1,9 @@
+{
+  "base_limpa.parquet": "75baf74945e8756fa6d87ca6764aabc0518fcc3859d402f3ca4505d24675bf2f",
+  "multibase_lesoes.parquet": "f058ed842f6c61ee5a11a7c4c4f29fa55f30da6b8b7e9a87cfeb90dfa755da10",
+  "multibase_ml_metadata.parquet": "cd7219e04e66f5805da72040a2dfbfc7fbd08613b3ab33b2e36b244062688874",
+  "02_predicoes_teste.csv": "03b2f3e57f08fe82cb255d65a54337b03b40e18c077da783049fa38bdd4e03ff",
+  "05_auditoria_fototipo.csv": "a90e6fa396fc5b72afee417837ba9b6b2f6aaee191b1b6ea7bfd7bc8f32e59a7",
+  "04_metricas_por_versao.csv": "216c586cafd22087a0754113a9945e121ecdae5589bf230eeb77b1d350d34521",
+  "03_historico_treino.csv": "f0f8d94a3a3600602abe87d7c923410eb0fc38a088b71413c5a98dcaa8d2194b"
+}
