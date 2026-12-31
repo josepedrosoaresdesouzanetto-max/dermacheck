@@ -1,0 +1,12 @@
+﻿fator;campo;tipo;fonte;n;com;sem;diferenca_pp;OR;ressalva;pergunta;pos_com;n_com;pos_sem;n_sem;IC95_inf;IC95_sup;n_ajuste
+Coceira;lesao_coca;Lesão;PAD-UFES-20;1885;0,935702200;0,520625889;41,507631061;8,860714963;Mesma direção nos recortes. Seleção PAD.;Sim, como relato.;1106;1182;366;703;6,318418892;12,425936139;1343
+Idade ≥ 60 anos;faixa_etaria;Paciente;B13 • 4 bases;18768;0,649560440;0,262515515;38,704492446;1,724458850;OR por década. Gradiente positivo em ambos os recortes.;Sim, situa o perfil etário.;5911;9100;2538;9668;;;12453
+Cabeça e pescoço;regiao_corpo;Lesão;B13 • 5 bases;19562;0,689169500;0,379435379;30,973412032;2,163608466;Demais regiões como referência bruta. OR vs. tronco. Contraste menor em carcinomas.;Sim, registrar região anatômica.;2838;4118;5860;15444;;;12453
+Sangramento;lesao_sangra;Lesão;PAD-UFES-20;1885;0,984615385;0,716083916;26,853146853;19,969000690;Inverte entre recortes. Só 7 negativos com o sinal.;Sim, como alerta.;448;455;1024;1430;8,667645769;46,005685877;1341
+Dor;lesao_doi;Lesão;PAD-UFES-20;1883;0,980132450;0,743833017;23,629943325;13,734513225;Inverte entre recortes. Só 6 negativos com dor.;Sim, como alerta.;296;302;1176;1581;5,517144803;34,191028198;1340
+Crescimento;lesao_cresceu;Lesão;PAD-UFES-20;1504;0,691629956;0,801944107;-11,031415098;0,662296097;Inverte entre recortes. Faltam 387 respostas.;Sim, sem considerar protetor.;471;681;660;823;0,482145819;0,909758216;1066
+Sexo masculino;sexo_pad;Paciente;B13 • 5 bases;19085;0,474760077;0,392152337;8,260773979;1,148019123;Mesmo sentido nos recortes. Difere por fonte.;Opcional, para análise de subgrupos.;4947;10420;3398;8665;;;12453
+Mudança;lesao_mudou;Lesão;PAD-UFES-20;1510;0,825757576;0,746008708;7,974886748;3,119027326;Mesma direção. Faltam 381 respostas.;Sim, para registrar evolução.;109;132;1028;1378;1,596798403;6,092398038;1071
+Agrotóxico;usa_agrotoxico;Hábito;PAD-UFES-20;1179;0,961206897;0,888111888;7,309500844;3,883521111;Mesmo sentido, fraco em carcinomas. Faltam 712.;Não priorizar, seleção forte.;446;464;635;715;2,058513480;7,326518076;842
+Tabagismo;fuma;Hábito;PAD-UFES-20;1179;0,973856209;0,908382066;6,547414287;2,426828755;Só 4 negativos fumantes. Efeito fraco em carcinomas.;Não priorizar, estimativa instável.;149;153;932;1026;0,727278740;8,097992537;842
+Histórico de câncer de pele;historico_cancer_pele;Paciente;PAD-UFES-20;1179;0,920664207;0,913657771;0,700643584;1,008974021;Inverte. Faltam 712 respostas.;Opcional, contexto clínico.;499;542;582;637;0,594731426;1,711745048;842

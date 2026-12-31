@@ -1,19 +1,22 @@
-import os
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import pandas as pd
 
-# Dados oficiais da Integração Multibase 1.1 (Total: 42.395 referências de imagens)
-bases_data = {
-    "ISIC 2019": 15316,
-    "MILK10k": 10306,
-    "HAM10000": 10015,
-    "Fitzpatrick17k": 2494,
-    "PAD-UFES-20": 2298,
-    "Derm7pt": 1966,
+RAIZ = Path(__file__).resolve().parent
+nomes = {
+    "isic2019": "ISIC 2019",
+    "milk10k": "MILK10k",
+    "ham10000": "HAM10000",
+    "fitzpatrick17k": "Fitzpatrick17k",
+    "pad_ufes20": "PAD-UFES-20",
+    "derm7pt": "Derm7pt",
 }
-
-df_bases = pd.Series(bases_data)
+classes = pd.read_csv(RAIZ / "reports/multibase/classes.csv")
+df_bases = classes.groupby("base")["n"].sum().sort_values(ascending=False)
+if set(df_bases.index) != set(nomes) or df_bases.sum() != 42395:
+    raise ValueError("Revisar as seis fontes e o total da versão 1.1")
+df_bases = df_bases.rename(index=nomes)
 
 plt.figure(figsize=(10, 6))
 bars = plt.bar(
@@ -50,7 +53,7 @@ for bar in bars:
 
 plt.tight_layout()
 
-os.makedirs("01_documentacao", exist_ok=True)
-caminho_saida = "01_documentacao/grafico_imagens_por_base.png"
+caminho_saida = RAIZ / "docs/grafico_imagens_por_base.png"
 plt.savefig(caminho_saida, dpi=300)
-print(f"✅ Gráfico corrigido gerado com sucesso em: {caminho_saida}")
+plt.close()
+print(caminho_saida.name)

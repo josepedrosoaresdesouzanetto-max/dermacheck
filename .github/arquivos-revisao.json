@@ -1,4 +1,5 @@
 {
+  "01_documentacao/entregas_cartoes_B04_B07.docx": "bc7f4e921aa9354641dce9ae5f066eb254446546319e33bf6067dea92b9b95e5",
   "ENTREGA_FINAL_PEDRO_B15_B16_B17/01_Relatorio_Final/Relatorio.html": "30c8b6776f445fc9efa178a854fda13edb009c038308ac12ed3272e44d37f09c",
   "ENTREGA_FINAL_PEDRO_B15_B16_B17/01_Relatorio_Final/Relatorio.pdf": "ad6fe3552efc53d3bd6d34c98e8646e625f9537ac0d147f465d1216a468c28cd",
   "ENTREGA_FINAL_PEDRO_B15_B16_B17/01_Relatorio_Final/grafico1.svg": "b1ab70b74eabb34841f6023115d3b510516d77fbe284a493a0d4d65e8698f13c",
@@ -8,6 +9,8 @@
   "ENTREGA_GILMAR_B22_B26/B26_curvas_2.png": "d5e47ff778cd5ddc91e77d5c3c3aa8fd61ae235afcfa2e7666d57808482d4bf7",
   "ENTREGA_GILMAR_B22_B26/ENTREGA_AO_GRUPO_Relatorio_B22_B26.pdf": "38939f3f922f77dd6ffe6d3cb531456f56ee757844b1ea4d5ddd9ccd7a33c152",
   "docs/Analises_B12_B14_tabelas_dinamicas.xlsx": "6f1e4e055ad312c7bd7110bf0299154dd2d715b01ae7d8aad6a37d2da592d6d7",
+  "docs/DermaCheck apresentação.pptx": "34c2109b7312b4ff137e629d9643bfcfa78a541ca8546573d0f6225bf4a0816e",
+  "docs/DermaCheck relatório conclusivo.pdf": "d7b275556497aaf0d1644649a1cc0b81012cdf4c1847ec209ecb368f7f322035",
   "docs/grafico_B13_1_pct_malignas_por_base.png": "7b647f77bf18c278c0d2448d68124d4db4b72076b048be9b6ce9ed95eb4eb1ca",
   "docs/grafico_B13_2_histograma_idade_por_base.png": "6659156a585ba67b6e5de6cb54eabbce0d758aa2e6cbd004724e8e1491403639",
   "docs/grafico_B13_3_sexo_por_base.png": "813f62bb765b223985f88d4ee3f9267f342ce95f5138f1cbbfd12795534420bb",
@@ -16,7 +19,8 @@
   "docs/grafico_B13_6_pct_malignas_por_regiao.png": "27b6123e46e8520e208c9b6407db2170a6660d0e1f0ea513bd20186f481f83d3",
   "docs/grafico_imagens_por_base.png": "351ffdfec16228be1111f7022fec173fa188c98eb6d41ad85074e6ec506f6f4d",
   "docs/imagens/alvos-positivos-por-base.svg": "cff19f2bcc1441d8144f5a98586d343d3c76e6e2e5640f918b043a39f3777d1c",
+  "docs/painel_dermacheck.html": "16e400cf5354ea46750e675de14c23df82e3c3c89aabe2266696363f8106aa0c",
   "notebooks/01_auditoria_exploratoria.ipynb": "c0452e1fcb7f85a91d07ba64373db8e3db0281d07bbfaf32db53961b5df42bc5",
-  "notebooks/B18-B21.ipynb": "19f4f97f5cd0f823a157bfcedd6c8fd2e7979c4f45beaa2f13f286cadf00b5bf",
+  "notebooks/B18-B21.ipynb": "31739fe4042a35608ead50c77ffc87c9ada441312ff5334d94e03b63a9b9e7b3",
   "reports/figures/classes_por_unidade.png": "afeaf8a03acd4880f47bccab4eba873e5c70740537af4dc2acb621b41962f33a"
 }
