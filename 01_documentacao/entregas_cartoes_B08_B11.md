@@ -1,80 +1,86 @@
-# 🛡️ Entregas do Guardião dos Dados e Hipóteses (Pessoa 2 - Bruno)
-*Documentação técnica revisada e alinhada com a Integração Multibase 1.1*
+# Dados e hipóteses • B08 a B11
 
----
+**Bruno Miranda** · Revisão de integração com a multibase 1.1
 
-## 📌 [B08] Hipóteses e Definição das Variáveis
+## B08 • O que queremos explicar
 
-### 1. Definição do Alvo e Regras de Negócio
-* **Variável Dependente (Alvo):** `maligno` (indica se a lesão é maligna ou benigna).
-* **Colunas Proibidas (Vazamento de Informação / Data Leakage):** Nomes de diagnósticos, diagnósticos diretos, predições de modelos (`prod_*`, `v8_*`) e `conduta_medica`. *Motivo: Revelam direta ou indiretamente o desfecho clínico, gerando métricas de IA artificialmente infladas.*
-* **Colunas de Controle:** `base` (estudo de origem), `modalidade` (clínica vs. dermatoscópica) e `confirmado_biopsia`. *Servem para isolar vieses de coleta e metodologia.*
-* **Nota sobre Exposição Solar:** A localização anatômica é tratada como uma **aproximação/proxy anatômica**, pois não dispomos de medição clínica direta do tempo de exposição solar individual dos pacientes.
-* **Linguagem Observacional:** As análises avaliam **associações estatísticas** e diferenças de frequência no estudo observacional, sem afirmar causalidade direta.
+Investigamos quais características se associam ao alvo `maligno` na amostra. O pacote inclui câncer e pré-câncer, inclusive `akiec`. A classe detalha o desfecho e delimita recortes. Não usamos diagnóstico, nome, detalhamento, `prod_*`, `v8_*`, predições, escores de modelo ou `conduta_medica` (arquivo 06) para antecipar o próprio alvo. Identificadores e `particao` servem ao agrupamento e à avaliação. **Controles** incluem `base`, `modalidade`, `confirmado_biopsia` e, quando disponível, `tipo_confirmacao`. A confirmação é posterior à foto.
 
-### 2. Tabela de Formulação das Hipóteses
-| Variável Explicativa | Desfecho (`maligno`) | Grupo de Referência | Direção Esperada | Justificativa Acadêmica |
-| :--- | :--- | :--- | :---: | :--- |
-| **`idade_valida` / `faixa_etaria`** | Frequência de Malignidade | Pacientes Jovens (<40 anos) | **Positiva (+)** | O acúmulo de mutações genéticas e exposição UV ao longo da vida aumenta a frequência de câncer em idades mais avançadas. |
-| **`local_pad` (Proxy Solar)** | Frequência de Malignidade | Áreas não expostas (Tronco/Outros) | **Positiva (+)** | Regiões com maior exposição solar crônica (Cabeça/Pescoço, Membros Sup.) apresentam maior densidade de lesões malignas. |
-| **`sexo_pad`** | Frequência de Malignidade | Feminino | **Positiva (+)** | Diferenças comportamentais de proteção solar e busca tardia por atendimento em populações masculinas. |
-| **`lesao_cresceu`** | Frequência de Melanoma | Lesão sem crescimento reportado | **Positiva (+)** | Crescimento rápido é um dos critérios clínicos clássicos (regra ABCDE) associado à fase proliferativa do melanoma. |
-| **`lesao_mudou`** | Frequência de Malignidade | Lesão estável | **Positiva (+)** | Alterações na cor, borda ou assimetria refletem instabilidade celular na lesão. |
-| **`lesao_sangra` / `lesao_doi`** | Frequência de Malignidade | Lesão assintomática | **Positiva (+)** | Ulceração e sintomas locais são sinais de alerta clínico para carcinomas ou melanomas avançados. |
+### Hipóteses principais do B07
 
----
+| Fator | Contraste e direção esperada | Por que testar |
+|---|---|---|
+| H1 · `idade_valida` | Mais positivos com ≥ 60 anos que abaixo de 40 | A composição por idade pode variar com a seleção. Calcular pelos anos, pois 30–44 atravessa o corte. |
+| H2 · `regiao_corpo` | Mais na cabeça e pescoço que no tronco | A localização aproxima diferenças de exposição solar sem medi-la. |
+| H3 · `sexo_pad` | Mais no masculino que no feminino | Comparar a composição por sexo e idade dentro de cada fonte. |
+| H4 · `lesao_cresceu` | Mais melanomas com crescimento que sem, somente entre mel e nv | A evolução pode diferenciar essas classes. A direção no conjunto pode mudar. |
+| H5 · `lesao_sangra` | Mais positivos com sangramento que sem, na PAD | Um sintoma observável pode se associar à seleção para avaliação. |
 
-## 📌 [B09] Inventário e Mapeamento dos Arquivos de Dados
+### Explorações secundárias
 
-| Arquivo (`02_dados/`) | Granularidade (1 linha representa) | N.º Registros | Chaves e Relacionamentos | Função e Limitações no Projeto |
-| :--- | :--- | :---: | :--- | :--- |
-| **`00_dicionario_de_dados.csv`** | 1 Variável/Coluna | **180** | `nome_coluna` | Metadados com descrições, tipos e restrições de todas as colunas da base. |
-| **`00_base_unica.csv`** | 1 Referência de Imagem | **42.395** | `isic_id`, `(base, unidade_id)` | Base centralizada consolidando metadados, predições da IA e fatores. |
-| **`01_catalogo_imagens.csv`** | 1 Referência de Imagem | **42.395** | `isic_id`, `base` | Catálogo com IDs das fontes, diagnósticos brutos e partição treino/teste. |
-| **`02_predicoes_teste.csv`** | 1 Combinação Imagem x Modelo | **12.419** | `isic_id`, `modelo_id` | Respostas dos modelos com probabilidades. *Limitação: Múltiplas linhas por imagem devido a vários modelos.* |
-| **`03_historico_treino.csv`** | 1 Época de Treinamento | **121** | `epoca`, `versao_modelo` | Registro de perda (loss) e AUC ao longo do treinamento das redes neurais. |
-| **`04_metricas_por_versao.csv`** | 1 Métrica por Versão/Subconjunto | **33** | `versao_modelo` (6 versões) | Avaliação consolidada de métricas (Acurácia, Sensibilidade, AUC) das versões v1 a v8. |
-| **`05_auditoria_fototipo.csv`** | 1 Métrica por Fototipo/Grupo | **8** | `fototipo_fitzpatrick` | Avaliação da performance do modelo por cor de pele para auditoria de equidade. |
-| **`06_base_caracteristicas_lesao.csv`**| 1 Lesão (PAD-UFES-20 / Derm7pt) | **2.902** | `unidade_id` | Atributos detalhados dos 7 critérios dermatoscópicos (Derm7pt) e sintomas clínicos. |
+Cada comparação é separada. Para respostas binárias, comparar Sim com Não e excluir ausentes apenas daquele contraste. Relatar positivos, n e cobertura. São hipóteses e não conclusões de causa.
 
----
+- **Perfil.** Verificar aumento por `faixa_etaria` e maior fração em I–II que V–VI para `grupo_fototipo` derivado de `fototipo`. A cobertura de fototipo se limita à PAD e à Fitzpatrick17k.
+- **Lesão.** Na PAD, testar fração maior com cada um de `lesao_mudou`, `lesao_doi`, `lesao_coca` e `lesao_elevada`. Avaliar aumento com cada diâmetro (`diametro_1_mm`, `diametro_2_mm`) sem contar os dois como casos separados.
+- **Hábitos e histórico.** Testar separadamente fração maior com `fuma`, `bebe_alcool`, `usa_agrotoxico`, `historico_cancer_pele` e `historico_cancer`. O questionário PAD seleciona um subconjunto e o histórico de pele difere do geral.
+- **Contexto.** Explorar se a ausência de água e de esgoto (`tem_agua_encanada`, `tem_rede_esgoto`) acompanha maior fração entre os avaliados. Para `origem_pai` e `origem_mae`, comparar separadamente cada categoria com a mais frequente, sem direção prévia fundamentada. Não inferir predisposição a partir de origem ou infraestrutura.
 
-## 📌 [B10] Perfil das Bases e Distribuição das Imagens
+## B09 • Mapa de 02_dados
 
-* **Total de Referências de Imagens Integradas:** **42.395 imagens** distribuídas entre 6 bases públicas internacionais.
-* **Composição por Base Científica:**
-  1. **ISIC 2019:** 15.316 imagens (Dermatoscópicas, repositório internacional).
-  2. **MILK10k:** 10.306 imagens *(5.153 fotografias clínicas + 5.153 imagens dermatoscópicas)*.
-  3. **HAM10000:** 10.015 imagens (Dermatoscópicas, Áustria/Austrália).
-  4. **Fitzpatrick17k:** 2.494 imagens selecionadas (Fotografias clínicas com foco em tons de pele).
-  5. **PAD-UFES-20:** 2.298 imagens (Fotografias clínicas de smartphone coletadas no Espírito Santo/Brasil).
-  6. **Derm7pt:** 1.966 imagens (Par de imagens clínicas e dermatoscópicas com avaliação dos 7 pontos).
+| CSV | Unidade | Linhas | Chave observada | Uso |
+|---|---|---:|---|---|
+| `00_dicionario_de_dados.csv` | Campo de arquivo | 180 | `arquivo,coluna` | Dicionário |
+| `00_base_unica.csv` | Imagem | 42.395 | `base,id_imagem` | Fatores e alvo antes do agrupamento |
+| `01_catalogo_imagens.csv` | Imagem | 42.395 | `base,id_imagem` | Catálogo e partição |
+| `02_predicoes_teste.csv` | Predição | 12.419 | `modelo,base,id_imagem` | Uma imagem pode aparecer em mais de um modelo |
+| `03_historico_treino.csv` | Época | 121 | `modelo,execucao,epoca` | Curvas de treinamento |
+| `04_metricas_por_versao.csv` | Versão e recorte | 33 | `versao,recorte` | Desempenho resumido |
+| `05_auditoria_fototipo.csv` | Grupo auditado | 8 | `modelo,conjunto,grupo_fototipo` | Equidade |
+| `06_base_caracteristicas_lesao.csv` | Registro de lesão | 2.902 | `base,id_lesao` | PAD e Derm7pt, incluindo casos sem imagem no catálogo |
 
-![Perfil das Bases Integradas](grafico_imagens_por_base.png)
+Para a pergunta de fatores, use a base 00 **após** formar uma linha por unidade ou a planilha 01 com sua regra declarada. Junte 00 e 01 por base e imagem. Filtre o modelo antes de associar 02. Para resumir a PAD, extraia a lesão de `id_imagem`, sem tratar `id_grupo` de paciente como lesão. Relacione 06 pela chave de lesão quando existir correspondência.
 
-> **💡 Relevância para o App:** A base **PAD-UFES-20** e o segmento clínico da **MILK10k** são os que melhor representam o cenário real de uso do aplicativo DermaCheck (fotos de celular).
+| Planilha em 05_planilhas_formatadas | Origem e finalidade |
+|---|---|
+| 01_fatores_cancer_por_lesao.xlsx | 00 agrupado, com primeira ocorrência. Perfis de unidades e fatores PAD. |
+| 02_desempenho_do_modelo.xlsx | 02 a 05. Predições, histórico, versões e auditoria. |
+| 03_base_completa_por_imagem.xlsx | 00. Conferência por imagem. |
+| 04_caracteristicas_da_lesao.xlsx | 06. Sintomas PAD e critérios Derm7pt. |
 
----
+## B10 • Perfil por referência de imagem
 
-## 📌 [B11] Unidade de Análise, Identificadores e Denominadores
+| Fonte | Clínica | Dermatoscopia | Total | Positivas | % positivas |
+|---|---:|---:|---:|---:|---:|
+| derm7pt | 983 | 983 | 1.966 | 582 | 29,60% |
+| fitzpatrick17k | 2.494 | 0 | 2.494 | 1.924 | 77,15% |
+| ham10000 | 0 | 10.015 | 10.015 | 1.954 | 19,51% |
+| isic2019 | 0 | 15.316 | 15.316 | 7.386 | 48,22% |
+| milk10k | 5.153 | 5.153 | 10.306 | 7.496 | 72,73% |
+| pad_ufes20 | 2.298 | 0 | 2.298 | 1.819 | 79,16% |
+| **Total** | **10.928** | **31.467** | **42.395** | **21.161** | **49,91%** |
 
-### 1. Hierarquia da Amostra Multibase
-* **42.395** Referências de Imagens.
-* **24.323** Unidades Acadêmicas Agrupadas.
-* **19.874** Lesões Documentadas no Recorte Conservador.
-* **1.891** Lesões em **1.373** Pacientes Identificáveis (na base PAD-UFES-20).
+![Referências de imagem por fonte](../docs/grafico_imagens_por_base.png)
 
-### 2. Identificação das Lesões (Chave Composta)
-Para evitar inconsistências entre bases (onde na PAD-UFES-20 o identificador original correspondia ao paciente e não à lesão individual), a base integrada utiliza a **chave composta `(base, unidade_id)`** para mapear corretamente cada unidade dentro de sua fonte de origem.
+A PAD-UFES-20 é a aproximação mais direta do uso por celular no Brasil. A MILK10k permite contrastar modalidades, mas suas duas fotos por unidade não são observações independentes. Na Derm7pt, 983 pares também pesam duas vezes ao contar imagens.
 
-### 3. Demonstração Quantitativa do Impacto da Escolha do Denominador
-A escolha entre analisar dados **por imagem** versus **por unidade acadêmica/lesão** altera diretamente a proporção de malignidade e as conclusões estatísticas:
+## B11 • Denominadores e repetição
 
-* **Análise por Imagem (Denominador = 42.395):**
-  * Registros positivos para malignidade: **21.161**
-  * Proporção de Malignidade: **49,91%**
-* **Análise por Unidade Acadêmica (Denominador = 24.314 com alvo conhecido):**
-  * Unidades positivas para malignidade: **10.911** (com 9 unidades apresentando conflito de alvo)
-  * Proporção de Malignidade: **44,88%**
+| Base | Unidades | Imagens por unidade | Máximo | Positivas / alvos conhecidos |
+|---|---:|---:|---:|---:|
+| derm7pt | 983 | 2,00 | 2 | 291 / 983 |
+| fitzpatrick17k | 2.365 | 1,05 | 51 | 1.823 / 2.356 |
+| ham10000 | 7.470 | 1,34 | 6 | 1.169 / 7.470 |
+| isic2019 | 6.461 | 2,37 | 31 | 2.403 / 6.461 |
+| milk10k | 5.153 | 2,00 | 2 | 3.748 / 5.153 |
+| pad_ufes20 | 1.891 | 1,22 | 6 | 1.477 / 1.891 |
 
-**Conclusão:** Múltiplas fotos da mesma lesão inflam a proporção de câncer em **5,03 pontos percentuais**. Analisar por **unidade acadêmica/lesão `(base, unidade_id)`** é indispensável para evitar o peso desproporcional de lesões hiperfotografadas e prevenir o **vazamento de dados (*data leakage*)** durante o treinamento de modelos de IA.
+A ISIC tem a maior média. O máximo de 51 é de um **grupo técnico** Fitzpatrick17k. Não prova 51 fotos da mesma lesão. O identificador derivado `(base, unidade_id)` separa fontes. Na PAD há 2.298 fotos, 1.891 lesões e 1.373 pacientes identificáveis.
+
+- **Por imagem**, 21.161/42.395 = 49,91%. Cada foto contribui uma vez.
+- **Planilha do curso**, 10.915/24.323 = 44,88% pela primeira ocorrência.
+- **Consenso multibase**, 10.911/24.314 = 44,88%. Nove grupos Fitzpatrick17k de alvo conflitante continuam na base, sem entrar nessa fração.
+- **Lesões documentadas**, 8.751/19.874 = 44,03%. Excluem-se 2.365 grupos técnicos Fitzpatrick17k e 2.084 unidades ISIC sem identidade de lesão comprovada.
+
+A diferença entre imagem e consenso é **5,04 pontos percentuais**, calculada antes de arredondar. Ela combina ponderação por fotografias e exclusão de conflitos. O agrupamento reduz o peso das repetições. Para validar modelos também é preciso separar vínculos de lesão e paciente entre partições.
+
+Fontes internas • [Contagens por classe](../reports/multibase/classes.csv) · [Granularidade](../reports/multibase/homologacao_cartoes/b11_graos.csv) · [Engenharia](../docs/relatorio_engenharia_multibase.md)
